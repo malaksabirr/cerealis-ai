@@ -1,0 +1,80 @@
+# CEREALIS AI — pipeline reproductible (dvc repro)
+# Les sorties brutes sont `persist: true` : une relance après échec réutilise les
+# réponses déjà téléchargées (reprise), le connecteur ne télécharge que le manquant.
+stages:
+  ingest_agricultural_data:
+    cmd: python -m cerealis.pipeline.ingest_agricultural_data
+    deps:
+      - src/cerealis/pipeline/ingest_agricultural_data.py
+      - src/cerealis/data/fews.py
+      - src/cerealis/data/faostat.py
+      - src/cerealis/data/http.py
+    params:
+      - sources.fews
+      - sources.faostat
+      - data.crops
+    outs:
+      - data/raw/fews:
+          persist: true
+      - data/raw/faostat:
+          persist: true
+      - data/interim/fews_cereals_long.parquet
+      - data/interim/faostat_morocco.parquet
+
+  ingest_geo_boundaries:
+    cmd: python -m cerealis.pipeline.ingest_geo_boundaries
+    deps:
+      - src/cerealis/pipeline/ingest_geo_boundaries.py
+      - src/cerealis/data/geo.py
+      - src/cerealis/data/http.py
+      - config/units.yaml
+    params:
+      - sources.geoboundaries
+    outs:
+      - data/raw/geo:
+          persist: true
+      - data/processed/geo
+      - data/interim/geo
+
+  ingest_weather_data:
+    cmd: python -m cerealis.pipeline.ingest_weather_data
+    deps:
+      - src/cerealis/pipeline/ingest_weather_data.py
+      - src/cerealis/data/nasa_power.py
+      - src/cerealis/data/http.py
+      - data/interim/geo/points.parquet
+    params:
+      - sources.nasa_power
+    outs:
+      - data/raw/nasa_power:
+          persist: true
+      - data/interim/weather_daily_points.parquet
+      - data/interim/weather_units_meta.json
+
+  build_agricultural_dataset:
+    cmd: python -m cerealis.pipeline.build_agricultural_dataset
+    deps:
+      - src/cerealis/pipeline/build_agricultural_dataset.py
+      - src/cerealis/data/harmonize.py
+      - src/cerealis/data/quality.py
+      - src/cerealis/features
+      - config/units.yaml
+      - data/interim/fews_cereals_long.parquet
+      - data/interim/faostat_morocco.parquet
+      - data/interim/geo/points.parquet
+      - data/interim/weather_daily_points.parquet
+      - data/interim/weather_units_meta.json
+    params:
+      - data
+      - calendar
+      - model.crops
+    outs:
+      - data/processed/yields.parquet
+      - data/processed/units.parquet
+      - data/processed/weather_points.parquet
+      - data/processed/weather_daily_units.parquet
+      - data/processed/weather_monthly.parquet
+      - data/processed/features.parquet
+      - data/processed/panel.parquet
+      - data/processed/quality_report.json
+      - data/processed/dataset_meta.json
