@@ -69,21 +69,22 @@ calendar:
 model:
   primary_crop: cereals
   crops: [cereals, soft_wheat, durum_wheat, barley]
-  n_test_campaigns: 5
-  n_calibration_campaigns: 5
+  n_test_campaigns: 5          # évaluation finale : 5 dernières campagnes publiées
+  n_validation_campaigns: 5    # sélection du champion : 5 campagnes précédentes
+  n_calibration_campaigns: 5   # conformal : 5 campagnes OOS précédant chaque campagne test
   min_train_campaigns: 8
   interval_level: 0.8
   min_scale_t_ha: 0.2
   selection:
     must_beat_baseline_folds: 3
     tie_tolerance: 0.02
-  ridge_alphas: [0.3, 1.0, 3.0, 10.0, 30.0, 100.0]
+  ridge_alphas: [1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0, 3000.0]
   enet_alphas: [0.003, 0.01, 0.03, 0.1]
   enet_l1_ratio: [0.2, 0.5, 0.8]
   rf: {n_estimators: 300, max_depth: 4, min_samples_leaf: 10, max_features: 0.5}
   hgb: {max_depth: 3, learning_rate: 0.05, max_iter: 200, min_samples_leaf: 20, l2_regularization: 1.0}
   flaml:
-    time_budget_s: 45
+    max_iter: 40                 # nombre d'essais fixe : reproductible (un budget en secondes dépend de la charge CPU)
     estimator_list: [lgbm, rf, extra_tree]
     inner_val_campaigns: 3
   registry_name: cerealis-yield-cereals
@@ -91,7 +92,7 @@ model:
 monitoring:
   psi_threshold: 0.2
   psi_warning: 0.1
-  psi_bins: 10
+  psi_bins: 5                  # ~33 UPH par campagne : 5 classes (10 classes = bruit d'échantillonnage > 0,2)
   min_alert_features: 3
 
 api:

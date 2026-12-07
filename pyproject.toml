@@ -13,7 +13,7 @@ readme = "README.md"
 where = ["src"]
 
 [tool.ruff]
-line-length = 120
+line-length = 128
 target-version = "py312"
 src = ["src", "tests"]
 

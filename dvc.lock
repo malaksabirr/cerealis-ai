@@ -186,7 +186,7 @@ stages:
       size: 462
     - path: src/cerealis/data/harmonize.py
       hash: md5
-      md5: 2f0e93a4b521e046a083357217cb0dd1
+      md5: 8602e59c878f7241c5aff6b7bb66e2dd
       size: 12134
     - path: src/cerealis/data/quality.py
       hash: md5
@@ -194,8 +194,8 @@ stages:
       size: 9314
     - path: src/cerealis/features
       hash: md5
-      md5: db98a78f608cb5a23c33db38a00951f3.dir
-      size: 31892
+      md5: 0d2cc419f367a1d34124c4f09a90d608.dir
+      size: 31890
       nfiles: 6
     - path: src/cerealis/pipeline/build_agricultural_dataset.py
       hash: md5
@@ -303,3 +303,188 @@ stages:
       hash: md5
       md5: edd36a3ea87cbcc14d30652e5d440652
       size: 196304
+  train:
+    cmd: python -m cerealis.pipeline.train
+    deps:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 4a7fcbbb9baf69698da2a7afc54b4d37
+      size: 698832
+    - path: data/processed/panel.parquet
+      hash: md5
+      md5: 157139907828543566b280c7543204af
+      size: 511159
+    - path: src/cerealis/mlops/registry.py
+      hash: md5
+      md5: 1bcca2a6a094e41ff567da62f0041be1
+      size: 7041
+    - path: src/cerealis/models
+      hash: md5
+      md5: 50e7c0ec80858a6ef71f521130f5dc6c.dir
+      size: 66156
+      nfiles: 14
+    - path: src/cerealis/pipeline/train.py
+      hash: md5
+      md5: c3bf8531bada43034da2901c30708076
+      size: 15348
+    params:
+      params.yaml:
+        calendar.cutoffs:
+        - 11-30
+        - 12-31
+        - 01-31
+        - 02-28
+        - 03-31
+        - 04-30
+        - 05-31
+        model:
+          primary_crop: cereals
+          crops:
+          - cereals
+          - soft_wheat
+          - durum_wheat
+          - barley
+          n_test_campaigns: 5
+          n_validation_campaigns: 5
+          n_calibration_campaigns: 5
+          min_train_campaigns: 8
+          interval_level: 0.8
+          min_scale_t_ha: 0.2
+          selection:
+            must_beat_baseline_folds: 3
+            tie_tolerance: 0.02
+          ridge_alphas:
+          - 1.0
+          - 3.0
+          - 10.0
+          - 30.0
+          - 100.0
+          - 300.0
+          - 1000.0
+          - 3000.0
+          enet_alphas:
+          - 0.003
+          - 0.01
+          - 0.03
+          - 0.1
+          enet_l1_ratio:
+          - 0.2
+          - 0.5
+          - 0.8
+          rf:
+            n_estimators: 300
+            max_depth: 4
+            min_samples_leaf: 10
+            max_features: 0.5
+          hgb:
+            max_depth: 3
+            learning_rate: 0.05
+            max_iter: 200
+            min_samples_leaf: 20
+            l2_regularization: 1.0
+          flaml:
+            max_iter: 40
+            estimator_list:
+            - lgbm
+            - rf
+            - extra_tree
+            inner_val_campaigns: 3
+          registry_name: cerealis-yield-cereals
+        seed: 42
+    outs:
+    - path: models/backtest
+      hash: md5
+      md5: 8b7bdec62ba28a8b55ef3d166564b192.dir
+      size: 7033547
+      nfiles: 4
+    - path: models/champion
+      hash: md5
+      md5: 0c612f59864ef608415bd0a4eca3877e.dir
+      size: 20034834
+      nfiles: 1
+    - path: reports/train_summary.json
+      hash: md5
+      md5: 807eb84ea0b9eb8d58824eeba9f1f6ee
+      size: 63808
+  evaluate:
+    cmd: python -m cerealis.pipeline.evaluate
+    deps:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 4a7fcbbb9baf69698da2a7afc54b4d37
+      size: 698832
+    - path: data/processed/panel.parquet
+      hash: md5
+      md5: 157139907828543566b280c7543204af
+      size: 511159
+    - path: data/processed/units.parquet
+      hash: md5
+      md5: a1173be0467bfb3c6076cdd82490795d
+      size: 13922
+    - path: models/backtest
+      hash: md5
+      md5: 8b7bdec62ba28a8b55ef3d166564b192.dir
+      size: 7033547
+      nfiles: 4
+    - path: models/champion
+      hash: md5
+      md5: 0c612f59864ef608415bd0a4eca3877e.dir
+      size: 20034834
+      nfiles: 1
+    - path: reports/train_summary.json
+      hash: md5
+      md5: 807eb84ea0b9eb8d58824eeba9f1f6ee
+      size: 63808
+    - path: src/cerealis/pipeline/evaluate.py
+      hash: md5
+      md5: 34ba60058cf40286309b764e62e3fef8
+      size: 14691
+    params:
+      params.yaml:
+        calendar.climatology:
+        - 1982
+        - 2010
+    outs:
+    - path: reports/evaluation.json
+      hash: md5
+      md5: 90d59fee6dd679bf5947ebe084571273
+      size: 157542
+    - path: reports/metrics.json
+      hash: md5
+      md5: 4cd27fdacdc9e7d86e9714369bae7e92
+      size: 538
+  monitor:
+    cmd: python -m cerealis.pipeline.monitor
+    deps:
+    - path: data/processed/dataset_meta.json
+      hash: md5
+      md5: c4715cc316e1c7cc5230c6046f3bdff1
+      size: 3828
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 4a7fcbbb9baf69698da2a7afc54b4d37
+      size: 698832
+    - path: data/processed/panel.parquet
+      hash: md5
+      md5: 157139907828543566b280c7543204af
+      size: 511159
+    - path: src/cerealis/mlops/drift.py
+      hash: md5
+      md5: 2b04953958bdf7d281c8dab976ee9235
+      size: 5180
+    - path: src/cerealis/pipeline/monitor.py
+      hash: md5
+      md5: fb63043c268d068ba3fa96de4c3382f5
+      size: 5496
+    params:
+      params.yaml:
+        monitoring:
+          psi_threshold: 0.2
+          psi_warning: 0.1
+          psi_bins: 5
+          min_alert_features: 3
+    outs:
+    - path: reports/drift.json
+      hash: md5
+      md5: 10dcd0bc250c1328f98608ef51ddf640
+      size: 49026

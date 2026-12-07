@@ -54,7 +54,7 @@ def member_weights(fews_long: pd.DataFrame, points: pd.DataFrame) -> pd.DataFram
     pts = points.copy()
     pts["weight_area_ha"] = pts["adm2_name"].map(lambda n: area.get(squash(n), np.nan))
     pts["weight_source"] = np.where(pts["weight_area_ha"].notna(), f"area_mean_{lo}_{hi}", "fallback_median")
-    for uid, g in pts.groupby("unit_id"):
+    for _, g in pts.groupby("unit_id"):
         known = g["weight_area_ha"].dropna()
         fill = known.median() if len(known) else 1.0
         pts.loc[g.index, "weight_area_ha"] = g["weight_area_ha"].fillna(fill)

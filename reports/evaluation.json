@@ -1,0 +1,7154 @@
+{
+ "protocol": {
+  "validation_campaigns": [
+   2014,
+   2015,
+   2016,
+   2017,
+   2018
+  ],
+  "test_campaigns": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "crop": "cereals",
+  "cutoff": "05-31",
+  "eligible_rule": "cible valide + historique provincial + météo disponible à la coupure"
+ },
+ "decision": {
+  "rule": "CADRAGE.md §4 — MAE_test ≤ 0,9 × meilleure baseline et ≥ 3/5 campagnes gagnées",
+  "champion": "baseline_hist_mean",
+  "challenger": "rf_constrained_anomaly",
+  "reason": "aucun modèle n'atteint MAE ≤ 5.47 qx/ha avec ≥ 3 campagnes gagnées : la meilleure baseline (baseline_hist_mean) est retenue",
+  "best_baseline_test": "baseline_hist_mean",
+  "mae_ref_test_qx_ha": 6.073323654926876,
+  "threshold_qx_ha": 5.465991289434188,
+  "best_model_test": {
+   "model": "rf_constrained_anomaly",
+   "mae_qx_ha": 5.678569358296606,
+   "improvement": 0.0649980668015333,
+   "folds_beating_best_baseline": 3,
+   "meets_success_criterion": false
+  },
+  "success_criterion_met": false,
+  "stability_validation_2014_2018": {
+   "best_model": "hgb_constrained_ratio",
+   "reason": "hgb_constrained_ratio : MAE 3.94 qx/ha ≤ seuil 5.12 (0,9 × meilleure baseline baseline_mean_3 = 5.69) et bat la baseline sur 4/5 campagnes ; à ±2% près, le modèle le plus simple est préféré"
+  },
+  "robustness_10_campaigns": {
+   "best_model": "rf_constrained_anomaly",
+   "reason": "rf_constrained_anomaly : MAE 4.89 qx/ha ≤ seuil 5.47 (0,9 × meilleure baseline baseline_mean_3 = 6.08) et bat la baseline sur 7/5 campagnes ; à ±2% près, le modèle le plus simple est préféré"
+  }
+ },
+ "roles": {
+  "champion": "baseline_hist_mean",
+  "challenger": "rf_constrained_anomaly"
+ },
+ "comparison": [
+  {
+   "model": "rf_constrained_anomaly",
+   "test": {
+    "n": 162,
+    "mae_qx_ha": 5.678569358296606,
+    "rmse_qx_ha": 6.93786677140701,
+    "bias_qx_ha": 1.1189039105094658,
+    "r2": 0.49989156541534496,
+    "wape": 0.40469771644916874,
+    "mape_ge_floor": 0.36722121341768277,
+    "mape_n": 125,
+    "medae_qx_ha": 4.839772530994923,
+    "mae_area_weighted_qx_ha": 6.077885233768542
+   },
+   "validation": {
+    "n": 164,
+    "mae_qx_ha": 4.114148254566644,
+    "rmse_qx_ha": 5.203272100714908,
+    "bias_qx_ha": -0.8782801334139051,
+    "r2": 0.6628788046147389,
+    "wape": 0.2360630619949379,
+    "mape_ge_floor": 0.23912804878200908,
+    "mape_n": 149,
+    "medae_qx_ha": 3.7076333522601503
+   },
+   "all_10": {
+    "n": 326,
+    "mae_qx_ha": 4.891559968690122,
+    "rmse_qx_ha": 6.126941884630719,
+    "bias_qx_ha": 0.11418555712470253,
+    "r2": 0.5879925701339174,
+    "wape": 0.3107661936985546,
+    "mape_ge_floor": 0.2975647114807653,
+    "mape_n": 274,
+    "medae_qx_ha": 4.18517289898887
+   },
+   "role": "challenger"
+  },
+  {
+   "model": "elasticnet_anomaly",
+   "test": {
+    "n": 162,
+    "mae_qx_ha": 5.85646845662247,
+    "rmse_qx_ha": 7.310731660579388,
+    "bias_qx_ha": 1.0093025400295939,
+    "r2": 0.444691968738558,
+    "wape": 0.41737614904516335,
+    "mape_ge_floor": 0.35240544522999395,
+    "mape_n": 125,
+    "medae_qx_ha": 4.950501155817645,
+    "mae_area_weighted_qx_ha": 6.452971323542501
+   },
+   "validation": {
+    "n": 164,
+    "mae_qx_ha": 4.187093114011736,
+    "rmse_qx_ha": 5.3676221148028604,
+    "bias_qx_ha": -0.08957036009913033,
+    "r2": 0.6412459189188964,
+    "wape": 0.24024851808740738,
+    "mape_ge_floor": 0.2553106967673108,
+    "mape_n": 149,
+    "medae_qx_ha": 3.2854666345282872
+   },
+   "all_10": {
+    "n": 326,
+    "mae_qx_ha": 5.016660002057561,
+    "rmse_qx_ha": 6.407301575993181,
+    "bias_qx_ha": 0.45649531419796574,
+    "r2": 0.5494242054326799,
+    "wape": 0.3187139366374134,
+    "mape_ge_floor": 0.29960574624846187,
+    "mape_n": 274,
+    "medae_qx_ha": 4.144214788129801
+   },
+   "role": null
+  },
+  {
+   "model": "flaml_automl_ratio",
+   "test": {
+    "n": 162,
+    "mae_qx_ha": 5.866579740906072,
+    "rmse_qx_ha": 7.098222809619553,
+    "bias_qx_ha": 2.471837344284938,
+    "r2": 0.476506223886935,
+    "wape": 0.41809675548698905,
+    "mape_ge_floor": 0.3961926618676306,
+    "mape_n": 125,
+    "medae_qx_ha": 5.153414701445387,
+    "mae_area_weighted_qx_ha": 6.302644625602957
+   },
+   "validation": {
+    "n": 164,
+    "mae_qx_ha": 4.1765997321724075,
+    "rmse_qx_ha": 5.3147225886065605,
+    "bias_qx_ha": 0.2564977265619451,
+    "r2": 0.6482823324198329,
+    "wape": 0.23964642509162767,
+    "mape_ge_floor": 0.2493364117677844,
+    "mape_n": 149,
+    "medae_qx_ha": 3.4186759470198824
+   },
+   "all_10": {
+    "n": 326,
+    "mae_qx_ha": 5.016405748782389,
+    "rmse_qx_ha": 6.264791468457259,
+    "bias_qx_ha": 1.3573720151236779,
+    "r2": 0.5692445658161212,
+    "wape": 0.31869778364673834,
+    "mape_ge_floor": 0.316332876229393,
+    "mape_n": 274,
+    "medae_qx_ha": 4.3203067130969846
+   },
+   "role": null
+  },
+  {
+   "model": "baseline_hist_mean",
+   "test": {
+    "n": 162,
+    "mae_qx_ha": 6.073323654926876,
+    "rmse_qx_ha": 7.675393051153765,
+    "bias_qx_ha": -0.017727966189023302,
+    "r2": 0.3879124909679691,
+    "wape": 0.4328308873809209,
+    "mape_ge_floor": 0.3444189934198902,
+    "mape_n": 125,
+    "medae_qx_ha": 5.084649579575742,
+    "mae_area_weighted_qx_ha": 6.888319249291798
+   },
+   "validation": {
+    "n": 164,
+    "mae_qx_ha": 6.509734665531045,
+    "rmse_qx_ha": 8.045658190187407,
+    "bias_qx_ha": -4.204183606804284,
+    "r2": 0.19396084429646343,
+    "wape": 0.3735178712177249,
+    "mape_ge_floor": 0.3486563460683908,
+    "mape_n": 149,
+    "medae_qx_ha": 5.569055298841423
+   },
+   "all_10": {
+    "n": 326,
+    "mae_qx_ha": 6.2928678443105674,
+    "rmse_qx_ha": 7.8638408426493225,
+    "bias_qx_ha": -2.1237976749647984,
+    "r2": 0.3212857676379105,
+    "wape": 0.3997928268163711,
+    "mape_ge_floor": 0.34672324723239595,
+    "mape_n": 274,
+    "medae_qx_ha": 5.3546433149962605
+   },
+   "role": "champion"
+  },
+  {
+   "model": "ridge_anomaly",
+   "test": {
+    "n": 162,
+    "mae_qx_ha": 6.121081232103471,
+    "rmse_qx_ha": 7.472071284987751,
+    "bias_qx_ha": 1.4535869197071494,
+    "r2": 0.4199114669080103,
+    "wape": 0.4362344528226769,
+    "mape_ge_floor": 0.36580389338385266,
+    "mape_n": 125,
+    "medae_qx_ha": 5.292897047389475,
+    "mae_area_weighted_qx_ha": 6.931873531256457
+   },
+   "validation": {
+    "n": 164,
+    "mae_qx_ha": 4.217449121380079,
+    "rmse_qx_ha": 5.399444170783509,
+    "bias_qx_ha": -0.0787723503139,
+    "r2": 0.6369795480505325,
+    "wape": 0.24199029587612897,
+    "mape_ge_floor": 0.25654268231367605,
+    "mape_n": 149,
+    "medae_qx_ha": 3.418224900638654
+   },
+   "all_10": {
+    "n": 326,
+    "mae_qx_ha": 5.163425814438943,
+    "rmse_qx_ha": 6.512379704764887,
+    "bias_qx_ha": 0.6827067961382778,
+    "r2": 0.5345243636676424,
+    "wape": 0.32803813038557916,
+    "mape_ge_floor": 0.3063881253201435,
+    "mape_n": 274,
+    "medae_qx_ha": 4.430818372643419
+   },
+   "role": null
+  },
+  {
+   "model": "rf_constrained_ratio",
+   "test": {
+    "n": 162,
+    "mae_qx_ha": 6.163244173621619,
+    "rmse_qx_ha": 7.443448786785396,
+    "bias_qx_ha": 1.2862940355872277,
+    "r2": 0.4243471264570521,
+    "wape": 0.4392393022969982,
+    "mape_ge_floor": 0.40227009041872247,
+    "mape_n": 125,
+    "medae_qx_ha": 5.289871981183783,
+    "mae_area_weighted_qx_ha": 6.506143701663543
+   },
+   "validation": {
+    "n": 164,
+    "mae_qx_ha": 4.076820068816009,
+    "rmse_qx_ha": 5.088079640822979,
+    "bias_qx_ha": -0.39586928275347755,
+    "r2": 0.6776402694949444,
+    "wape": 0.23392123207492227,
+    "mape_ge_floor": 0.23416278804287816,
+    "mape_n": 149,
+    "medae_qx_ha": 3.4895741378822
+   },
+   "all_10": {
+    "n": 326,
+    "mae_qx_ha": 5.113632047277693,
+    "rmse_qx_ha": 6.368375075917064,
+    "bias_qx_ha": 0.440052366237916,
+    "r2": 0.5548823721256935,
+    "wape": 0.324874677501497,
+    "mape_ge_floor": 0.31085407562309914,
+    "mape_n": 274,
+    "medae_qx_ha": 4.300525502007688
+   },
+   "role": null
+  },
+  {
+   "model": "ridge_ratio",
+   "test": {
+    "n": 162,
+    "mae_qx_ha": 6.178654051193205,
+    "rmse_qx_ha": 7.419699745463423,
+    "bias_qx_ha": 0.7633771421645983,
+    "r2": 0.42801461840185817,
+    "wape": 0.44033752649230024,
+    "mape_ge_floor": 0.3639468672311992,
+    "mape_n": 125,
+    "medae_qx_ha": 5.301663554687652,
+    "mae_area_weighted_qx_ha": 6.854586382520871
+   },
+   "validation": {
+    "n": 164,
+    "mae_qx_ha": 4.04143812564603,
+    "rmse_qx_ha": 5.392200902902698,
+    "bias_qx_ha": -0.9495401910582351,
+    "r2": 0.6379528670111886,
+    "wape": 0.23189107435399792,
+    "mape_ge_floor": 0.22123165906681252,
+    "mape_n": 149,
+    "medae_qx_ha": 2.8922958879716987
+   },
+   "all_10": {
+    "n": 326,
+    "mae_qx_ha": 5.103490211347388,
+    "rmse_qx_ha": 6.479522059115945,
+    "bias_qx_ha": -0.09833587209474115,
+    "r2": 0.539209548144314,
+    "wape": 0.32423035549188245,
+    "mape_ge_floor": 0.2863389620615145,
+    "mape_n": 274,
+    "medae_qx_ha": 4.303666652743471
+   },
+   "role": null
+  },
+  {
+   "model": "ridge_level",
+   "test": {
+    "n": 162,
+    "mae_qx_ha": 6.243324028545819,
+    "rmse_qx_ha": 7.667595998164928,
+    "bias_qx_ha": 0.9671576698164862,
+    "r2": 0.38915543830555344,
+    "wape": 0.4449463972317558,
+    "mape_ge_floor": 0.356044408420806,
+    "mape_n": 125,
+    "medae_qx_ha": 5.467394629675932,
+    "mae_area_weighted_qx_ha": 7.05149919132848
+   },
+   "validation": {
+    "n": 164,
+    "mae_qx_ha": 4.2566030181394385,
+    "rmse_qx_ha": 5.427107238367911,
+    "bias_qx_ha": -0.03811073847825576,
+    "r2": 0.6332502811776966,
+    "wape": 0.24423688209182715,
+    "mape_ge_floor": 0.25961410584897887,
+    "mape_n": 149,
+    "medae_qx_ha": 3.3722352521923615
+   },
+   "all_10": {
+    "n": 326,
+    "mae_qx_ha": 5.2438692871143875,
+    "rmse_qx_ha": 6.635718889201394,
+    "bias_qx_ha": 0.4614398202448982,
+    "r2": 0.5167259395886181,
+    "wape": 0.3331487928268568,
+    "mape_ge_floor": 0.3036060322047394,
+    "mape_n": 274,
+    "medae_qx_ha": 4.339156460585116
+   },
+   "role": null
+  },
+  {
+   "model": "baseline_mean_3",
+   "test": {
+    "n": 162,
+    "mae_qx_ha": 6.465447389457509,
+    "rmse_qx_ha": 8.236168166995277,
+    "bias_qx_ha": 1.7522777704546868,
+    "r2": 0.2952052203106722,
+    "wape": 0.4607765846009809,
+    "mape_ge_floor": 0.422745220784836,
+    "mape_n": 125,
+    "medae_qx_ha": 5.449640272815768,
+    "mae_area_weighted_qx_ha": 7.636969406458478
+   },
+   "validation": {
+    "n": 164,
+    "mae_qx_ha": 5.693049731211479,
+    "rmse_qx_ha": 7.558799772580686,
+    "bias_qx_ha": -0.8980737202008654,
+    "r2": 0.28855936691278294,
+    "wape": 0.3266578325531925,
+    "mape_ge_floor": 0.35785080679762177,
+    "mape_n": 149,
+    "medae_qx_ha": 3.9744168160039757
+   },
+   "all_10": {
+    "n": 326,
+    "mae_qx_ha": 6.076879242364415,
+    "rmse_qx_ha": 7.902666700744582,
+    "bias_qx_ha": 0.4189721125788876,
+    "r2": 0.31456724025201677,
+    "wape": 0.3860708329864453,
+    "mape_ge_floor": 0.3874559226677012,
+    "mape_n": 274,
+    "medae_qx_ha": 4.722688361065577
+   },
+   "role": null
+  },
+  {
+   "model": "hgb_constrained_ratio",
+   "test": {
+    "n": 162,
+    "mae_qx_ha": 6.67398303312441,
+    "rmse_qx_ha": 8.162979377953478,
+    "bias_qx_ha": -0.399788972864693,
+    "r2": 0.307675554794691,
+    "wape": 0.4756384086741428,
+    "mape_ge_floor": 0.4393474015168794,
+    "mape_n": 125,
+    "medae_qx_ha": 5.820481098087889,
+    "mae_area_weighted_qx_ha": 6.984755046746872
+   },
+   "validation": {
+    "n": 164,
+    "mae_qx_ha": 3.936226899293207,
+    "rmse_qx_ha": 4.984258081240588,
+    "bias_qx_ha": -0.011456675489518318,
+    "r2": 0.6906614635323434,
+    "wape": 0.22585422718362144,
+    "mape_ge_floor": 0.23204277742988946,
+    "mape_n": 149,
+    "medae_qx_ha": 3.507174116224636
+   },
+   "all_10": {
+    "n": 326,
+    "mae_qx_ha": 5.296706941258406,
+    "rmse_qx_ha": 6.753542476564568,
+    "bias_qx_ha": -0.20443162081092386,
+    "r2": 0.4994115818354642,
+    "wape": 0.3365056272043149,
+    "mape_ge_floor": 0.3266160548418374,
+    "mape_n": 274,
+    "medae_qx_ha": 4.2330726367436
+   },
+   "role": null
+  },
+  {
+   "model": "baseline_last_value",
+   "test": {
+    "n": 162,
+    "mae_qx_ha": 9.734924600016427,
+    "rmse_qx_ha": 12.319043295410522,
+    "bias_qx_ha": 1.4314486227597158,
+    "r2": -0.5767623117493219,
+    "wape": 0.6937842098688876,
+    "mape_ge_floor": 0.650243663150582,
+    "mape_n": 125,
+    "medae_qx_ha": 8.02993702020997,
+    "mae_area_weighted_qx_ha": 11.350158323413368
+   },
+   "validation": {
+    "n": 164,
+    "mae_qx_ha": 7.458704467594474,
+    "rmse_qx_ha": 9.862917439985894,
+    "bias_qx_ha": -0.436876896538797,
+    "r2": -0.21127785855370185,
+    "wape": 0.4279681980787387,
+    "mape_ge_floor": 0.49471110642768173,
+    "mape_n": 149,
+    "medae_qx_ha": 5.090701279347449
+   },
+   "all_10": {
+    "n": 326,
+    "mae_qx_ha": 8.5898322634606,
+    "rmse_qx_ha": 11.151271780875337,
+    "bias_qx_ha": 0.491554803235311,
+    "r2": -0.36479155722884804,
+    "wape": 0.5457215068630793,
+    "mape_ge_floor": 0.5656657399691509,
+    "mape_n": 274,
+    "medae_qx_ha": 6.481270718552952
+   },
+   "role": null
+  }
+ ],
+ "mae_by_fold": [
+  {
+   "model": "baseline_hist_mean",
+   "fold": 2014,
+   "mae_qx_ha": 4.058704,
+   "rmse_qx_ha": 5.193499,
+   "bias_qx_ha": -2.828066,
+   "n": 33
+  },
+  {
+   "model": "baseline_hist_mean",
+   "fold": 2015,
+   "mae_qx_ha": 8.95241,
+   "rmse_qx_ha": 10.532963,
+   "bias_qx_ha": -8.881165,
+   "n": 33
+  },
+  {
+   "model": "baseline_hist_mean",
+   "fold": 2016,
+   "mae_qx_ha": 5.659588,
+   "rmse_qx_ha": 6.769738,
+   "bias_qx_ha": 3.816076,
+   "n": 33
+  },
+  {
+   "model": "baseline_hist_mean",
+   "fold": 2017,
+   "mae_qx_ha": 5.557044,
+   "rmse_qx_ha": 7.028512,
+   "bias_qx_ha": -5.271016,
+   "n": 32
+  },
+  {
+   "model": "baseline_hist_mean",
+   "fold": 2018,
+   "mae_qx_ha": 8.292058,
+   "rmse_qx_ha": 9.489645,
+   "bias_qx_ha": -7.889075,
+   "n": 33
+  },
+  {
+   "model": "baseline_hist_mean",
+   "fold": 2019,
+   "mae_qx_ha": 4.055158,
+   "rmse_qx_ha": 4.790003,
+   "bias_qx_ha": -0.137481,
+   "n": 32
+  },
+  {
+   "model": "baseline_hist_mean",
+   "fold": 2020,
+   "mae_qx_ha": 5.840376,
+   "rmse_qx_ha": 7.092585,
+   "bias_qx_ha": 5.112907,
+   "n": 33
+  },
+  {
+   "model": "baseline_hist_mean",
+   "fold": 2021,
+   "mae_qx_ha": 9.37578,
+   "rmse_qx_ha": 11.600947,
+   "bias_qx_ha": -9.133832,
+   "n": 32
+  },
+  {
+   "model": "baseline_hist_mean",
+   "fold": 2022,
+   "mae_qx_ha": 6.094964,
+   "rmse_qx_ha": 7.448406,
+   "bias_qx_ha": 4.420528,
+   "n": 32
+  },
+  {
+   "model": "baseline_hist_mean",
+   "fold": 2023,
+   "mae_qx_ha": 5.039913,
+   "rmse_qx_ha": 5.68751,
+   "bias_qx_ha": -0.496143,
+   "n": 33
+  },
+  {
+   "model": "baseline_last_value",
+   "fold": 2014,
+   "mae_qx_ha": 4.474618,
+   "rmse_qx_ha": 5.603408,
+   "bias_qx_ha": 3.635663,
+   "n": 33
+  },
+  {
+   "model": "baseline_last_value",
+   "fold": 2015,
+   "mae_qx_ha": 6.584051,
+   "rmse_qx_ha": 8.108405,
+   "bias_qx_ha": -6.239412,
+   "n": 33
+  },
+  {
+   "model": "baseline_last_value",
+   "fold": 2016,
+   "mae_qx_ha": 12.602531,
+   "rmse_qx_ha": 14.96678,
+   "bias_qx_ha": 12.187291,
+   "n": 33
+  },
+  {
+   "model": "baseline_last_value",
+   "fold": 2017,
+   "mae_qx_ha": 9.842014,
+   "rmse_qx_ha": 11.887491,
+   "bias_qx_ha": -8.912,
+   "n": 32
+  },
+  {
+   "model": "baseline_last_value",
+   "fold": 2018,
+   "mae_qx_ha": 3.86253,
+   "rmse_qx_ha": 5.025808,
+   "bias_qx_ha": -3.112749,
+   "n": 33
+  },
+  {
+   "model": "baseline_last_value",
+   "fold": 2019,
+   "mae_qx_ha": 8.795415,
+   "rmse_qx_ha": 10.667674,
+   "bias_qx_ha": 7.557634,
+   "n": 32
+  },
+  {
+   "model": "baseline_last_value",
+   "fold": 2020,
+   "mae_qx_ha": 6.826744,
+   "rmse_qx_ha": 7.953371,
+   "bias_qx_ha": 5.269781,
+   "n": 33
+  },
+  {
+   "model": "baseline_last_value",
+   "fold": 2021,
+   "mae_qx_ha": 13.938475,
+   "rmse_qx_ha": 16.84125,
+   "bias_qx_ha": -13.938475,
+   "n": 32
+  },
+  {
+   "model": "baseline_last_value",
+   "fold": 2022,
+   "mae_qx_ha": 13.150089,
+   "rmse_qx_ha": 15.617541,
+   "bias_qx_ha": 13.150089,
+   "n": 32
+  },
+  {
+   "model": "baseline_last_value",
+   "fold": 2023,
+   "mae_qx_ha": 6.1663,
+   "rmse_qx_ha": 7.735734,
+   "bias_qx_ha": -4.806788,
+   "n": 33
+  },
+  {
+   "model": "baseline_mean_3",
+   "fold": 2014,
+   "mae_qx_ha": 2.72691,
+   "rmse_qx_ha": 3.563201,
+   "bias_qx_ha": 0.116489,
+   "n": 33
+  },
+  {
+   "model": "baseline_mean_3",
+   "fold": 2015,
+   "mae_qx_ha": 6.857988,
+   "rmse_qx_ha": 8.060446,
+   "bias_qx_ha": -6.39298,
+   "n": 33
+  },
+  {
+   "model": "baseline_mean_3",
+   "fold": 2016,
+   "mae_qx_ha": 9.584344,
+   "rmse_qx_ha": 11.915796,
+   "bias_qx_ha": 9.239571,
+   "n": 33
+  },
+  {
+   "model": "baseline_mean_3",
+   "fold": 2017,
+   "mae_qx_ha": 3.884155,
+   "rmse_qx_ha": 4.82557,
+   "bias_qx_ha": -2.679359,
+   "n": 32
+  },
+  {
+   "model": "baseline_mean_3",
+   "fold": 2018,
+   "mae_qx_ha": 5.357036,
+   "rmse_qx_ha": 6.458484,
+   "bias_qx_ha": -4.828068,
+   "n": 33
+  },
+  {
+   "model": "baseline_mean_3",
+   "fold": 2019,
+   "mae_qx_ha": 4.890709,
+   "rmse_qx_ha": 5.967132,
+   "bias_qx_ha": 2.508411,
+   "n": 32
+  },
+  {
+   "model": "baseline_mean_3",
+   "fold": 2020,
+   "mae_qx_ha": 9.50635,
+   "rmse_qx_ha": 11.112032,
+   "bias_qx_ha": 9.105883,
+   "n": 33
+  },
+  {
+   "model": "baseline_mean_3",
+   "fold": 2021,
+   "mae_qx_ha": 8.421521,
+   "rmse_qx_ha": 10.249113,
+   "bias_qx_ha": -8.027338,
+   "n": 32
+  },
+  {
+   "model": "baseline_mean_3",
+   "fold": 2022,
+   "mae_qx_ha": 6.093033,
+   "rmse_qx_ha": 7.253303,
+   "bias_qx_ha": 5.635506,
+   "n": 32
+  },
+  {
+   "model": "baseline_mean_3",
+   "fold": 2023,
+   "mae_qx_ha": 3.415895,
+   "rmse_qx_ha": 4.703543,
+   "bias_qx_ha": -0.616838,
+   "n": 33
+  },
+  {
+   "model": "elasticnet_anomaly",
+   "fold": 2014,
+   "mae_qx_ha": 3.400583,
+   "rmse_qx_ha": 4.445691,
+   "bias_qx_ha": -0.628196,
+   "n": 33
+  },
+  {
+   "model": "elasticnet_anomaly",
+   "fold": 2015,
+   "mae_qx_ha": 4.50234,
+   "rmse_qx_ha": 5.789455,
+   "bias_qx_ha": 0.553378,
+   "n": 33
+  },
+  {
+   "model": "elasticnet_anomaly",
+   "fold": 2016,
+   "mae_qx_ha": 5.463053,
+   "rmse_qx_ha": 6.687146,
+   "bias_qx_ha": 2.150581,
+   "n": 33
+  },
+  {
+   "model": "elasticnet_anomaly",
+   "fold": 2017,
+   "mae_qx_ha": 3.368335,
+   "rmse_qx_ha": 4.113925,
+   "bias_qx_ha": 0.731679,
+   "n": 32
+  },
+  {
+   "model": "elasticnet_anomaly",
+   "fold": 2018,
+   "mae_qx_ha": 4.176345,
+   "rmse_qx_ha": 5.363987,
+   "bias_qx_ha": -3.230408,
+   "n": 33
+  },
+  {
+   "model": "elasticnet_anomaly",
+   "fold": 2019,
+   "mae_qx_ha": 4.596025,
+   "rmse_qx_ha": 5.909974,
+   "bias_qx_ha": -2.318679,
+   "n": 32
+  },
+  {
+   "model": "elasticnet_anomaly",
+   "fold": 2020,
+   "mae_qx_ha": 8.367608,
+   "rmse_qx_ha": 9.483433,
+   "bias_qx_ha": 8.145801,
+   "n": 33
+  },
+  {
+   "model": "elasticnet_anomaly",
+   "fold": 2021,
+   "mae_qx_ha": 5.802716,
+   "rmse_qx_ha": 7.815147,
+   "bias_qx_ha": -4.799152,
+   "n": 32
+  },
+  {
+   "model": "elasticnet_anomaly",
+   "fold": 2022,
+   "mae_qx_ha": 6.076208,
+   "rmse_qx_ha": 7.402163,
+   "bias_qx_ha": 4.08859,
+   "n": 32
+  },
+  {
+   "model": "elasticnet_anomaly",
+   "fold": 2023,
+   "mae_qx_ha": 4.406619,
+   "rmse_qx_ha": 5.119859,
+   "bias_qx_ha": -0.253597,
+   "n": 33
+  },
+  {
+   "model": "flaml_automl_ratio",
+   "fold": 2014,
+   "mae_qx_ha": 2.846472,
+   "rmse_qx_ha": 3.487996,
+   "bias_qx_ha": 0.40191,
+   "n": 33
+  },
+  {
+   "model": "flaml_automl_ratio",
+   "fold": 2015,
+   "mae_qx_ha": 4.214674,
+   "rmse_qx_ha": 5.278023,
+   "bias_qx_ha": -0.962459,
+   "n": 33
+  },
+  {
+   "model": "flaml_automl_ratio",
+   "fold": 2016,
+   "mae_qx_ha": 6.412249,
+   "rmse_qx_ha": 7.496657,
+   "bias_qx_ha": 4.883171,
+   "n": 33
+  },
+  {
+   "model": "flaml_automl_ratio",
+   "fold": 2017,
+   "mae_qx_ha": 3.101594,
+   "rmse_qx_ha": 3.692741,
+   "bias_qx_ha": 0.615163,
+   "n": 32
+  },
+  {
+   "model": "flaml_automl_ratio",
+   "fold": 2018,
+   "mae_qx_ha": 4.275434,
+   "rmse_qx_ha": 5.561367,
+   "bias_qx_ha": -3.644428,
+   "n": 33
+  },
+  {
+   "model": "flaml_automl_ratio",
+   "fold": 2019,
+   "mae_qx_ha": 6.782229,
+   "rmse_qx_ha": 7.980384,
+   "bias_qx_ha": 5.619322,
+   "n": 32
+  },
+  {
+   "model": "flaml_automl_ratio",
+   "fold": 2020,
+   "mae_qx_ha": 7.806646,
+   "rmse_qx_ha": 8.610804,
+   "bias_qx_ha": 7.609899,
+   "n": 33
+  },
+  {
+   "model": "flaml_automl_ratio",
+   "fold": 2021,
+   "mae_qx_ha": 4.76182,
+   "rmse_qx_ha": 6.228043,
+   "bias_qx_ha": -4.080245,
+   "n": 32
+  },
+  {
+   "model": "flaml_automl_ratio",
+   "fold": 2022,
+   "mae_qx_ha": 5.852519,
+   "rmse_qx_ha": 7.073989,
+   "bias_qx_ha": 3.520617,
+   "n": 32
+  },
+  {
+   "model": "flaml_automl_ratio",
+   "fold": 2023,
+   "mae_qx_ha": 4.123528,
+   "rmse_qx_ha": 5.03019,
+   "bias_qx_ha": -0.381795,
+   "n": 33
+  },
+  {
+   "model": "hgb_constrained_ratio",
+   "fold": 2014,
+   "mae_qx_ha": 2.937202,
+   "rmse_qx_ha": 3.542569,
+   "bias_qx_ha": -0.128048,
+   "n": 33
+  },
+  {
+   "model": "hgb_constrained_ratio",
+   "fold": 2015,
+   "mae_qx_ha": 4.218013,
+   "rmse_qx_ha": 5.411632,
+   "bias_qx_ha": -0.616356,
+   "n": 33
+  },
+  {
+   "model": "hgb_constrained_ratio",
+   "fold": 2016,
+   "mae_qx_ha": 5.141296,
+   "rmse_qx_ha": 6.313312,
+   "bias_qx_ha": 3.770888,
+   "n": 33
+  },
+  {
+   "model": "hgb_constrained_ratio",
+   "fold": 2017,
+   "mae_qx_ha": 3.072563,
+   "rmse_qx_ha": 3.530109,
+   "bias_qx_ha": 0.666081,
+   "n": 32
+  },
+  {
+   "model": "hgb_constrained_ratio",
+   "fold": 2018,
+   "mae_qx_ha": 4.285889,
+   "rmse_qx_ha": 5.448286,
+   "bias_qx_ha": -3.729317,
+   "n": 33
+  },
+  {
+   "model": "hgb_constrained_ratio",
+   "fold": 2019,
+   "mae_qx_ha": 6.197104,
+   "rmse_qx_ha": 7.316182,
+   "bias_qx_ha": 4.524699,
+   "n": 32
+  },
+  {
+   "model": "hgb_constrained_ratio",
+   "fold": 2020,
+   "mae_qx_ha": 7.421211,
+   "rmse_qx_ha": 8.624204,
+   "bias_qx_ha": 6.740278,
+   "n": 33
+  },
+  {
+   "model": "hgb_constrained_ratio",
+   "fold": 2021,
+   "mae_qx_ha": 8.399551,
+   "rmse_qx_ha": 9.905445,
+   "bias_qx_ha": -8.170762,
+   "n": 32
+  },
+  {
+   "model": "hgb_constrained_ratio",
+   "fold": 2022,
+   "mae_qx_ha": 5.566849,
+   "rmse_qx_ha": 6.696366,
+   "bias_qx_ha": -0.374638,
+   "n": 32
+  },
+  {
+   "model": "hgb_constrained_ratio",
+   "fold": 2023,
+   "mae_qx_ha": 5.78949,
+   "rmse_qx_ha": 7.887017,
+   "bias_qx_ha": -4.804017,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "fold": 2014,
+   "mae_qx_ha": 3.130056,
+   "rmse_qx_ha": 3.781407,
+   "bias_qx_ha": -1.111383,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "fold": 2015,
+   "mae_qx_ha": 4.704865,
+   "rmse_qx_ha": 5.809317,
+   "bias_qx_ha": -2.457539,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "fold": 2016,
+   "mae_qx_ha": 5.082803,
+   "rmse_qx_ha": 6.248531,
+   "bias_qx_ha": 3.375938,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "fold": 2017,
+   "mae_qx_ha": 2.689421,
+   "rmse_qx_ha": 3.461445,
+   "bias_qx_ha": -0.073924,
+   "n": 32
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "fold": 2018,
+   "mae_qx_ha": 4.920422,
+   "rmse_qx_ha": 5.986643,
+   "bias_qx_ha": -4.100118,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "fold": 2019,
+   "mae_qx_ha": 5.78177,
+   "rmse_qx_ha": 6.8545,
+   "bias_qx_ha": 4.423857,
+   "n": 32
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "fold": 2020,
+   "mae_qx_ha": 6.862318,
+   "rmse_qx_ha": 7.656939,
+   "bias_qx_ha": 6.352075,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "fold": 2021,
+   "mae_qx_ha": 5.569709,
+   "rmse_qx_ha": 6.943754,
+   "bias_qx_ha": -4.978199,
+   "n": 32
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "fold": 2022,
+   "mae_qx_ha": 5.600423,
+   "rmse_qx_ha": 6.847503,
+   "bias_qx_ha": 2.443141,
+   "n": 32
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "fold": 2023,
+   "mae_qx_ha": 4.576088,
+   "rmse_qx_ha": 6.315295,
+   "bias_qx_ha": -2.690837,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_ratio",
+   "fold": 2014,
+   "mae_qx_ha": 3.077589,
+   "rmse_qx_ha": 3.713303,
+   "bias_qx_ha": -0.109202,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_ratio",
+   "fold": 2015,
+   "mae_qx_ha": 4.590594,
+   "rmse_qx_ha": 5.619941,
+   "bias_qx_ha": -1.965258,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_ratio",
+   "fold": 2016,
+   "mae_qx_ha": 5.062713,
+   "rmse_qx_ha": 6.125002,
+   "bias_qx_ha": 3.168408,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_ratio",
+   "fold": 2017,
+   "mae_qx_ha": 3.053544,
+   "rmse_qx_ha": 3.531678,
+   "bias_qx_ha": 0.500516,
+   "n": 32
+  },
+  {
+   "model": "rf_constrained_ratio",
+   "fold": 2018,
+   "mae_qx_ha": 4.568652,
+   "rmse_qx_ha": 5.803057,
+   "bias_qx_ha": -3.546647,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_ratio",
+   "fold": 2019,
+   "mae_qx_ha": 6.423214,
+   "rmse_qx_ha": 7.590026,
+   "bias_qx_ha": 5.113822,
+   "n": 32
+  },
+  {
+   "model": "rf_constrained_ratio",
+   "fold": 2020,
+   "mae_qx_ha": 7.65529,
+   "rmse_qx_ha": 8.454754,
+   "bias_qx_ha": 7.099696,
+   "n": 33
+  },
+  {
+   "model": "rf_constrained_ratio",
+   "fold": 2021,
+   "mae_qx_ha": 5.875859,
+   "rmse_qx_ha": 7.20424,
+   "bias_qx_ha": -4.824576,
+   "n": 32
+  },
+  {
+   "model": "rf_constrained_ratio",
+   "fold": 2022,
+   "mae_qx_ha": 5.604833,
+   "rmse_qx_ha": 6.774129,
+   "bias_qx_ha": 2.401346,
+   "n": 32
+  },
+  {
+   "model": "rf_constrained_ratio",
+   "fold": 2023,
+   "mae_qx_ha": 5.239271,
+   "rmse_qx_ha": 7.058017,
+   "bias_qx_ha": -3.394221,
+   "n": 33
+  },
+  {
+   "model": "ridge_anomaly",
+   "fold": 2014,
+   "mae_qx_ha": 3.428896,
+   "rmse_qx_ha": 4.466906,
+   "bias_qx_ha": -0.341914,
+   "n": 33
+  },
+  {
+   "model": "ridge_anomaly",
+   "fold": 2015,
+   "mae_qx_ha": 4.46549,
+   "rmse_qx_ha": 5.768142,
+   "bias_qx_ha": 0.367386,
+   "n": 33
+  },
+  {
+   "model": "ridge_anomaly",
+   "fold": 2016,
+   "mae_qx_ha": 5.508772,
+   "rmse_qx_ha": 6.729978,
+   "bias_qx_ha": 2.126715,
+   "n": 33
+  },
+  {
+   "model": "ridge_anomaly",
+   "fold": 2017,
+   "mae_qx_ha": 3.47355,
+   "rmse_qx_ha": 4.258673,
+   "bias_qx_ha": 0.611143,
+   "n": 32
+  },
+  {
+   "model": "ridge_anomaly",
+   "fold": 2018,
+   "mae_qx_ha": 4.187995,
+   "rmse_qx_ha": 5.364934,
+   "bias_qx_ha": -3.136286,
+   "n": 33
+  },
+  {
+   "model": "ridge_anomaly",
+   "fold": 2019,
+   "mae_qx_ha": 4.586805,
+   "rmse_qx_ha": 5.895049,
+   "bias_qx_ha": -2.235525,
+   "n": 32
+  },
+  {
+   "model": "ridge_anomaly",
+   "fold": 2020,
+   "mae_qx_ha": 8.585906,
+   "rmse_qx_ha": 9.726042,
+   "bias_qx_ha": 8.388399,
+   "n": 33
+  },
+  {
+   "model": "ridge_anomaly",
+   "fold": 2021,
+   "mae_qx_ha": 6.348439,
+   "rmse_qx_ha": 8.029659,
+   "bias_qx_ha": -5.575387,
+   "n": 32
+  },
+  {
+   "model": "ridge_anomaly",
+   "fold": 2022,
+   "mae_qx_ha": 5.992365,
+   "rmse_qx_ha": 7.330755,
+   "bias_qx_ha": 4.321714,
+   "n": 32
+  },
+  {
+   "model": "ridge_anomaly",
+   "fold": 2023,
+   "mae_qx_ha": 5.048387,
+   "rmse_qx_ha": 5.581765,
+   "bias_qx_ha": 2.130857,
+   "n": 33
+  },
+  {
+   "model": "ridge_level",
+   "fold": 2014,
+   "mae_qx_ha": 3.424205,
+   "rmse_qx_ha": 4.453624,
+   "bias_qx_ha": -0.32469,
+   "n": 33
+  },
+  {
+   "model": "ridge_level",
+   "fold": 2015,
+   "mae_qx_ha": 4.637661,
+   "rmse_qx_ha": 5.896492,
+   "bias_qx_ha": 0.795222,
+   "n": 33
+  },
+  {
+   "model": "ridge_level",
+   "fold": 2016,
+   "mae_qx_ha": 5.518071,
+   "rmse_qx_ha": 6.739521,
+   "bias_qx_ha": 2.126799,
+   "n": 33
+  },
+  {
+   "model": "ridge_level",
+   "fold": 2017,
+   "mae_qx_ha": 3.448185,
+   "rmse_qx_ha": 4.237054,
+   "bias_qx_ha": 0.543966,
+   "n": 32
+  },
+  {
+   "model": "ridge_level",
+   "fold": 2018,
+   "mae_qx_ha": 4.230396,
+   "rmse_qx_ha": 5.379758,
+   "bias_qx_ha": -3.314211,
+   "n": 33
+  },
+  {
+   "model": "ridge_level",
+   "fold": 2019,
+   "mae_qx_ha": 4.558738,
+   "rmse_qx_ha": 5.893961,
+   "bias_qx_ha": -2.315487,
+   "n": 32
+  },
+  {
+   "model": "ridge_level",
+   "fold": 2020,
+   "mae_qx_ha": 8.534518,
+   "rmse_qx_ha": 9.693625,
+   "bias_qx_ha": 8.308307,
+   "n": 33
+  },
+  {
+   "model": "ridge_level",
+   "fold": 2021,
+   "mae_qx_ha": 7.537278,
+   "rmse_qx_ha": 9.235493,
+   "bias_qx_ha": -6.745215,
+   "n": 32
+  },
+  {
+   "model": "ridge_level",
+   "fold": 2022,
+   "mae_qx_ha": 5.662499,
+   "rmse_qx_ha": 7.002428,
+   "bias_qx_ha": 3.931292,
+   "n": 32
+  },
+  {
+   "model": "ridge_level",
+   "fold": 2023,
+   "mae_qx_ha": 4.894149,
+   "rmse_qx_ha": 5.541225,
+   "bias_qx_ha": 1.413531,
+   "n": 33
+  },
+  {
+   "model": "ridge_ratio",
+   "fold": 2014,
+   "mae_qx_ha": 3.171765,
+   "rmse_qx_ha": 4.385601,
+   "bias_qx_ha": -0.743472,
+   "n": 33
+  },
+  {
+   "model": "ridge_ratio",
+   "fold": 2015,
+   "mae_qx_ha": 5.083529,
+   "rmse_qx_ha": 6.661125,
+   "bias_qx_ha": -4.042917,
+   "n": 33
+  },
+  {
+   "model": "ridge_ratio",
+   "fold": 2016,
+   "mae_qx_ha": 5.2396,
+   "rmse_qx_ha": 6.381676,
+   "bias_qx_ha": 2.761159,
+   "n": 33
+  },
+  {
+   "model": "ridge_ratio",
+   "fold": 2017,
+   "mae_qx_ha": 2.757643,
+   "rmse_qx_ha": 3.720119,
+   "bias_qx_ha": -0.175971,
+   "n": 32
+  },
+  {
+   "model": "ridge_ratio",
+   "fold": 2018,
+   "mae_qx_ha": 3.91575,
+   "rmse_qx_ha": 5.171874,
+   "bias_qx_ha": -2.523058,
+   "n": 33
+  },
+  {
+   "model": "ridge_ratio",
+   "fold": 2019,
+   "mae_qx_ha": 6.281595,
+   "rmse_qx_ha": 7.724512,
+   "bias_qx_ha": -3.784614,
+   "n": 32
+  },
+  {
+   "model": "ridge_ratio",
+   "fold": 2020,
+   "mae_qx_ha": 7.398318,
+   "rmse_qx_ha": 8.449237,
+   "bias_qx_ha": 7.052954,
+   "n": 33
+  },
+  {
+   "model": "ridge_ratio",
+   "fold": 2021,
+   "mae_qx_ha": 6.285741,
+   "rmse_qx_ha": 7.851723,
+   "bias_qx_ha": -5.298031,
+   "n": 32
+  },
+  {
+   "model": "ridge_ratio",
+   "fold": 2022,
+   "mae_qx_ha": 5.893021,
+   "rmse_qx_ha": 7.184673,
+   "bias_qx_ha": 3.71813,
+   "n": 32
+  },
+  {
+   "model": "ridge_ratio",
+   "fold": 2023,
+   "mae_qx_ha": 5.032305,
+   "rmse_qx_ha": 5.582897,
+   "bias_qx_ha": 1.896487,
+   "n": 33
+  }
+ ],
+ "by_unit_test": [
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "n": 5,
+   "mae_qx_ha": 3.757827,
+   "bias_qx_ha": 1.283647
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "n": 5,
+   "mae_qx_ha": 4.015412,
+   "bias_qx_ha": 0.22276
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "n": 5,
+   "mae_qx_ha": 5.846456,
+   "bias_qx_ha": 0.340566
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "n": 5,
+   "mae_qx_ha": 13.30753,
+   "bias_qx_ha": 6.869763
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "n": 5,
+   "mae_qx_ha": 3.835788,
+   "bias_qx_ha": 0.768157
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "n": 5,
+   "mae_qx_ha": 11.593938,
+   "bias_qx_ha": 3.603782
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "n": 5,
+   "mae_qx_ha": 4.00525,
+   "bias_qx_ha": 0.018863
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "n": 5,
+   "mae_qx_ha": 2.484082,
+   "bias_qx_ha": 1.899995
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "n": 5,
+   "mae_qx_ha": 7.695354,
+   "bias_qx_ha": -7.449374
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "n": 5,
+   "mae_qx_ha": 8.550509,
+   "bias_qx_ha": 4.145075
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "n": 5,
+   "mae_qx_ha": 2.741771,
+   "bias_qx_ha": 2.055371
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "essaouira",
+   "unit_name": "Essaouira",
+   "n": 3,
+   "mae_qx_ha": 5.937704,
+   "bias_qx_ha": 5.937704
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "n": 5,
+   "mae_qx_ha": 7.117187,
+   "bias_qx_ha": -3.635358
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "n": 5,
+   "mae_qx_ha": 7.39306,
+   "bias_qx_ha": -2.499227
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "n": 5,
+   "mae_qx_ha": 4.629957,
+   "bias_qx_ha": -4.629957
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "n": 5,
+   "mae_qx_ha": 7.026338,
+   "bias_qx_ha": 3.920072
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "n": 5,
+   "mae_qx_ha": 5.92643,
+   "bias_qx_ha": -3.178124
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "n": 5,
+   "mae_qx_ha": 2.928667,
+   "bias_qx_ha": 0.510435
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "n": 5,
+   "mae_qx_ha": 7.243282,
+   "bias_qx_ha": -0.010654
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "n": 5,
+   "mae_qx_ha": 7.368586,
+   "bias_qx_ha": -6.580816
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "n": 5,
+   "mae_qx_ha": 5.128536,
+   "bias_qx_ha": 4.590313
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "n": 5,
+   "mae_qx_ha": 8.998555,
+   "bias_qx_ha": -3.638819
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "n": 5,
+   "mae_qx_ha": 4.233358,
+   "bias_qx_ha": 3.184734
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "n": 5,
+   "mae_qx_ha": 3.747419,
+   "bias_qx_ha": 3.299889
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "n": 5,
+   "mae_qx_ha": 3.536106,
+   "bias_qx_ha": 0.67399
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "n": 5,
+   "mae_qx_ha": 7.869887,
+   "bias_qx_ha": -3.175783
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "n": 5,
+   "mae_qx_ha": 6.802322,
+   "bias_qx_ha": 3.399204
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "n": 5,
+   "mae_qx_ha": 10.634079,
+   "bias_qx_ha": 3.250356
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "n": 5,
+   "mae_qx_ha": 5.566421,
+   "bias_qx_ha": -2.359589
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "n": 5,
+   "mae_qx_ha": 2.301089,
+   "bias_qx_ha": -1.29718
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "n": 5,
+   "mae_qx_ha": 7.924645,
+   "bias_qx_ha": -5.607487
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "n": 5,
+   "mae_qx_ha": 6.831657,
+   "bias_qx_ha": -6.275688
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "tiznit_sidi_ifni",
+   "unit_name": "Tiznit – Sidi Ifni",
+   "n": 4,
+   "mae_qx_ha": 2.71446,
+   "bias_qx_ha": 2.705095
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "n": 5,
+   "mae_qx_ha": 5.455092,
+   "bias_qx_ha": 3.646777
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "n": 5,
+   "mae_qx_ha": 4.179221,
+   "bias_qx_ha": -0.302328
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "n": 5,
+   "mae_qx_ha": 3.240741,
+   "bias_qx_ha": 0.666116
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "n": 5,
+   "mae_qx_ha": 11.535529,
+   "bias_qx_ha": 7.903537
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "n": 5,
+   "mae_qx_ha": 3.076125,
+   "bias_qx_ha": 0.873146
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "n": 5,
+   "mae_qx_ha": 8.33313,
+   "bias_qx_ha": 4.247125
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "n": 5,
+   "mae_qx_ha": 3.455875,
+   "bias_qx_ha": 1.913039
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "n": 5,
+   "mae_qx_ha": 1.833346,
+   "bias_qx_ha": 1.779347
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "n": 5,
+   "mae_qx_ha": 9.159387,
+   "bias_qx_ha": -4.564828
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "n": 5,
+   "mae_qx_ha": 7.020372,
+   "bias_qx_ha": 4.913129
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "n": 5,
+   "mae_qx_ha": 4.075464,
+   "bias_qx_ha": 3.060613
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "essaouira",
+   "unit_name": "Essaouira",
+   "n": 3,
+   "mae_qx_ha": 4.94902,
+   "bias_qx_ha": 4.94902
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "n": 5,
+   "mae_qx_ha": 7.15167,
+   "bias_qx_ha": -0.642606
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "n": 5,
+   "mae_qx_ha": 5.401424,
+   "bias_qx_ha": -0.632793
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "n": 5,
+   "mae_qx_ha": 4.708552,
+   "bias_qx_ha": -1.622565
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "n": 5,
+   "mae_qx_ha": 5.774381,
+   "bias_qx_ha": 4.039291
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "n": 5,
+   "mae_qx_ha": 5.778026,
+   "bias_qx_ha": -1.72776
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "n": 5,
+   "mae_qx_ha": 4.131813,
+   "bias_qx_ha": 3.082785
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "n": 5,
+   "mae_qx_ha": 6.954049,
+   "bias_qx_ha": 1.126155
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "n": 5,
+   "mae_qx_ha": 6.687773,
+   "bias_qx_ha": -5.471957
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "n": 5,
+   "mae_qx_ha": 5.687185,
+   "bias_qx_ha": 5.556557
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "n": 5,
+   "mae_qx_ha": 9.141761,
+   "bias_qx_ha": -0.879919
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "n": 5,
+   "mae_qx_ha": 4.530581,
+   "bias_qx_ha": 3.421162
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "n": 5,
+   "mae_qx_ha": 3.754461,
+   "bias_qx_ha": 3.040039
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "n": 5,
+   "mae_qx_ha": 5.275962,
+   "bias_qx_ha": 2.686767
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "n": 5,
+   "mae_qx_ha": 5.988746,
+   "bias_qx_ha": -3.124149
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "n": 5,
+   "mae_qx_ha": 5.742842,
+   "bias_qx_ha": 3.518923
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "n": 5,
+   "mae_qx_ha": 8.940519,
+   "bias_qx_ha": 4.049811
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "n": 5,
+   "mae_qx_ha": 5.19182,
+   "bias_qx_ha": -3.279332
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "n": 5,
+   "mae_qx_ha": 3.183196,
+   "bias_qx_ha": 2.198069
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "n": 5,
+   "mae_qx_ha": 7.185544,
+   "bias_qx_ha": -2.684448
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "n": 5,
+   "mae_qx_ha": 6.229167,
+   "bias_qx_ha": -5.719112
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "tiznit_sidi_ifni",
+   "unit_name": "Tiznit – Sidi Ifni",
+   "n": 4,
+   "mae_qx_ha": 2.765603,
+   "bias_qx_ha": 2.765603
+  }
+ ],
+ "error_distribution_test": {
+  "baseline_hist_mean": {
+   "bin_edges_qx_ha": [
+    -30.0,
+    -28.0,
+    -26.0,
+    -24.0,
+    -22.0,
+    -20.0,
+    -18.0,
+    -16.0,
+    -14.0,
+    -12.0,
+    -10.0,
+    -8.0,
+    -6.0,
+    -4.0,
+    -2.0,
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    14.0,
+    16.0,
+    18.0,
+    20.0,
+    22.0,
+    24.0,
+    26.0,
+    28.0,
+    30.0
+   ],
+   "counts": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    3,
+    2,
+    1,
+    7,
+    6,
+    12,
+    6,
+    13,
+    16,
+    15,
+    21,
+    22,
+    16,
+    9,
+    2,
+    1,
+    2,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "quantiles_qx_ha": {
+    "5": -15.036889101691347,
+    "25": -4.576974831173263,
+    "50": 1.2548863506706476,
+    "75": 5.0863058432177795,
+    "95": 9.731479732962482
+   }
+  },
+  "rf_constrained_anomaly": {
+   "bin_edges_qx_ha": [
+    -30.0,
+    -28.0,
+    -26.0,
+    -24.0,
+    -22.0,
+    -20.0,
+    -18.0,
+    -16.0,
+    -14.0,
+    -12.0,
+    -10.0,
+    -8.0,
+    -6.0,
+    -4.0,
+    -2.0,
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    14.0,
+    16.0,
+    18.0,
+    20.0,
+    22.0,
+    24.0,
+    26.0,
+    28.0,
+    30.0
+   ],
+   "counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    6,
+    7,
+    8,
+    7,
+    10,
+    5,
+    18,
+    16,
+    25,
+    21,
+    18,
+    7,
+    5,
+    4,
+    3,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "quantiles_qx_ha": {
+    "5": -11.46554810957935,
+    "25": -2.7825119546324957,
+    "50": 2.447433150245902,
+    "75": 5.544276718128179,
+    "95": 11.852721596553597
+   }
+  }
+ },
+ "scatter_test": [
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "fold": 2019,
+   "true_qx_ha": 6.51118,
+   "pred_qx_ha": 11.592518
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "fold": 2019,
+   "true_qx_ha": 9.037628,
+   "pred_qx_ha": 11.824849
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "fold": 2019,
+   "true_qx_ha": 20.82506,
+   "pred_qx_ha": 18.336738
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "fold": 2019,
+   "true_qx_ha": 8.080497,
+   "pred_qx_ha": 19.06054
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "fold": 2019,
+   "true_qx_ha": 18.603774,
+   "pred_qx_ha": 11.334945
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "fold": 2019,
+   "true_qx_ha": 20.302619,
+   "pred_qx_ha": 17.421868
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "fold": 2019,
+   "true_qx_ha": 12.694469,
+   "pred_qx_ha": 17.605181
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "fold": 2019,
+   "true_qx_ha": 4.37267,
+   "pred_qx_ha": 4.607452
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "fold": 2019,
+   "true_qx_ha": 23.205263,
+   "pred_qx_ha": 20.035612
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "fold": 2019,
+   "true_qx_ha": 12.39111,
+   "pred_qx_ha": 17.212788
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "fold": 2019,
+   "true_qx_ha": 24.631408,
+   "pred_qx_ha": 22.915406
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "essaouira",
+   "unit_name": "Essaouira",
+   "fold": 2019,
+   "true_qx_ha": 3.440343,
+   "pred_qx_ha": 7.796631
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "fold": 2019,
+   "true_qx_ha": 21.030007,
+   "pred_qx_ha": 16.440677
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "fold": 2019,
+   "true_qx_ha": 28.319195,
+   "pred_qx_ha": 24.684996
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "fold": 2019,
+   "true_qx_ha": 20.252451,
+   "pred_qx_ha": 15.150813
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "fold": 2019,
+   "true_qx_ha": 17.415028,
+   "pred_qx_ha": 9.649364
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "fold": 2019,
+   "true_qx_ha": 17.013183,
+   "pred_qx_ha": 14.424807
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "fold": 2019,
+   "true_qx_ha": 9.764799,
+   "pred_qx_ha": 12.310753
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "fold": 2019,
+   "true_qx_ha": 3.76472,
+   "pred_qx_ha": 8.801826
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "fold": 2019,
+   "true_qx_ha": 15.93907,
+   "pred_qx_ha": 17.908495
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "fold": 2019,
+   "true_qx_ha": 6.533933,
+   "pred_qx_ha": 9.820725
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "fold": 2019,
+   "true_qx_ha": 23.57438,
+   "pred_qx_ha": 21.422672
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "fold": 2019,
+   "true_qx_ha": 5.586139,
+   "pred_qx_ha": 10.674101
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "fold": 2019,
+   "true_qx_ha": 5.347406,
+   "pred_qx_ha": 7.964859
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "fold": 2019,
+   "true_qx_ha": 19.944591,
+   "pred_qx_ha": 20.195156
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "fold": 2019,
+   "true_qx_ha": 16.652959,
+   "pred_qx_ha": 13.177033
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "fold": 2019,
+   "true_qx_ha": 8.462,
+   "pred_qx_ha": 9.524894
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "fold": 2019,
+   "true_qx_ha": 7.705043,
+   "pred_qx_ha": 14.038149
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "fold": 2019,
+   "true_qx_ha": 18.20281,
+   "pred_qx_ha": 7.073712
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "fold": 2019,
+   "true_qx_ha": 13.267337,
+   "pred_qx_ha": 14.586859
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "fold": 2019,
+   "true_qx_ha": 18.147626,
+   "pred_qx_ha": 14.466595
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "fold": 2019,
+   "true_qx_ha": 17.625995,
+   "pred_qx_ha": 12.184293
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "fold": 2020,
+   "true_qx_ha": 12.542355,
+   "pred_qx_ha": 11.37159
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "fold": 2020,
+   "true_qx_ha": 8.004064,
+   "pred_qx_ha": 11.703665
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "fold": 2020,
+   "true_qx_ha": 12.01735,
+   "pred_qx_ha": 18.449844
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "fold": 2020,
+   "true_qx_ha": 1.992849,
+   "pred_qx_ha": 18.583147
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "fold": 2020,
+   "true_qx_ha": 8.630078,
+   "pred_qx_ha": 11.650981
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "fold": 2020,
+   "true_qx_ha": 1.664842,
+   "pred_qx_ha": 17.565905
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "fold": 2020,
+   "true_qx_ha": 16.792555,
+   "pred_qx_ha": 17.11411
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "fold": 2020,
+   "true_qx_ha": 0.19014,
+   "pred_qx_ha": 4.595713
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "fold": 2020,
+   "true_qx_ha": 19.558472,
+   "pred_qx_ha": 20.173423
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "fold": 2020,
+   "true_qx_ha": 7.245167,
+   "pred_qx_ha": 16.993621
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "fold": 2020,
+   "true_qx_ha": 19.822501,
+   "pred_qx_ha": 22.990015
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "essaouira",
+   "unit_name": "Essaouira",
+   "fold": 2020,
+   "true_qx_ha": 0.2,
+   "pred_qx_ha": 7.607227
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "fold": 2020,
+   "true_qx_ha": 10.287795,
+   "pred_qx_ha": 16.649283
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "fold": 2020,
+   "true_qx_ha": 19.053844,
+   "pred_qx_ha": 25.048416
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "fold": 2020,
+   "true_qx_ha": 16.806795,
+   "pred_qx_ha": 15.372624
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "fold": 2020,
+   "true_qx_ha": 1.131369,
+   "pred_qx_ha": 9.987001
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "fold": 2020,
+   "true_qx_ha": 7.666581,
+   "pred_qx_ha": 14.537345
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "fold": 2020,
+   "true_qx_ha": 6.513777,
+   "pred_qx_ha": 12.195028
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "fold": 2020,
+   "true_qx_ha": 0.099941,
+   "pred_qx_ha": 8.582821
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "fold": 2020,
+   "true_qx_ha": 26.578568,
+   "pred_qx_ha": 17.818976
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "fold": 2020,
+   "true_qx_ha": 1.493361,
+   "pred_qx_ha": 9.647736
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "fold": 2020,
+   "true_qx_ha": 13.405147,
+   "pred_qx_ha": 21.520477
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "fold": 2020,
+   "true_qx_ha": 8.609014,
+   "pred_qx_ha": 10.452886
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "fold": 2020,
+   "true_qx_ha": 3.097801,
+   "pred_qx_ha": 7.851056
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "fold": 2020,
+   "true_qx_ha": 16.995352,
+   "pred_qx_ha": 20.180417
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "fold": 2020,
+   "true_qx_ha": 8.421699,
+   "pred_qx_ha": 13.335029
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "fold": 2020,
+   "true_qx_ha": 1.313427,
+   "pred_qx_ha": 9.478681
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "fold": 2020,
+   "true_qx_ha": 0.439481,
+   "pred_qx_ha": 13.762796
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "fold": 2020,
+   "true_qx_ha": 4.251079,
+   "pred_qx_ha": 7.557586
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "fold": 2020,
+   "true_qx_ha": 15.165591,
+   "pred_qx_ha": 14.526881
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "fold": 2020,
+   "true_qx_ha": 8.833747,
+   "pred_qx_ha": 14.62664
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "fold": 2020,
+   "true_qx_ha": 11.030967,
+   "pred_qx_ha": 12.420889
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "tiznit_sidi_ifni",
+   "unit_name": "Tiznit – Sidi Ifni",
+   "fold": 2020,
+   "true_qx_ha": 0.086222,
+   "pred_qx_ha": 4.316064
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "fold": 2021,
+   "true_qx_ha": 12.63698,
+   "pred_qx_ha": 11.420372
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "fold": 2021,
+   "true_qx_ha": 17.899748,
+   "pred_qx_ha": 11.549515
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "fold": 2021,
+   "true_qx_ha": 29.446574,
+   "pred_qx_ha": 18.17017
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "fold": 2021,
+   "true_qx_ha": 33.986303,
+   "pred_qx_ha": 17.891885
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "fold": 2021,
+   "true_qx_ha": 11.925359,
+   "pred_qx_ha": 11.52511
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "fold": 2021,
+   "true_qx_ha": 33.903351,
+   "pred_qx_ha": 16.808712
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "fold": 2021,
+   "true_qx_ha": 25.194916,
+   "pred_qx_ha": 17.084878
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "fold": 2021,
+   "true_qx_ha": 5.846141,
+   "pred_qx_ha": 4.385924
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "fold": 2021,
+   "true_qx_ha": 41.65958,
+   "pred_qx_ha": 20.1478
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "fold": 2021,
+   "true_qx_ha": 27.583361,
+   "pred_qx_ha": 16.569775
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "fold": 2021,
+   "true_qx_ha": 22.281207,
+   "pred_qx_ha": 22.858035
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "fold": 2021,
+   "true_qx_ha": 35.254295,
+   "pred_qx_ha": 16.372696
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "fold": 2021,
+   "true_qx_ha": 38.843039,
+   "pred_qx_ha": 24.503455
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "fold": 2021,
+   "true_qx_ha": 27.427386,
+   "pred_qx_ha": 15.432381
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "fold": 2021,
+   "true_qx_ha": 6.653839,
+   "pred_qx_ha": 9.618016
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "fold": 2021,
+   "true_qx_ha": 26.834328,
+   "pred_qx_ha": 14.251063
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "fold": 2021,
+   "true_qx_ha": 17.515235,
+   "pred_qx_ha": 11.948017
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "fold": 2021,
+   "true_qx_ha": 16.044553,
+   "pred_qx_ha": 8.229368
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "fold": 2021,
+   "true_qx_ha": 29.996084,
+   "pred_qx_ha": 18.199828
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "fold": 2021,
+   "true_qx_ha": 10.585575,
+   "pred_qx_ha": 9.240018
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "fold": 2021,
+   "true_qx_ha": 39.6815,
+   "pred_qx_ha": 21.167636
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "fold": 2021,
+   "true_qx_ha": 12.997617,
+   "pred_qx_ha": 10.376058
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "fold": 2021,
+   "true_qx_ha": 8.771829,
+   "pred_qx_ha": 7.653004
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "fold": 2021,
+   "true_qx_ha": 19.673314,
+   "pred_qx_ha": 20.003469
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "fold": 2021,
+   "true_qx_ha": 28.194996,
+   "pred_qx_ha": 13.121406
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "fold": 2021,
+   "true_qx_ha": 17.646257,
+   "pred_qx_ha": 9.138462
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "fold": 2021,
+   "true_qx_ha": 31.666967,
+   "pred_qx_ha": 13.207658
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "fold": 2021,
+   "true_qx_ha": 16.105744,
+   "pred_qx_ha": 7.419815
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "fold": 2021,
+   "true_qx_ha": 21.020906,
+   "pred_qx_ha": 14.554651
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "fold": 2021,
+   "true_qx_ha": 34.605512,
+   "pred_qx_ha": 14.385269
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "fold": 2021,
+   "true_qx_ha": 29.978836,
+   "pred_qx_ha": 12.362976
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "tiznit_sidi_ifni",
+   "unit_name": "Tiznit – Sidi Ifni",
+   "fold": 2021,
+   "true_qx_ha": 3.911808,
+   "pred_qx_ha": 3.89308
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "fold": 2022,
+   "true_qx_ha": 3.946689,
+   "pred_qx_ha": 11.469036
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "fold": 2022,
+   "true_qx_ha": 14.934921,
+   "pred_qx_ha": 11.803524
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "fold": 2022,
+   "true_qx_ha": 15.385428,
+   "pred_qx_ha": 18.64002
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "fold": 2022,
+   "true_qx_ha": 1.094597,
+   "pred_qx_ha": 18.535661
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "fold": 2022,
+   "true_qx_ha": 5.409495,
+   "pred_qx_ha": 11.54112
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "fold": 2022,
+   "true_qx_ha": 0.944792,
+   "pred_qx_ha": 17.585741
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "fold": 2022,
+   "true_qx_ha": 12.932698,
+   "pred_qx_ha": 17.760714
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "fold": 2022,
+   "true_qx_ha": 1.596712,
+   "pred_qx_ha": 4.452297
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "fold": 2022,
+   "true_qx_ha": 28.629282,
+   "pred_qx_ha": 21.008271
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "fold": 2022,
+   "true_qx_ha": 2.917242,
+   "pred_qx_ha": 17.028674
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "fold": 2022,
+   "true_qx_ha": 16.548836,
+   "pred_qx_ha": 22.834962
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "fold": 2022,
+   "true_qx_ha": 14.816346,
+   "pred_qx_ha": 17.15943
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "fold": 2022,
+   "true_qx_ha": 19.458412,
+   "pred_qx_ha": 25.69842
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "fold": 2022,
+   "true_qx_ha": 20.452089,
+   "pred_qx_ha": 15.912181
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "fold": 2022,
+   "true_qx_ha": 0.525628,
+   "pred_qx_ha": 9.499449
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "fold": 2022,
+   "true_qx_ha": 15.122036,
+   "pred_qx_ha": 14.754394
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "fold": 2022,
+   "true_qx_ha": 12.658346,
+   "pred_qx_ha": 12.179984
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "fold": 2022,
+   "true_qx_ha": 3.98039,
+   "pred_qx_ha": 8.541975
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "fold": 2022,
+   "true_qx_ha": 26.321982,
+   "pred_qx_ha": 18.691338
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "fold": 2022,
+   "true_qx_ha": 1.47074,
+   "pred_qx_ha": 9.304092
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "fold": 2022,
+   "true_qx_ha": 16.655035,
+   "pred_qx_ha": 21.939047
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "fold": 2022,
+   "true_qx_ha": 2.431281,
+   "pred_qx_ha": 10.48092
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "fold": 2022,
+   "true_qx_ha": 1.289903,
+   "pred_qx_ha": 7.697757
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "fold": 2022,
+   "true_qx_ha": 13.226637,
+   "pred_qx_ha": 19.986092
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "fold": 2022,
+   "true_qx_ha": 6.927541,
+   "pred_qx_ha": 13.749473
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "fold": 2022,
+   "true_qx_ha": 0.069807,
+   "pred_qx_ha": 9.478774
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "fold": 2022,
+   "true_qx_ha": 2.567839,
+   "pred_qx_ha": 13.946031
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "fold": 2022,
+   "true_qx_ha": 7.609208,
+   "pred_qx_ha": 7.767252
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "fold": 2022,
+   "true_qx_ha": 13.633827,
+   "pred_qx_ha": 14.824078
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "fold": 2022,
+   "true_qx_ha": 16.027505,
+   "pred_qx_ha": 15.194079
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "fold": 2022,
+   "true_qx_ha": 15.256202,
+   "pred_qx_ha": 13.06761
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "tiznit_sidi_ifni",
+   "unit_name": "Tiznit – Sidi Ifni",
+   "fold": 2022,
+   "true_qx_ha": 0.128848,
+   "pred_qx_ha": 3.894782
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "fold": 2023,
+   "true_qx_ha": 14.977791,
+   "pred_qx_ha": 11.179715
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "fold": 2023,
+   "true_qx_ha": 7.815355,
+   "pred_qx_ha": 11.923963
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "fold": 2023,
+   "true_qx_ha": 12.729369,
+   "pred_qx_ha": 18.509837
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "fold": 2023,
+   "true_qx_ha": 12.433025,
+   "pred_qx_ha": 17.864851
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "fold": 2023,
+   "true_qx_ha": 8.947956,
+   "pred_qx_ha": 11.305289
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "fold": 2023,
+   "true_qx_ha": 11.409936,
+   "pred_qx_ha": 16.862221
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "fold": 2023,
+   "true_qx_ha": 19.245256,
+   "pred_qx_ha": 17.389328
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "fold": 2023,
+   "true_qx_ha": 0.863889,
+   "pred_qx_ha": 4.328141
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "fold": 2023,
+   "true_qx_ha": 26.860762,
+   "pred_qx_ha": 21.301387
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "fold": 2023,
+   "true_qx_ha": 13.406823,
+   "pred_qx_ha": 16.464217
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "fold": 2023,
+   "true_qx_ha": 20.6308,
+   "pred_qx_ha": 22.593188
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "essaouira",
+   "unit_name": "Essaouira",
+   "fold": 2023,
+   "true_qx_ha": 1.248997,
+   "pred_qx_ha": 7.298593
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "fold": 2023,
+   "true_qx_ha": 20.476141,
+   "pred_qx_ha": 17.065706
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "fold": 2023,
+   "true_qx_ha": 31.975355,
+   "pred_qx_ha": 25.21842
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "fold": 2023,
+   "true_qx_ha": 16.165854,
+   "pred_qx_ha": 16.086793
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "fold": 2023,
+   "true_qx_ha": 2.581907,
+   "pred_qx_ha": 9.154302
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "fold": 2023,
+   "true_qx_ha": 21.990636,
+   "pred_qx_ha": 14.768534
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "fold": 2023,
+   "true_qx_ha": 11.828566,
+   "pred_qx_ha": 12.199119
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "fold": 2023,
+   "true_qx_ha": 18.686185,
+   "pred_qx_ha": 8.36653
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "fold": 2023,
+   "true_qx_ha": 25.683577,
+   "pred_qx_ha": 18.996564
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "fold": 2023,
+   "true_qx_ha": 3.925428,
+   "pred_qx_ha": 8.94803
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "fold": 2023,
+   "true_qx_ha": 32.655549,
+   "pred_qx_ha": 21.727687
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "fold": 2023,
+   "true_qx_ha": 6.607563,
+   "pred_qx_ha": 10.171319
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "fold": 2023,
+   "true_qx_ha": 3.611591,
+   "pred_qx_ha": 7.451301
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "fold": 2023,
+   "true_qx_ha": 26.803409,
+   "pred_qx_ha": 19.64812
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "fold": 2023,
+   "true_qx_ha": 22.541255,
+   "pred_qx_ha": 13.476595
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "fold": 2023,
+   "true_qx_ha": 2.25019,
+   "pred_qx_ha": 9.116891
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "fold": 2023,
+   "true_qx_ha": 9.831935,
+   "pred_qx_ha": 13.508408
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "fold": 2023,
+   "true_qx_ha": 3.208644,
+   "pred_qx_ha": 7.761174
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "fold": 2023,
+   "true_qx_ha": 16.667175,
+   "pred_qx_ha": 14.776468
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "fold": 2023,
+   "true_qx_ha": 24.321763,
+   "pred_qx_ha": 15.226134
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "fold": 2023,
+   "true_qx_ha": 20.673994,
+   "pred_qx_ha": 13.151787
+  },
+  {
+   "model": "baseline_hist_mean",
+   "unit_id": "tiznit_sidi_ifni",
+   "unit_name": "Tiznit – Sidi Ifni",
+   "fold": 2023,
+   "true_qx_ha": 0.737621,
+   "pred_qx_ha": 3.580954
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "fold": 2019,
+   "true_qx_ha": 6.51118,
+   "pred_qx_ha": 16.098227
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "fold": 2019,
+   "true_qx_ha": 9.037628,
+   "pred_qx_ha": 11.513249
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "fold": 2019,
+   "true_qx_ha": 20.82506,
+   "pred_qx_ha": 22.046128
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "fold": 2019,
+   "true_qx_ha": 8.080497,
+   "pred_qx_ha": 26.742758
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "fold": 2019,
+   "true_qx_ha": 18.603774,
+   "pred_qx_ha": 13.566642
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "fold": 2019,
+   "true_qx_ha": 20.302619,
+   "pred_qx_ha": 24.142225
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "fold": 2019,
+   "true_qx_ha": 12.694469,
+   "pred_qx_ha": 21.074745
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "fold": 2019,
+   "true_qx_ha": 4.37267,
+   "pred_qx_ha": 7.01162
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "fold": 2019,
+   "true_qx_ha": 23.205263,
+   "pred_qx_ha": 28.703939
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "fold": 2019,
+   "true_qx_ha": 12.39111,
+   "pred_qx_ha": 21.606725
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "fold": 2019,
+   "true_qx_ha": 24.631408,
+   "pred_qx_ha": 28.182765
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "essaouira",
+   "unit_name": "Essaouira",
+   "fold": 2019,
+   "true_qx_ha": 3.440343,
+   "pred_qx_ha": 8.243276
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "fold": 2019,
+   "true_qx_ha": 21.030007,
+   "pred_qx_ha": 25.285304
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "fold": 2019,
+   "true_qx_ha": 28.319195,
+   "pred_qx_ha": 33.111244
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "fold": 2019,
+   "true_qx_ha": 20.252451,
+   "pred_qx_ha": 23.051347
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "fold": 2019,
+   "true_qx_ha": 17.415028,
+   "pred_qx_ha": 13.077304
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "fold": 2019,
+   "true_qx_ha": 17.013183,
+   "pred_qx_ha": 22.57266
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "fold": 2019,
+   "true_qx_ha": 9.764799,
+   "pred_qx_ha": 17.452135
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "fold": 2019,
+   "true_qx_ha": 3.76472,
+   "pred_qx_ha": 14.178237
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "fold": 2019,
+   "true_qx_ha": 15.93907,
+   "pred_qx_ha": 18.978609
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "fold": 2019,
+   "true_qx_ha": 6.533933,
+   "pred_qx_ha": 13.299126
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "fold": 2019,
+   "true_qx_ha": 23.57438,
+   "pred_qx_ha": 30.828384
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "fold": 2019,
+   "true_qx_ha": 5.586139,
+   "pred_qx_ha": 12.914021
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "fold": 2019,
+   "true_qx_ha": 5.347406,
+   "pred_qx_ha": 10.249224
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "fold": 2019,
+   "true_qx_ha": 19.944591,
+   "pred_qx_ha": 24.555297
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "fold": 2019,
+   "true_qx_ha": 16.652959,
+   "pred_qx_ha": 15.794454
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "fold": 2019,
+   "true_qx_ha": 8.462,
+   "pred_qx_ha": 12.266636
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "fold": 2019,
+   "true_qx_ha": 7.705043,
+   "pred_qx_ha": 19.110867
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "fold": 2019,
+   "true_qx_ha": 18.20281,
+   "pred_qx_ha": 6.709572
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "fold": 2019,
+   "true_qx_ha": 13.267337,
+   "pred_qx_ha": 17.972605
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "fold": 2019,
+   "true_qx_ha": 18.147626,
+   "pred_qx_ha": 22.043137
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "fold": 2019,
+   "true_qx_ha": 17.625995,
+   "pred_qx_ha": 17.825659
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "fold": 2020,
+   "true_qx_ha": 12.542355,
+   "pred_qx_ha": 15.494541
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "fold": 2020,
+   "true_qx_ha": 8.004064,
+   "pred_qx_ha": 13.9459
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "fold": 2020,
+   "true_qx_ha": 12.01735,
+   "pred_qx_ha": 18.211662
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "fold": 2020,
+   "true_qx_ha": 1.992849,
+   "pred_qx_ha": 16.242824
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "fold": 2020,
+   "true_qx_ha": 8.630078,
+   "pred_qx_ha": 13.909089
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "fold": 2020,
+   "true_qx_ha": 1.664842,
+   "pred_qx_ha": 16.285218
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "fold": 2020,
+   "true_qx_ha": 16.792555,
+   "pred_qx_ha": 19.257024
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "fold": 2020,
+   "true_qx_ha": 0.19014,
+   "pred_qx_ha": 4.205512
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "fold": 2020,
+   "true_qx_ha": 19.558472,
+   "pred_qx_ha": 25.546194
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "fold": 2020,
+   "true_qx_ha": 7.245167,
+   "pred_qx_ha": 15.67661
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "fold": 2020,
+   "true_qx_ha": 19.822501,
+   "pred_qx_ha": 26.539431
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "essaouira",
+   "unit_name": "Essaouira",
+   "fold": 2020,
+   "true_qx_ha": 0.2,
+   "pred_qx_ha": 6.8959
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "fold": 2020,
+   "true_qx_ha": 10.287795,
+   "pred_qx_ha": 22.305159
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "fold": 2020,
+   "true_qx_ha": 19.053844,
+   "pred_qx_ha": 23.05926
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "fold": 2020,
+   "true_qx_ha": 16.806795,
+   "pred_qx_ha": 21.722865
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "fold": 2020,
+   "true_qx_ha": 1.131369,
+   "pred_qx_ha": 9.841125
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "fold": 2020,
+   "true_qx_ha": 7.666581,
+   "pred_qx_ha": 12.232768
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "fold": 2020,
+   "true_qx_ha": 6.513777,
+   "pred_qx_ha": 16.550364
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "fold": 2020,
+   "true_qx_ha": 0.099941,
+   "pred_qx_ha": 7.266137
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "fold": 2020,
+   "true_qx_ha": 26.578568,
+   "pred_qx_ha": 18.159571
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "fold": 2020,
+   "true_qx_ha": 1.493361,
+   "pred_qx_ha": 12.511666
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "fold": 2020,
+   "true_qx_ha": 13.405147,
+   "pred_qx_ha": 25.281389
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "fold": 2020,
+   "true_qx_ha": 8.609014,
+   "pred_qx_ha": 13.418815
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "fold": 2020,
+   "true_qx_ha": 3.097801,
+   "pred_qx_ha": 10.215158
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "fold": 2020,
+   "true_qx_ha": 16.995352,
+   "pred_qx_ha": 23.676614
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "fold": 2020,
+   "true_qx_ha": 8.421699,
+   "pred_qx_ha": 11.401207
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "fold": 2020,
+   "true_qx_ha": 1.313427,
+   "pred_qx_ha": 8.623543
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "fold": 2020,
+   "true_qx_ha": 0.439481,
+   "pred_qx_ha": 12.57269
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "fold": 2020,
+   "true_qx_ha": 4.251079,
+   "pred_qx_ha": 7.350102
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "fold": 2020,
+   "true_qx_ha": 15.165591,
+   "pred_qx_ha": 18.960479
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "fold": 2020,
+   "true_qx_ha": 8.833747,
+   "pred_qx_ha": 16.190978
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "fold": 2020,
+   "true_qx_ha": 11.030967,
+   "pred_qx_ha": 12.106442
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "tiznit_sidi_ifni",
+   "unit_name": "Tiznit – Sidi Ifni",
+   "fold": 2020,
+   "true_qx_ha": 0.086222,
+   "pred_qx_ha": 3.904187
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "fold": 2021,
+   "true_qx_ha": 12.63698,
+   "pred_qx_ha": 15.931716
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "fold": 2021,
+   "true_qx_ha": 17.899748,
+   "pred_qx_ha": 8.873265
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "fold": 2021,
+   "true_qx_ha": 29.446574,
+   "pred_qx_ha": 23.149089
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "fold": 2021,
+   "true_qx_ha": 33.986303,
+   "pred_qx_ha": 24.906323
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "fold": 2021,
+   "true_qx_ha": 11.925359,
+   "pred_qx_ha": 11.759792
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "fold": 2021,
+   "true_qx_ha": 33.903351,
+   "pred_qx_ha": 23.68834
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "fold": 2021,
+   "true_qx_ha": 25.194916,
+   "pred_qx_ha": 21.337827
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "fold": 2021,
+   "true_qx_ha": 5.846141,
+   "pred_qx_ha": 5.711146
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "fold": 2021,
+   "true_qx_ha": 41.65958,
+   "pred_qx_ha": 28.848232
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "fold": 2021,
+   "true_qx_ha": 27.583361,
+   "pred_qx_ha": 22.8003
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "fold": 2021,
+   "true_qx_ha": 22.281207,
+   "pred_qx_ha": 20.562765
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "fold": 2021,
+   "true_qx_ha": 35.254295,
+   "pred_qx_ha": 25.144599
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "fold": 2021,
+   "true_qx_ha": 38.843039,
+   "pred_qx_ha": 32.529555
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "fold": 2021,
+   "true_qx_ha": 27.427386,
+   "pred_qx_ha": 22.460416
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "fold": 2021,
+   "true_qx_ha": 6.653839,
+   "pred_qx_ha": 11.186718
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "fold": 2021,
+   "true_qx_ha": 26.834328,
+   "pred_qx_ha": 21.794808
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "fold": 2021,
+   "true_qx_ha": 17.515235,
+   "pred_qx_ha": 16.889765
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "fold": 2021,
+   "true_qx_ha": 16.044553,
+   "pred_qx_ha": 15.118186
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "fold": 2021,
+   "true_qx_ha": 29.996084,
+   "pred_qx_ha": 23.082221
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "fold": 2021,
+   "true_qx_ha": 10.585575,
+   "pred_qx_ha": 10.259005
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "fold": 2021,
+   "true_qx_ha": 39.6815,
+   "pred_qx_ha": 30.250632
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "fold": 2021,
+   "true_qx_ha": 12.997617,
+   "pred_qx_ha": 10.224068
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "fold": 2021,
+   "true_qx_ha": 8.771829,
+   "pred_qx_ha": 6.985774
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "fold": 2021,
+   "true_qx_ha": 19.673314,
+   "pred_qx_ha": 20.517073
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "fold": 2021,
+   "true_qx_ha": 28.194996,
+   "pred_qx_ha": 19.583753
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "fold": 2021,
+   "true_qx_ha": 17.646257,
+   "pred_qx_ha": 12.086458
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "fold": 2021,
+   "true_qx_ha": 31.666967,
+   "pred_qx_ha": 20.084446
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "fold": 2021,
+   "true_qx_ha": 16.105744,
+   "pred_qx_ha": 8.403979
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "fold": 2021,
+   "true_qx_ha": 21.020906,
+   "pred_qx_ha": 19.662859
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "fold": 2021,
+   "true_qx_ha": 34.605512,
+   "pred_qx_ha": 21.874163
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "fold": 2021,
+   "true_qx_ha": 29.978836,
+   "pred_qx_ha": 16.058899
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "tiznit_sidi_ifni",
+   "unit_name": "Tiznit – Sidi Ifni",
+   "fold": 2021,
+   "true_qx_ha": 3.911808,
+   "pred_qx_ha": 4.704597
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "fold": 2022,
+   "true_qx_ha": 3.946689,
+   "pred_qx_ha": 10.867392
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "fold": 2022,
+   "true_qx_ha": 14.934921,
+   "pred_qx_ha": 12.757533
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "fold": 2022,
+   "true_qx_ha": 15.385428,
+   "pred_qx_ha": 15.24635
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "fold": 2022,
+   "true_qx_ha": 1.094597,
+   "pred_qx_ha": 16.334298
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "fold": 2022,
+   "true_qx_ha": 5.409495,
+   "pred_qx_ha": 10.003663
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "fold": 2022,
+   "true_qx_ha": 0.944792,
+   "pred_qx_ha": 13.55008
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "fold": 2022,
+   "true_qx_ha": 12.932698,
+   "pred_qx_ha": 15.363095
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "fold": 2022,
+   "true_qx_ha": 1.596712,
+   "pred_qx_ha": 3.05637
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "fold": 2022,
+   "true_qx_ha": 28.629282,
+   "pred_qx_ha": 16.48274
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "fold": 2022,
+   "true_qx_ha": 2.917242,
+   "pred_qx_ha": 15.103935
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "fold": 2022,
+   "true_qx_ha": 16.548836,
+   "pred_qx_ha": 24.120741
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "fold": 2022,
+   "true_qx_ha": 14.816346,
+   "pred_qx_ha": 13.005777
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "fold": 2022,
+   "true_qx_ha": 19.458412,
+   "pred_qx_ha": 22.582526
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "fold": 2022,
+   "true_qx_ha": 20.452089,
+   "pred_qx_ha": 11.952018
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "fold": 2022,
+   "true_qx_ha": 0.525628,
+   "pred_qx_ha": 7.994593
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "fold": 2022,
+   "true_qx_ha": 15.122036,
+   "pred_qx_ha": 12.336536
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "fold": 2022,
+   "true_qx_ha": 12.658346,
+   "pred_qx_ha": 12.970918
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "fold": 2022,
+   "true_qx_ha": 3.98039,
+   "pred_qx_ha": 6.601187
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "fold": 2022,
+   "true_qx_ha": 26.321982,
+   "pred_qx_ha": 16.12526
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "fold": 2022,
+   "true_qx_ha": 1.47074,
+   "pred_qx_ha": 9.507781
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "fold": 2022,
+   "true_qx_ha": 16.655035,
+   "pred_qx_ha": 18.179394
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "fold": 2022,
+   "true_qx_ha": 2.431281,
+   "pred_qx_ha": 9.868777
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "fold": 2022,
+   "true_qx_ha": 1.289903,
+   "pred_qx_ha": 5.21984
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "fold": 2022,
+   "true_qx_ha": 13.226637,
+   "pred_qx_ha": 20.99773
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "fold": 2022,
+   "true_qx_ha": 6.927541,
+   "pred_qx_ha": 11.109526
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "fold": 2022,
+   "true_qx_ha": 0.069807,
+   "pred_qx_ha": 7.714659
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "fold": 2022,
+   "true_qx_ha": 2.567839,
+   "pred_qx_ha": 11.504629
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "fold": 2022,
+   "true_qx_ha": 7.609208,
+   "pred_qx_ha": 5.626332
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "fold": 2022,
+   "true_qx_ha": 13.633827,
+   "pred_qx_ha": 12.529058
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "fold": 2022,
+   "true_qx_ha": 16.027505,
+   "pred_qx_ha": 11.977652
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "fold": 2022,
+   "true_qx_ha": 15.256202,
+   "pred_qx_ha": 9.633059
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "tiznit_sidi_ifni",
+   "unit_name": "Tiznit – Sidi Ifni",
+   "fold": 2022,
+   "true_qx_ha": 0.128848,
+   "pred_qx_ha": 2.827344
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "al_hoceima",
+   "unit_name": "Al Hoceïma",
+   "fold": 2023,
+   "true_qx_ha": 14.977791,
+   "pred_qx_ha": 10.457004
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "azilal",
+   "unit_name": "Azilal",
+   "fold": 2023,
+   "true_qx_ha": 7.815355,
+   "pred_qx_ha": 9.09013
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "beni_mellal_fbs",
+   "unit_name": "Béni Mellal – Fquih Ben Salah",
+   "fold": 2023,
+   "true_qx_ha": 12.729369,
+   "pred_qx_ha": 15.081132
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "benslimane",
+   "unit_name": "Benslimane",
+   "fold": 2023,
+   "true_qx_ha": 12.433025,
+   "pred_qx_ha": 12.878754
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "boulemane",
+   "unit_name": "Boulemane",
+   "fold": 2023,
+   "true_qx_ha": 8.947956,
+   "pred_qx_ha": 8.643208
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "casablanca",
+   "unit_name": "Casablanca – Mohammédia – Médiouna – Nouaceur",
+   "fold": 2023,
+   "true_qx_ha": 11.409936,
+   "pred_qx_ha": 11.795303
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chefchaouen_ouezzane",
+   "unit_name": "Chefchaouen – Ouezzane",
+   "fold": 2023,
+   "true_qx_ha": 19.245256,
+   "pred_qx_ha": 19.392399
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "chichaoua",
+   "unit_name": "Chichaoua",
+   "fold": 2023,
+   "true_qx_ha": 0.863889,
+   "pred_qx_ha": 1.78164
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_hajeb",
+   "unit_name": "El Hajeb",
+   "fold": 2023,
+   "true_qx_ha": 26.860762,
+   "pred_qx_ha": 17.508117
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "el_jadida_sidi_bennour",
+   "unit_name": "El Jadida – Sidi Bennour",
+   "fold": 2023,
+   "true_qx_ha": 13.406823,
+   "pred_qx_ha": 12.921775
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "errachidia",
+   "unit_name": "Errachidia",
+   "fold": 2023,
+   "true_qx_ha": 20.6308,
+   "pred_qx_ha": 19.812115
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "essaouira",
+   "unit_name": "Essaouira",
+   "fold": 2023,
+   "true_qx_ha": 1.248997,
+   "pred_qx_ha": 4.597223
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "fes",
+   "unit_name": "Fès – Moulay Yacoub – Sefrou",
+   "fold": 2023,
+   "true_qx_ha": 20.476141,
+   "pred_qx_ha": 12.910716
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "gharb",
+   "unit_name": "Kénitra – Sidi Kacem – Sidi Slimane",
+   "fold": 2023,
+   "true_qx_ha": 31.975355,
+   "pred_qx_ha": 23.203296
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ifrane",
+   "unit_name": "Ifrane",
+   "fold": 2023,
+   "true_qx_ha": 16.165854,
+   "pred_qx_ha": 13.805101
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "kelaa_rehamna",
+   "unit_name": "El Kelâa des Sraghna – Rehamna",
+   "fold": 2023,
+   "true_qx_ha": 2.581907,
+   "pred_qx_ha": 6.404487
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khemisset",
+   "unit_name": "Khémisset",
+   "fold": 2023,
+   "true_qx_ha": 21.990636,
+   "pred_qx_ha": 11.051191
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khenifra_midelt",
+   "unit_name": "Khénifra – Midelt",
+   "fold": 2023,
+   "true_qx_ha": 11.828566,
+   "pred_qx_ha": 9.831465
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "khouribga",
+   "unit_name": "Khouribga",
+   "fold": 2023,
+   "true_qx_ha": 18.686185,
+   "pred_qx_ha": 5.042817
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "larache",
+   "unit_name": "Larache",
+   "fold": 2023,
+   "true_qx_ha": 25.683577,
+   "pred_qx_ha": 20.813833
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "marrakech_haouz",
+   "unit_name": "Marrakech – Al Haouz",
+   "fold": 2023,
+   "true_qx_ha": 3.925428,
+   "pred_qx_ha": 6.214246
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "meknes",
+   "unit_name": "Meknès",
+   "fold": 2023,
+   "true_qx_ha": 32.655549,
+   "pred_qx_ha": 17.032216
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "nador_driouch",
+   "unit_name": "Nador – Driouch",
+   "fold": 2023,
+   "true_qx_ha": 6.607563,
+   "pred_qx_ha": 6.911741
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "oriental_oujda",
+   "unit_name": "Oujda-Angad – Berkane – Taourirt – Jerada",
+   "fold": 2023,
+   "true_qx_ha": 3.611591,
+   "pred_qx_ha": 4.648731
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "ouarzazate_draa",
+   "unit_name": "Ouarzazate – Zagora – Tinghir",
+   "fold": 2023,
+   "true_qx_ha": 26.803409,
+   "pred_qx_ha": 20.330422
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "rabat_sale",
+   "unit_name": "Rabat – Salé – Skhirate-Témara",
+   "fold": 2023,
+   "true_qx_ha": 22.541255,
+   "pred_qx_ha": 9.228765
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "safi_youssoufia",
+   "unit_name": "Safi – Youssoufia",
+   "fold": 2023,
+   "true_qx_ha": 2.25019,
+   "pred_qx_ha": 6.644999
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "settat_berrechid",
+   "unit_name": "Settat – Berrechid",
+   "fold": 2023,
+   "true_qx_ha": 9.831935,
+   "pred_qx_ha": 9.187685
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "souss",
+   "unit_name": "Agadir – Inezgane – Chtouka – Taroudant",
+   "fold": 2023,
+   "true_qx_ha": 3.208644,
+   "pred_qx_ha": 4.890842
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "tanger_tetouan",
+   "unit_name": "Tanger-Assilah – Tétouan",
+   "fold": 2023,
+   "true_qx_ha": 16.667175,
+   "pred_qx_ha": 21.620182
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taounate",
+   "unit_name": "Taounate",
+   "fold": 2023,
+   "true_qx_ha": 24.321763,
+   "pred_qx_ha": 16.427986
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "taza_guercif",
+   "unit_name": "Taza – Guercif",
+   "fold": 2023,
+   "true_qx_ha": 20.673994,
+   "pred_qx_ha": 10.346378
+  },
+  {
+   "model": "rf_constrained_anomaly",
+   "unit_id": "tiznit_sidi_ifni",
+   "unit_name": "Tiznit – Sidi Ifni",
+   "fold": 2023,
+   "true_qx_ha": 0.737621,
+   "pred_qx_ha": 4.490783
+  }
+ ],
+ "national": {
+  "baseline_hist_mean": [
+   {
+    "fold": 2014,
+    "observed_t_ha": 1.497738,
+    "predicted_t_ha": 1.277248,
+    "n_units": 33,
+    "campaign_label": "2013-14"
+   },
+   {
+    "fold": 2015,
+    "observed_t_ha": 2.186518,
+    "predicted_t_ha": 1.228099,
+    "n_units": 33,
+    "campaign_label": "2014-15"
+   },
+   {
+    "fold": 2016,
+    "observed_t_ha": 0.937444,
+    "predicted_t_ha": 1.397431,
+    "n_units": 33,
+    "campaign_label": "2015-16"
+   },
+   {
+    "fold": 2017,
+    "observed_t_ha": 1.798638,
+    "predicted_t_ha": 1.262489,
+    "n_units": 32,
+    "campaign_label": "2016-17"
+   },
+   {
+    "fold": 2018,
+    "observed_t_ha": 2.299152,
+    "predicted_t_ha": 1.326587,
+    "n_units": 33,
+    "campaign_label": "2017-18"
+   },
+   {
+    "fold": 2019,
+    "observed_t_ha": 1.465654,
+    "predicted_t_ha": 1.505755,
+    "n_units": 32,
+    "campaign_label": "2018-19"
+   },
+   {
+    "fold": 2020,
+    "observed_t_ha": 0.743631,
+    "predicted_t_ha": 1.406946,
+    "n_units": 33,
+    "campaign_label": "2019-20"
+   },
+   {
+    "fold": 2021,
+    "observed_t_ha": 2.424746,
+    "predicted_t_ha": 1.385302,
+    "n_units": 32,
+    "campaign_label": "2020-21"
+   },
+   {
+    "fold": 2022,
+    "observed_t_ha": 0.967648,
+    "predicted_t_ha": 1.520795,
+    "n_units": 32,
+    "campaign_label": "2021-22"
+   },
+   {
+    "fold": 2023,
+    "observed_t_ha": 1.501496,
+    "predicted_t_ha": 1.453731,
+    "n_units": 33,
+    "campaign_label": "2022-23"
+   }
+  ],
+  "baseline_mean_3": [
+   {
+    "fold": 2014,
+    "observed_t_ha": 1.497738,
+    "predicted_t_ha": 1.569635,
+    "n_units": 33,
+    "campaign_label": "2013-14"
+   },
+   {
+    "fold": 2015,
+    "observed_t_ha": 2.186518,
+    "predicted_t_ha": 1.414468,
+    "n_units": 33,
+    "campaign_label": "2014-15"
+   },
+   {
+    "fold": 2016,
+    "observed_t_ha": 0.937444,
+    "predicted_t_ha": 1.950041,
+    "n_units": 33,
+    "campaign_label": "2015-16"
+   },
+   {
+    "fold": 2017,
+    "observed_t_ha": 1.798638,
+    "predicted_t_ha": 1.493558,
+    "n_units": 32,
+    "campaign_label": "2016-17"
+   },
+   {
+    "fold": 2018,
+    "observed_t_ha": 2.299152,
+    "predicted_t_ha": 1.66574,
+    "n_units": 33,
+    "campaign_label": "2017-18"
+   },
+   {
+    "fold": 2019,
+    "observed_t_ha": 1.465654,
+    "predicted_t_ha": 1.839286,
+    "n_units": 32,
+    "campaign_label": "2018-19"
+   },
+   {
+    "fold": 2020,
+    "observed_t_ha": 0.743631,
+    "predicted_t_ha": 1.875289,
+    "n_units": 33,
+    "campaign_label": "2019-20"
+   },
+   {
+    "fold": 2021,
+    "observed_t_ha": 2.424746,
+    "predicted_t_ha": 1.49805,
+    "n_units": 32,
+    "campaign_label": "2020-21"
+   },
+   {
+    "fold": 2022,
+    "observed_t_ha": 0.967648,
+    "predicted_t_ha": 1.632948,
+    "n_units": 32,
+    "campaign_label": "2021-22"
+   },
+   {
+    "fold": 2023,
+    "observed_t_ha": 1.501496,
+    "predicted_t_ha": 1.423798,
+    "n_units": 33,
+    "campaign_label": "2022-23"
+   }
+  ],
+  "rf_constrained_anomaly": [
+   {
+    "fold": 2014,
+    "observed_t_ha": 1.497738,
+    "predicted_t_ha": 1.455859,
+    "n_units": 33,
+    "campaign_label": "2013-14"
+   },
+   {
+    "fold": 2015,
+    "observed_t_ha": 2.186518,
+    "predicted_t_ha": 1.908659,
+    "n_units": 33,
+    "campaign_label": "2014-15"
+   },
+   {
+    "fold": 2016,
+    "observed_t_ha": 0.937444,
+    "predicted_t_ha": 1.349624,
+    "n_units": 33,
+    "campaign_label": "2015-16"
+   },
+   {
+    "fold": 2017,
+    "observed_t_ha": 1.798638,
+    "predicted_t_ha": 1.763888,
+    "n_units": 32,
+    "campaign_label": "2016-17"
+   },
+   {
+    "fold": 2018,
+    "observed_t_ha": 2.299152,
+    "predicted_t_ha": 1.750699,
+    "n_units": 33,
+    "campaign_label": "2017-18"
+   },
+   {
+    "fold": 2019,
+    "observed_t_ha": 1.465654,
+    "predicted_t_ha": 2.016594,
+    "n_units": 32,
+    "campaign_label": "2018-19"
+   },
+   {
+    "fold": 2020,
+    "observed_t_ha": 0.743631,
+    "predicted_t_ha": 1.449844,
+    "n_units": 33,
+    "campaign_label": "2019-20"
+   },
+   {
+    "fold": 2021,
+    "observed_t_ha": 2.424746,
+    "predicted_t_ha": 1.865195,
+    "n_units": 32,
+    "campaign_label": "2020-21"
+   },
+   {
+    "fold": 2022,
+    "observed_t_ha": 0.967648,
+    "predicted_t_ha": 1.295997,
+    "n_units": 32,
+    "campaign_label": "2021-22"
+   },
+   {
+    "fold": 2023,
+    "observed_t_ha": 1.501496,
+    "predicted_t_ha": 1.209708,
+    "n_units": 33,
+    "campaign_label": "2022-23"
+   }
+  ]
+ },
+ "progressive": [
+  {
+   "role": "champion",
+   "model": "baseline_hist_mean",
+   "crop": "cereals",
+   "cutoff": "01-31",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876,
+   "rmse_qx_ha": 7.675393051153765,
+   "bias_qx_ha": -0.017727966189023302,
+   "r2": 0.3879124909679691,
+   "wape": 0.4328308873809209
+  },
+  {
+   "role": "champion",
+   "model": "baseline_hist_mean",
+   "crop": "cereals",
+   "cutoff": "02-28",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876,
+   "rmse_qx_ha": 7.675393051153765,
+   "bias_qx_ha": -0.017727966189023302,
+   "r2": 0.3879124909679691,
+   "wape": 0.4328308873809209
+  },
+  {
+   "role": "champion",
+   "model": "baseline_hist_mean",
+   "crop": "cereals",
+   "cutoff": "03-31",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876,
+   "rmse_qx_ha": 7.675393051153765,
+   "bias_qx_ha": -0.017727966189023302,
+   "r2": 0.3879124909679691,
+   "wape": 0.4328308873809209
+  },
+  {
+   "role": "champion",
+   "model": "baseline_hist_mean",
+   "crop": "cereals",
+   "cutoff": "04-30",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876,
+   "rmse_qx_ha": 7.675393051153765,
+   "bias_qx_ha": -0.017727966189023302,
+   "r2": 0.3879124909679691,
+   "wape": 0.4328308873809209
+  },
+  {
+   "role": "champion",
+   "model": "baseline_hist_mean",
+   "crop": "cereals",
+   "cutoff": "05-31",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876,
+   "rmse_qx_ha": 7.675393051153765,
+   "bias_qx_ha": -0.017727966189023302,
+   "r2": 0.3879124909679691,
+   "wape": 0.4328308873809209
+  },
+  {
+   "role": "champion",
+   "model": "baseline_hist_mean",
+   "crop": "cereals",
+   "cutoff": "11-30",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876,
+   "rmse_qx_ha": 7.675393051153765,
+   "bias_qx_ha": -0.017727966189023302,
+   "r2": 0.3879124909679691,
+   "wape": 0.4328308873809209
+  },
+  {
+   "role": "champion",
+   "model": "baseline_hist_mean",
+   "crop": "cereals",
+   "cutoff": "12-31",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876,
+   "rmse_qx_ha": 7.675393051153765,
+   "bias_qx_ha": -0.017727966189023302,
+   "r2": 0.3879124909679691,
+   "wape": 0.4328308873809209
+  },
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "crop": "cereals",
+   "cutoff": "01-31",
+   "n": 162,
+   "mae_qx_ha": 6.460274894706274,
+   "rmse_qx_ha": 7.830398819142003,
+   "bias_qx_ha": 1.6793094860236466,
+   "r2": 0.3629404477943481,
+   "wape": 0.46040795358107234
+  },
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "crop": "cereals",
+   "cutoff": "02-28",
+   "n": 162,
+   "mae_qx_ha": 5.6352984588802215,
+   "rmse_qx_ha": 6.761459846491741,
+   "bias_qx_ha": 1.4354844536046736,
+   "r2": 0.5250004324780853,
+   "wape": 0.40161390553173637
+  },
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "crop": "cereals",
+   "cutoff": "03-31",
+   "n": 162,
+   "mae_qx_ha": 5.76225955043976,
+   "rmse_qx_ha": 6.963708206528864,
+   "bias_qx_ha": 1.0881573924528973,
+   "r2": 0.49615912483238744,
+   "wape": 0.41066211126633206
+  },
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "crop": "cereals",
+   "cutoff": "04-30",
+   "n": 162,
+   "mae_qx_ha": 5.670908227458648,
+   "rmse_qx_ha": 6.918671153895241,
+   "bias_qx_ha": 0.9803968406226954,
+   "r2": 0.502655126637382,
+   "wape": 0.40415172643655944
+  },
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "crop": "cereals",
+   "cutoff": "05-31",
+   "n": 162,
+   "mae_qx_ha": 5.678569358296606,
+   "rmse_qx_ha": 6.93786677140701,
+   "bias_qx_ha": 1.1189039105094658,
+   "r2": 0.49989156541534496,
+   "wape": 0.40469771644916874
+  },
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "crop": "cereals",
+   "cutoff": "11-30",
+   "n": 162,
+   "mae_qx_ha": 8.491560546326111,
+   "rmse_qx_ha": 10.139315786800793,
+   "bias_qx_ha": 2.4845036767135866,
+   "r2": -0.06814341189572537,
+   "wape": 0.6051727020234691
+  },
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "crop": "cereals",
+   "cutoff": "12-31",
+   "n": 162,
+   "mae_qx_ha": 7.103862800940468,
+   "rmse_qx_ha": 8.615652317938268,
+   "bias_qx_ha": 2.228609576913691,
+   "r2": 0.22876168469976643,
+   "wape": 0.5062748858228597
+  }
+ ],
+ "progressive_baseline": [
+  {
+   "cutoff": "11-30",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876
+  },
+  {
+   "cutoff": "12-31",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876
+  },
+  {
+   "cutoff": "01-31",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876
+  },
+  {
+   "cutoff": "02-28",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876
+  },
+  {
+   "cutoff": "03-31",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876
+  },
+  {
+   "cutoff": "04-30",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876
+  },
+  {
+   "cutoff": "05-31",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876
+  }
+ ],
+ "crops": [
+  {
+   "role": "champion",
+   "model": "baseline_hist_mean",
+   "crop": "barley",
+   "cutoff": "05-31",
+   "n": 162,
+   "mae_qx_ha": 5.589971075240295,
+   "rmse_qx_ha": 7.004746093831622,
+   "bias_qx_ha": -0.07483650334599544,
+   "r2": 0.3303712910254696,
+   "wape": 0.4629257068376346
+  },
+  {
+   "role": "champion",
+   "model": "baseline_hist_mean",
+   "crop": "cereals",
+   "cutoff": "05-31",
+   "n": 162,
+   "mae_qx_ha": 6.073323654926876,
+   "rmse_qx_ha": 7.675393051153765,
+   "bias_qx_ha": -0.017727966189023302,
+   "r2": 0.3879124909679691,
+   "wape": 0.4328308873809209
+  },
+  {
+   "role": "champion",
+   "model": "baseline_hist_mean",
+   "crop": "durum_wheat",
+   "cutoff": "05-31",
+   "n": 157,
+   "mae_qx_ha": 6.726194035775062,
+   "rmse_qx_ha": 8.415081076401123,
+   "bias_qx_ha": -0.4573512957509094,
+   "r2": 0.3270918307124854,
+   "wape": 0.43953509164313065
+  },
+  {
+   "role": "champion",
+   "model": "baseline_hist_mean",
+   "crop": "soft_wheat",
+   "cutoff": "05-31",
+   "n": 159,
+   "mae_qx_ha": 6.517421803852402,
+   "rmse_qx_ha": 8.312466894553536,
+   "bias_qx_ha": 0.0059144477744745095,
+   "r2": 0.32898580789086673,
+   "wape": 0.4329434407994043
+  },
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "crop": "barley",
+   "cutoff": "05-31",
+   "n": 162,
+   "mae_qx_ha": 5.145746281046896,
+   "rmse_qx_ha": 6.308999953704005,
+   "bias_qx_ha": 0.7538282014000068,
+   "r2": 0.4567867960053589,
+   "wape": 0.4261378462067203
+  },
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "crop": "cereals",
+   "cutoff": "05-31",
+   "n": 162,
+   "mae_qx_ha": 5.678569358296606,
+   "rmse_qx_ha": 6.93786677140701,
+   "bias_qx_ha": 1.1189039105094658,
+   "r2": 0.49989156541534496,
+   "wape": 0.40469771644916874
+  },
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "crop": "durum_wheat",
+   "cutoff": "05-31",
+   "n": 157,
+   "mae_qx_ha": 5.751840711176052,
+   "rmse_qx_ha": 7.084939578237085,
+   "bias_qx_ha": 0.9715549378510308,
+   "r2": 0.5230075628103468,
+   "wape": 0.3758642436802877
+  },
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "crop": "soft_wheat",
+   "cutoff": "05-31",
+   "n": 159,
+   "mae_qx_ha": 6.26702754545856,
+   "rmse_qx_ha": 7.645369863627046,
+   "bias_qx_ha": 1.1775604310244778,
+   "r2": 0.43236541425265707,
+   "wape": 0.41631009174696654
+  }
+ ],
+ "coverage": [
+  {
+   "role": "challenger",
+   "crop": "barley",
+   "cutoff": "01-31",
+   "empirical": 0.7777777777777778,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 20.892499635433136
+  },
+  {
+   "role": "challenger",
+   "crop": "barley",
+   "cutoff": "02-28",
+   "empirical": 0.808641975308642,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 18.00063203568197
+  },
+  {
+   "role": "challenger",
+   "crop": "barley",
+   "cutoff": "03-31",
+   "empirical": 0.7469135802469136,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 16.711817369480798
+  },
+  {
+   "role": "challenger",
+   "crop": "barley",
+   "cutoff": "04-30",
+   "empirical": 0.7469135802469136,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 16.614875808393396
+  },
+  {
+   "role": "challenger",
+   "crop": "barley",
+   "cutoff": "05-31",
+   "empirical": 0.7469135802469136,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 17.145220698287932
+  },
+  {
+   "role": "challenger",
+   "crop": "barley",
+   "cutoff": "11-30",
+   "empirical": 0.7098765432098766,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 23.69504455686343
+  },
+  {
+   "role": "challenger",
+   "crop": "barley",
+   "cutoff": "12-31",
+   "empirical": 0.7716049382716049,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 22.807754865724085
+  },
+  {
+   "role": "challenger",
+   "crop": "cereals",
+   "cutoff": "01-31",
+   "empirical": 0.7777777777777778,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 21.53039991429564
+  },
+  {
+   "role": "challenger",
+   "crop": "cereals",
+   "cutoff": "02-28",
+   "empirical": 0.7901234567901234,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 19.10918917970195
+  },
+  {
+   "role": "challenger",
+   "crop": "cereals",
+   "cutoff": "03-31",
+   "empirical": 0.7407407407407407,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 17.18890716673441
+  },
+  {
+   "role": "challenger",
+   "crop": "cereals",
+   "cutoff": "04-30",
+   "empirical": 0.7345679012345679,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 17.289356171787457
+  },
+  {
+   "role": "challenger",
+   "crop": "cereals",
+   "cutoff": "05-31",
+   "empirical": 0.7407407407407407,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 18.246666498126075
+  },
+  {
+   "role": "challenger",
+   "crop": "cereals",
+   "cutoff": "11-30",
+   "empirical": 0.7037037037037037,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 25.263490692231212
+  },
+  {
+   "role": "challenger",
+   "crop": "cereals",
+   "cutoff": "12-31",
+   "empirical": 0.7530864197530864,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 23.911908587927627
+  },
+  {
+   "role": "challenger",
+   "crop": "durum_wheat",
+   "cutoff": "01-31",
+   "empirical": 0.8280254777070064,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 23.247238960222816
+  },
+  {
+   "role": "challenger",
+   "crop": "durum_wheat",
+   "cutoff": "02-28",
+   "empirical": 0.8152866242038217,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 19.957705846527055
+  },
+  {
+   "role": "challenger",
+   "crop": "durum_wheat",
+   "cutoff": "03-31",
+   "empirical": 0.7834394904458599,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 19.02210158180373
+  },
+  {
+   "role": "challenger",
+   "crop": "durum_wheat",
+   "cutoff": "04-30",
+   "empirical": 0.7515923566878981,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 18.966950580936576
+  },
+  {
+   "role": "challenger",
+   "crop": "durum_wheat",
+   "cutoff": "05-31",
+   "empirical": 0.7579617834394905,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 19.40170729724725
+  },
+  {
+   "role": "challenger",
+   "crop": "durum_wheat",
+   "cutoff": "11-30",
+   "empirical": 0.7452229299363057,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 27.056521873539094
+  },
+  {
+   "role": "challenger",
+   "crop": "durum_wheat",
+   "cutoff": "12-31",
+   "empirical": 0.802547770700637,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 26.575281944842782
+  },
+  {
+   "role": "challenger",
+   "crop": "soft_wheat",
+   "cutoff": "01-31",
+   "empirical": 0.7987421383647799,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 22.612400114665352
+  },
+  {
+   "role": "challenger",
+   "crop": "soft_wheat",
+   "cutoff": "02-28",
+   "empirical": 0.7924528301886793,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 21.001463001681934
+  },
+  {
+   "role": "challenger",
+   "crop": "soft_wheat",
+   "cutoff": "03-31",
+   "empirical": 0.7421383647798742,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 19.262073063131854
+  },
+  {
+   "role": "challenger",
+   "crop": "soft_wheat",
+   "cutoff": "04-30",
+   "empirical": 0.7735849056603774,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 20.326129941585677
+  },
+  {
+   "role": "challenger",
+   "crop": "soft_wheat",
+   "cutoff": "05-31",
+   "empirical": 0.7735849056603774,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 20.306558539088368
+  },
+  {
+   "role": "challenger",
+   "crop": "soft_wheat",
+   "cutoff": "11-30",
+   "empirical": 0.7169811320754716,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 26.892950325422376
+  },
+  {
+   "role": "challenger",
+   "crop": "soft_wheat",
+   "cutoff": "12-31",
+   "empirical": 0.7610062893081762,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 25.064216129485324
+  },
+  {
+   "role": "champion",
+   "crop": "barley",
+   "cutoff": "01-31",
+   "empirical": 0.7777777777777778,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 20.910500663210204
+  },
+  {
+   "role": "champion",
+   "crop": "barley",
+   "cutoff": "02-28",
+   "empirical": 0.7777777777777778,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 20.910500663210204
+  },
+  {
+   "role": "champion",
+   "crop": "barley",
+   "cutoff": "03-31",
+   "empirical": 0.7777777777777778,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 20.910500663210204
+  },
+  {
+   "role": "champion",
+   "crop": "barley",
+   "cutoff": "04-30",
+   "empirical": 0.7777777777777778,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 20.910500663210204
+  },
+  {
+   "role": "champion",
+   "crop": "barley",
+   "cutoff": "05-31",
+   "empirical": 0.7777777777777778,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 20.910500663210204
+  },
+  {
+   "role": "champion",
+   "crop": "barley",
+   "cutoff": "11-30",
+   "empirical": 0.7777777777777778,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 20.910500663210204
+  },
+  {
+   "role": "champion",
+   "crop": "barley",
+   "cutoff": "12-31",
+   "empirical": 0.7777777777777778,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 20.910500663210204
+  },
+  {
+   "role": "champion",
+   "crop": "cereals",
+   "cutoff": "01-31",
+   "empirical": 0.7962962962962963,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 22.619670227177142
+  },
+  {
+   "role": "champion",
+   "crop": "cereals",
+   "cutoff": "02-28",
+   "empirical": 0.7962962962962963,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 22.619670227177142
+  },
+  {
+   "role": "champion",
+   "crop": "cereals",
+   "cutoff": "03-31",
+   "empirical": 0.7962962962962963,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 22.619670227177142
+  },
+  {
+   "role": "champion",
+   "crop": "cereals",
+   "cutoff": "04-30",
+   "empirical": 0.7962962962962963,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 22.619670227177142
+  },
+  {
+   "role": "champion",
+   "crop": "cereals",
+   "cutoff": "05-31",
+   "empirical": 0.7962962962962963,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 22.619670227177142
+  },
+  {
+   "role": "champion",
+   "crop": "cereals",
+   "cutoff": "11-30",
+   "empirical": 0.7962962962962963,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 22.619670227177142
+  },
+  {
+   "role": "champion",
+   "crop": "cereals",
+   "cutoff": "12-31",
+   "empirical": 0.7962962962962963,
+   "nominal": 0.8,
+   "n": 162,
+   "mean_width_qx_ha": 22.619670227177142
+  },
+  {
+   "role": "champion",
+   "crop": "durum_wheat",
+   "cutoff": "01-31",
+   "empirical": 0.8280254777070064,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 25.13472885578498
+  },
+  {
+   "role": "champion",
+   "crop": "durum_wheat",
+   "cutoff": "02-28",
+   "empirical": 0.8280254777070064,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 25.13472885578498
+  },
+  {
+   "role": "champion",
+   "crop": "durum_wheat",
+   "cutoff": "03-31",
+   "empirical": 0.8280254777070064,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 25.13472885578498
+  },
+  {
+   "role": "champion",
+   "crop": "durum_wheat",
+   "cutoff": "04-30",
+   "empirical": 0.8280254777070064,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 25.13472885578498
+  },
+  {
+   "role": "champion",
+   "crop": "durum_wheat",
+   "cutoff": "05-31",
+   "empirical": 0.8280254777070064,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 25.13472885578498
+  },
+  {
+   "role": "champion",
+   "crop": "durum_wheat",
+   "cutoff": "11-30",
+   "empirical": 0.8280254777070064,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 25.13472885578498
+  },
+  {
+   "role": "champion",
+   "crop": "durum_wheat",
+   "cutoff": "12-31",
+   "empirical": 0.8280254777070064,
+   "nominal": 0.8,
+   "n": 157,
+   "mean_width_qx_ha": 25.13472885578498
+  },
+  {
+   "role": "champion",
+   "crop": "soft_wheat",
+   "cutoff": "01-31",
+   "empirical": 0.779874213836478,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 24.396659271757514
+  },
+  {
+   "role": "champion",
+   "crop": "soft_wheat",
+   "cutoff": "02-28",
+   "empirical": 0.779874213836478,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 24.396659271757514
+  },
+  {
+   "role": "champion",
+   "crop": "soft_wheat",
+   "cutoff": "03-31",
+   "empirical": 0.779874213836478,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 24.396659271757514
+  },
+  {
+   "role": "champion",
+   "crop": "soft_wheat",
+   "cutoff": "04-30",
+   "empirical": 0.779874213836478,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 24.396659271757514
+  },
+  {
+   "role": "champion",
+   "crop": "soft_wheat",
+   "cutoff": "05-31",
+   "empirical": 0.779874213836478,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 24.396659271757514
+  },
+  {
+   "role": "champion",
+   "crop": "soft_wheat",
+   "cutoff": "11-30",
+   "empirical": 0.779874213836478,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 24.396659271757514
+  },
+  {
+   "role": "champion",
+   "crop": "soft_wheat",
+   "cutoff": "12-31",
+   "empirical": 0.779874213836478,
+   "nominal": 0.8,
+   "n": 159,
+   "mean_width_qx_ha": 24.396659271757514
+  }
+ ],
+ "fairness": {
+  "method": "Groupes définis par la pluie cumulée climatologique de campagne (sept.–mai, NASA POWER, moyenne des campagnes 1981-82 à 2009-10) ; seuil = médiane des UPH modélisées = 412 mm.",
+  "threshold_mm": 412.4141387939453,
+  "groups": {
+   "al_hoceima": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 531.152760472791
+   },
+   "azilal": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 465.13138238314923
+   },
+   "beni_mellal_fbs": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 441.41241455078125
+   },
+   "benslimane": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 412.4141387939453
+   },
+   "boulemane": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 352.8806915283203
+   },
+   "casablanca": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 405.1389617919922
+   },
+   "chefchaouen_ouezzane": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 751.3435721561826
+   },
+   "chichaoua": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 289.74310460583916
+   },
+   "el_hajeb": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 575.8751694251752
+   },
+   "el_jadida_sidi_bennour": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 364.1900739998653
+   },
+   "errachidia": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 133.87069044442012
+   },
+   "essaouira": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 285.4917250008419
+   },
+   "fes": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 597.5562901990168
+   },
+   "gharb": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 496.4885685361665
+   },
+   "ifrane": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 590.5706829202586
+   },
+   "kelaa_rehamna": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 303.02386211526806
+   },
+   "khemisset": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 469.71759033203125
+   },
+   "khenifra_midelt": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 536.6546399346713
+   },
+   "khouribga": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 403.2713780896417
+   },
+   "larache": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 757.9837972706762
+   },
+   "marrakech_haouz": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 268.4320683972589
+   },
+   "meknes": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 523.4558663203799
+   },
+   "nador_driouch": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 422.2793179216056
+   },
+   "oriental_oujda": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 380.68442403859103
+   },
+   "ouarzazate_draa": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 137.63328183930497
+   },
+   "rabat_sale": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 405.1572412951239
+   },
+   "safi_youssoufia": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 323.00502382475753
+   },
+   "settat_berrechid": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 393.0427588101091
+   },
+   "souss": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 258.301538138554
+   },
+   "tanger_tetouan": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 512.5009492019127
+   },
+   "taounate": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 768.8737919248383
+   },
+   "taza_guercif": {
+    "group": "plus_arrosees",
+    "clim_rain_mm": 738.0696021770609
+   },
+   "tiznit_sidi_ifni": {
+    "group": "moins_arrosees",
+    "clim_rain_mm": 260.73390908076846
+   }
+  },
+  "metrics": [
+   {
+    "model": "baseline_hist_mean",
+    "group": "moins_arrosees",
+    "n": 77,
+    "n_units": 16,
+    "mae_qx_ha": 6.006147,
+    "wape": 0.625346,
+    "bias_qx_ha": 2.064083,
+    "mean_observed_qx_ha": 9.604511
+   },
+   {
+    "model": "baseline_hist_mean",
+    "group": "plus_arrosees",
+    "n": 85,
+    "n_units": 17,
+    "mae_qx_ha": 6.134178,
+    "wape": 0.339993,
+    "bias_qx_ha": -1.903604,
+    "mean_observed_qx_ha": 18.042082
+   },
+   {
+    "model": "rf_constrained_anomaly",
+    "group": "moins_arrosees",
+    "n": 77,
+    "n_units": 16,
+    "mae_qx_ha": 5.378591,
+    "wape": 0.560007,
+    "bias_qx_ha": 2.44606,
+    "mean_observed_qx_ha": 9.604511
+   },
+   {
+    "model": "rf_constrained_anomaly",
+    "group": "plus_arrosees",
+    "n": 85,
+    "n_units": 17,
+    "mae_qx_ha": 5.950315,
+    "wape": 0.329802,
+    "bias_qx_ha": -0.083343,
+    "mean_observed_qx_ha": 18.042082
+   }
+  ],
+  "gaps": {
+   "baseline_hist_mean": {
+    "mae_ratio_dry_over_wet": 0.979128386944199,
+    "wape_ratio_dry_over_wet": 1.839293509096395
+   },
+   "rf_constrained_anomaly": {
+    "mae_ratio_dry_over_wet": 0.903916977231833,
+    "wape_ratio_dry_over_wet": 1.6980088118712613
+   }
+  },
+  "reading": "Le WAPE (erreur relative) compare des groupes aux niveaux de rendement différents ; un ratio > 1 signifie une erreur plus forte dans les UPH moins arrosées."
+ },
+ "importance": [
+  {
+   "role": "challenger",
+   "model": "rf_constrained_anomaly",
+   "method": "Permutation sur les 5 campagnes test, modèle de chaque fold ; hausse de MAE en qx/ha. Familles : permutation conjointe des variables d'une famille (20 répétitions) ; variables : permutation individuelle (10 répétitions). Mesure une dépendance du modèle, pas une causalité.",
+   "features": [
+    {
+     "feature": "yield_hist_mean",
+     "mae_increase_t_ha": 0.288514,
+     "std_across_folds": 0.121868,
+     "mae_increase_qx_ha": 2.88514,
+     "family": "Historique de rendement"
+    },
+    {
+     "feature": "gwet_stem_elongation",
+     "mae_increase_t_ha": 0.012326,
+     "std_across_folds": 0.034548,
+     "mae_increase_qx_ha": 0.123259,
+     "family": "Humidité du sol"
+    },
+    {
+     "feature": "rain_cum",
+     "mae_increase_t_ha": 0.006348,
+     "std_across_folds": 0.017254,
+     "mae_increase_qx_ha": 0.063479,
+     "family": "Pluie"
+    },
+    {
+     "feature": "gwet_tillering",
+     "mae_increase_t_ha": 0.005787,
+     "std_across_folds": 0.016748,
+     "mae_increase_qx_ha": 0.057872,
+     "family": "Humidité du sol"
+    },
+    {
+     "feature": "yield_hist_std",
+     "mae_increase_t_ha": 0.00431,
+     "std_across_folds": 0.015437,
+     "mae_increase_qx_ha": 0.043099,
+     "family": "Historique de rendement"
+    },
+    {
+     "feature": "rain_sowing",
+     "mae_increase_t_ha": 0.003492,
+     "std_across_folds": 0.004147,
+     "mae_increase_qx_ha": 0.034916,
+     "family": "Pluie"
+    },
+    {
+     "feature": "dry_days_cum",
+     "mae_increase_t_ha": 0.002021,
+     "std_across_folds": 0.003973,
+     "mae_increase_qx_ha": 0.020207,
+     "family": "Jours secs"
+    },
+    {
+     "feature": "dry_days_tillering",
+     "mae_increase_t_ha": 0.001293,
+     "std_across_folds": 0.002633,
+     "mae_increase_qx_ha": 0.012933,
+     "family": "Jours secs"
+    },
+    {
+     "feature": "tmean_last30",
+     "mae_increase_t_ha": 0.00076,
+     "std_across_folds": 0.000732,
+     "mae_increase_qx_ha": 0.007598,
+     "family": "Température moyenne"
+    },
+    {
+     "feature": "tmean_tillering",
+     "mae_increase_t_ha": 0.000736,
+     "std_across_folds": 0.001019,
+     "mae_increase_qx_ha": 0.00736,
+     "family": "Température moyenne"
+    },
+    {
+     "feature": "tmean_grain_filling",
+     "mae_increase_t_ha": 0.000713,
+     "std_across_folds": 0.000994,
+     "mae_increase_qx_ha": 0.007135,
+     "family": "Température moyenne"
+    },
+    {
+     "feature": "rain_stem_elongation",
+     "mae_increase_t_ha": 0.000696,
+     "std_across_folds": 0.002777,
+     "mae_increase_qx_ha": 0.006956,
+     "family": "Pluie"
+    },
+    {
+     "feature": "tmean_stem_elongation",
+     "mae_increase_t_ha": 0.000481,
+     "std_across_folds": 0.000513,
+     "mae_increase_qx_ha": 0.004811,
+     "family": "Température moyenne"
+    },
+    {
+     "feature": "tmax_heading",
+     "mae_increase_t_ha": 0.000461,
+     "std_across_folds": 0.001716,
+     "mae_increase_qx_ha": 0.004613,
+     "family": "Température max."
+    },
+    {
+     "feature": "tmax_grain_filling",
+     "mae_increase_t_ha": 0.000332,
+     "std_across_folds": 0.000828,
+     "mae_increase_qx_ha": 0.00332,
+     "family": "Température max."
+    },
+    {
+     "feature": "tmean_sowing",
+     "mae_increase_t_ha": 0.000237,
+     "std_across_folds": 0.000556,
+     "mae_increase_qx_ha": 0.002368,
+     "family": "Température moyenne"
+    },
+    {
+     "feature": "tmean_soil_prep",
+     "mae_increase_t_ha": 0.000109,
+     "std_across_folds": 0.001331,
+     "mae_increase_qx_ha": 0.00109,
+     "family": "Température moyenne"
+    },
+    {
+     "feature": "heat_days_grain_filling",
+     "mae_increase_t_ha": 0.000109,
+     "std_across_folds": 0.000295,
+     "mae_increase_qx_ha": 0.001088,
+     "family": "Jours de chaleur"
+    },
+    {
+     "feature": "rad_heading",
+     "mae_increase_t_ha": 0.000104,
+     "std_across_folds": 0.001682,
+     "mae_increase_qx_ha": 0.001042,
+     "family": "Rayonnement"
+    },
+    {
+     "feature": "campaign_index",
+     "mae_increase_t_ha": -2.22045e-17,
+     "std_across_folds": 4.96507e-17,
+     "mae_increase_qx_ha": -2.22045e-16,
+     "family": "Tendance"
+    },
+    {
+     "feature": "frost_days_heading",
+     "mae_increase_t_ha": -2.22045e-17,
+     "std_across_folds": 4.96507e-17,
+     "mae_increase_qx_ha": -2.22045e-16,
+     "family": "Jours de gel"
+    },
+    {
+     "feature": "frost_days_stem_elongation",
+     "mae_increase_t_ha": -1.4e-05,
+     "std_across_folds": 2.1e-05,
+     "mae_increase_qx_ha": -0.000136,
+     "family": "Jours de gel"
+    },
+    {
+     "feature": "dry_days_sowing",
+     "mae_increase_t_ha": -0.000111,
+     "std_across_folds": 0.000348,
+     "mae_increase_qx_ha": -0.001108,
+     "family": "Jours secs"
+    },
+    {
+     "feature": "gwet_heading",
+     "mae_increase_t_ha": -0.000326,
+     "std_across_folds": 0.002548,
+     "mae_increase_qx_ha": -0.00326,
+     "family": "Humidité du sol"
+    },
+    {
+     "feature": "rad_grain_filling",
+     "mae_increase_t_ha": -0.000365,
+     "std_across_folds": 0.000687,
+     "mae_increase_qx_ha": -0.003653,
+     "family": "Rayonnement"
+    }
+   ],
+   "families": [
+    {
+     "family": "Historique de rendement",
+     "n_features": 4,
+     "mae_increase_qx_ha": 2.891443,
+     "std_across_folds_qx_ha": 1.182708
+    },
+    {
+     "family": "Humidité du sol",
+     "n_features": 7,
+     "mae_increase_qx_ha": 0.131741,
+     "std_across_folds_qx_ha": 0.487373
+    },
+    {
+     "family": "Pluie",
+     "n_features": 8,
+     "mae_increase_qx_ha": 0.070728,
+     "std_across_folds_qx_ha": 0.277149
+    },
+    {
+     "family": "Température moyenne",
+     "n_features": 7,
+     "mae_increase_qx_ha": 0.030481,
+     "std_across_folds_qx_ha": 0.025318
+    },
+    {
+     "family": "Jours secs",
+     "n_features": 3,
+     "mae_increase_qx_ha": 0.029584,
+     "std_across_folds_qx_ha": 0.063223
+    },
+    {
+     "family": "Température max.",
+     "n_features": 2,
+     "mae_increase_qx_ha": 0.007587,
+     "std_across_folds_qx_ha": 0.020929
+    },
+    {
+     "family": "Tendance",
+     "n_features": 1,
+     "mae_increase_qx_ha": -1.9984e-16,
+     "std_across_folds_qx_ha": 4.78492e-16
+    },
+    {
+     "family": "Jours de gel",
+     "n_features": 2,
+     "mae_increase_qx_ha": -8.6e-05,
+     "std_across_folds_qx_ha": 0.000154
+    },
+    {
+     "family": "Rayonnement",
+     "n_features": 2,
+     "mae_increase_qx_ha": -0.005041,
+     "std_across_folds_qx_ha": 0.017049
+    },
+    {
+     "family": "Jours de chaleur",
+     "n_features": 2,
+     "mae_increase_qx_ha": -0.010117,
+     "std_across_folds_qx_ha": 0.038488
+    }
+   ]
+  }
+ ],
+ "fold_logs": {
+  "baseline_last_value": [
+   {
+    "fold": 2014,
+    "status": "ok",
+    "n_train": 489,
+    "n_train_campaigns": 16,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2015,
+    "status": "ok",
+    "n_train": 522,
+    "n_train_campaigns": 17,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2016,
+    "status": "ok",
+    "n_train": 555,
+    "n_train_campaigns": 18,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2017,
+    "status": "ok",
+    "n_train": 588,
+    "n_train_campaigns": 19,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2018,
+    "status": "ok",
+    "n_train": 620,
+    "n_train_campaigns": 20,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2019,
+    "status": "ok",
+    "n_train": 653,
+    "n_train_campaigns": 21,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2020,
+    "status": "ok",
+    "n_train": 685,
+    "n_train_campaigns": 22,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2021,
+    "status": "ok",
+    "n_train": 718,
+    "n_train_campaigns": 23,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2022,
+    "status": "ok",
+    "n_train": 750,
+    "n_train_campaigns": 24,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2023,
+    "status": "ok",
+    "n_train": 782,
+    "n_train_campaigns": 25,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   }
+  ],
+  "baseline_mean_3": [
+   {
+    "fold": 2014,
+    "status": "ok",
+    "n_train": 489,
+    "n_train_campaigns": 16,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2015,
+    "status": "ok",
+    "n_train": 522,
+    "n_train_campaigns": 17,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2016,
+    "status": "ok",
+    "n_train": 555,
+    "n_train_campaigns": 18,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2017,
+    "status": "ok",
+    "n_train": 588,
+    "n_train_campaigns": 19,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2018,
+    "status": "ok",
+    "n_train": 620,
+    "n_train_campaigns": 20,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2019,
+    "status": "ok",
+    "n_train": 653,
+    "n_train_campaigns": 21,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2020,
+    "status": "ok",
+    "n_train": 685,
+    "n_train_campaigns": 22,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2021,
+    "status": "ok",
+    "n_train": 718,
+    "n_train_campaigns": 23,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2022,
+    "status": "ok",
+    "n_train": 750,
+    "n_train_campaigns": 24,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2023,
+    "status": "ok",
+    "n_train": 782,
+    "n_train_campaigns": 25,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   }
+  ],
+  "baseline_hist_mean": [
+   {
+    "fold": 2014,
+    "status": "ok",
+    "n_train": 489,
+    "n_train_campaigns": 16,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2015,
+    "status": "ok",
+    "n_train": 522,
+    "n_train_campaigns": 17,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2016,
+    "status": "ok",
+    "n_train": 555,
+    "n_train_campaigns": 18,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2017,
+    "status": "ok",
+    "n_train": 588,
+    "n_train_campaigns": 19,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2018,
+    "status": "ok",
+    "n_train": 620,
+    "n_train_campaigns": 20,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2019,
+    "status": "ok",
+    "n_train": 653,
+    "n_train_campaigns": 21,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2020,
+    "status": "ok",
+    "n_train": 685,
+    "n_train_campaigns": 22,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2021,
+    "status": "ok",
+    "n_train": 718,
+    "n_train_campaigns": 23,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2022,
+    "status": "ok",
+    "n_train": 750,
+    "n_train_campaigns": 24,
+    "n_test": 32,
+    "fit_seconds": 0.0
+   },
+   {
+    "fold": 2023,
+    "status": "ok",
+    "n_train": 782,
+    "n_train_campaigns": 25,
+    "n_test": 33,
+    "fit_seconds": 0.0
+   }
+  ],
+  "ridge_level": [
+   {
+    "fold": 2014,
+    "status": "ok",
+    "n_train": 489,
+    "n_train_campaigns": 16,
+    "n_test": 33,
+    "fit_seconds": 0.114,
+    "selected_alpha": 1.0
+   },
+   {
+    "fold": 2015,
+    "status": "ok",
+    "n_train": 522,
+    "n_train_campaigns": 17,
+    "n_test": 33,
+    "fit_seconds": 0.056,
+    "selected_alpha": 1.0
+   },
+   {
+    "fold": 2016,
+    "status": "ok",
+    "n_train": 555,
+    "n_train_campaigns": 18,
+    "n_test": 33,
+    "fit_seconds": 0.05,
+    "selected_alpha": 1.0
+   },
+   {
+    "fold": 2017,
+    "status": "ok",
+    "n_train": 588,
+    "n_train_campaigns": 19,
+    "n_test": 32,
+    "fit_seconds": 0.054,
+    "selected_alpha": 3.0
+   },
+   {
+    "fold": 2018,
+    "status": "ok",
+    "n_train": 620,
+    "n_train_campaigns": 20,
+    "n_test": 33,
+    "fit_seconds": 0.052,
+    "selected_alpha": 10.0
+   },
+   {
+    "fold": 2019,
+    "status": "ok",
+    "n_train": 653,
+    "n_train_campaigns": 21,
+    "n_test": 32,
+    "fit_seconds": 0.051,
+    "selected_alpha": 10.0
+   },
+   {
+    "fold": 2020,
+    "status": "ok",
+    "n_train": 685,
+    "n_train_campaigns": 22,
+    "n_test": 33,
+    "fit_seconds": 0.051,
+    "selected_alpha": 30.0
+   },
+   {
+    "fold": 2021,
+    "status": "ok",
+    "n_train": 718,
+    "n_train_campaigns": 23,
+    "n_test": 32,
+    "fit_seconds": 0.055,
+    "selected_alpha": 300.0
+   },
+   {
+    "fold": 2022,
+    "status": "ok",
+    "n_train": 750,
+    "n_train_campaigns": 24,
+    "n_test": 32,
+    "fit_seconds": 0.055,
+    "selected_alpha": 1000.0
+   },
+   {
+    "fold": 2023,
+    "status": "ok",
+    "n_train": 782,
+    "n_train_campaigns": 25,
+    "n_test": 33,
+    "fit_seconds": 0.052,
+    "selected_alpha": 300.0
+   }
+  ],
+  "ridge_anomaly": [
+   {
+    "fold": 2014,
+    "status": "ok",
+    "n_train": 489,
+    "n_train_campaigns": 16,
+    "n_test": 33,
+    "fit_seconds": 0.058,
+    "selected_alpha": 1.0
+   },
+   {
+    "fold": 2015,
+    "status": "ok",
+    "n_train": 522,
+    "n_train_campaigns": 17,
+    "n_test": 33,
+    "fit_seconds": 0.051,
+    "selected_alpha": 3.0
+   },
+   {
+    "fold": 2016,
+    "status": "ok",
+    "n_train": 555,
+    "n_train_campaigns": 18,
+    "n_test": 33,
+    "fit_seconds": 0.053,
+    "selected_alpha": 1.0
+   },
+   {
+    "fold": 2017,
+    "status": "ok",
+    "n_train": 588,
+    "n_train_campaigns": 19,
+    "n_test": 32,
+    "fit_seconds": 0.055,
+    "selected_alpha": 3.0
+   },
+   {
+    "fold": 2018,
+    "status": "ok",
+    "n_train": 620,
+    "n_train_campaigns": 20,
+    "n_test": 33,
+    "fit_seconds": 0.054,
+    "selected_alpha": 10.0
+   },
+   {
+    "fold": 2019,
+    "status": "ok",
+    "n_train": 653,
+    "n_train_campaigns": 21,
+    "n_test": 32,
+    "fit_seconds": 0.05,
+    "selected_alpha": 10.0
+   },
+   {
+    "fold": 2020,
+    "status": "ok",
+    "n_train": 685,
+    "n_train_campaigns": 22,
+    "n_test": 33,
+    "fit_seconds": 0.063,
+    "selected_alpha": 30.0
+   },
+   {
+    "fold": 2021,
+    "status": "ok",
+    "n_train": 718,
+    "n_train_campaigns": 23,
+    "n_test": 32,
+    "fit_seconds": 0.087,
+    "selected_alpha": 1000.0
+   },
+   {
+    "fold": 2022,
+    "status": "ok",
+    "n_train": 750,
+    "n_train_campaigns": 24,
+    "n_test": 32,
+    "fit_seconds": 0.086,
+    "selected_alpha": 1000.0
+   },
+   {
+    "fold": 2023,
+    "status": "ok",
+    "n_train": 782,
+    "n_train_campaigns": 25,
+    "n_test": 33,
+    "fit_seconds": 0.147,
+    "selected_alpha": 1000.0
+   }
+  ],
+  "ridge_ratio": [
+   {
+    "fold": 2014,
+    "status": "ok",
+    "n_train": 489,
+    "n_train_campaigns": 16,
+    "n_test": 33,
+    "fit_seconds": 0.057,
+    "selected_alpha": 1000.0
+   },
+   {
+    "fold": 2015,
+    "status": "ok",
+    "n_train": 522,
+    "n_train_campaigns": 17,
+    "n_test": 33,
+    "fit_seconds": 0.061,
+    "selected_alpha": 1000.0
+   },
+   {
+    "fold": 2016,
+    "status": "ok",
+    "n_train": 555,
+    "n_train_campaigns": 18,
+    "n_test": 33,
+    "fit_seconds": 0.106,
+    "selected_alpha": 300.0
+   },
+   {
+    "fold": 2017,
+    "status": "ok",
+    "n_train": 588,
+    "n_train_campaigns": 19,
+    "n_test": 32,
+    "fit_seconds": 0.063,
+    "selected_alpha": 100.0
+   },
+   {
+    "fold": 2018,
+    "status": "ok",
+    "n_train": 620,
+    "n_train_campaigns": 20,
+    "n_test": 33,
+    "fit_seconds": 0.053,
+    "selected_alpha": 100.0
+   },
+   {
+    "fold": 2019,
+    "status": "ok",
+    "n_train": 653,
+    "n_train_campaigns": 21,
+    "n_test": 32,
+    "fit_seconds": 0.056,
+    "selected_alpha": 30.0
+   },
+   {
+    "fold": 2020,
+    "status": "ok",
+    "n_train": 685,
+    "n_train_campaigns": 22,
+    "n_test": 33,
+    "fit_seconds": 0.073,
+    "selected_alpha": 100.0
+   },
+   {
+    "fold": 2021,
+    "status": "ok",
+    "n_train": 718,
+    "n_train_campaigns": 23,
+    "n_test": 32,
+    "fit_seconds": 0.071,
+    "selected_alpha": 100.0
+   },
+   {
+    "fold": 2022,
+    "status": "ok",
+    "n_train": 750,
+    "n_train_campaigns": 24,
+    "n_test": 32,
+    "fit_seconds": 0.07,
+    "selected_alpha": 1000.0
+   },
+   {
+    "fold": 2023,
+    "status": "ok",
+    "n_train": 782,
+    "n_train_campaigns": 25,
+    "n_test": 33,
+    "fit_seconds": 0.071,
+    "selected_alpha": 1000.0
+   }
+  ],
+  "elasticnet_anomaly": [
+   {
+    "fold": 2014,
+    "status": "ok",
+    "n_train": 489,
+    "n_train_campaigns": 16,
+    "n_test": 33,
+    "fit_seconds": 0.052,
+    "selected_alpha": 0.003,
+    "selected_l1_ratio": 0.2
+   },
+   {
+    "fold": 2015,
+    "status": "ok",
+    "n_train": 522,
+    "n_train_campaigns": 17,
+    "n_test": 33,
+    "fit_seconds": 0.045,
+    "selected_alpha": 0.003,
+    "selected_l1_ratio": 0.2
+   },
+   {
+    "fold": 2016,
+    "status": "ok",
+    "n_train": 555,
+    "n_train_campaigns": 18,
+    "n_test": 33,
+    "fit_seconds": 0.042,
+    "selected_alpha": 0.003,
+    "selected_l1_ratio": 0.2
+   },
+   {
+    "fold": 2017,
+    "status": "ok",
+    "n_train": 588,
+    "n_train_campaigns": 19,
+    "n_test": 32,
+    "fit_seconds": 0.039,
+    "selected_alpha": 0.003,
+    "selected_l1_ratio": 0.8
+   },
+   {
+    "fold": 2018,
+    "status": "ok",
+    "n_train": 620,
+    "n_train_campaigns": 20,
+    "n_test": 33,
+    "fit_seconds": 0.033,
+    "selected_alpha": 0.01,
+    "selected_l1_ratio": 0.2
+   },
+   {
+    "fold": 2019,
+    "status": "ok",
+    "n_train": 653,
+    "n_train_campaigns": 21,
+    "n_test": 32,
+    "fit_seconds": 0.038,
+    "selected_alpha": 0.01,
+    "selected_l1_ratio": 0.2
+   },
+   {
+    "fold": 2020,
+    "status": "ok",
+    "n_train": 685,
+    "n_train_campaigns": 22,
+    "n_test": 33,
+    "fit_seconds": 0.05,
+    "selected_alpha": 0.01,
+    "selected_l1_ratio": 0.5
+   },
+   {
+    "fold": 2021,
+    "status": "ok",
+    "n_train": 718,
+    "n_train_campaigns": 23,
+    "n_test": 32,
+    "fit_seconds": 0.04,
+    "selected_alpha": 0.1,
+    "selected_l1_ratio": 0.8
+   },
+   {
+    "fold": 2022,
+    "status": "ok",
+    "n_train": 750,
+    "n_train_campaigns": 24,
+    "n_test": 32,
+    "fit_seconds": 0.041,
+    "selected_alpha": 0.1,
+    "selected_l1_ratio": 0.5
+   },
+   {
+    "fold": 2023,
+    "status": "ok",
+    "n_train": 782,
+    "n_train_campaigns": 25,
+    "n_test": 33,
+    "fit_seconds": 0.039,
+    "selected_alpha": 0.1,
+    "selected_l1_ratio": 0.5
+   }
+  ],
+  "rf_constrained_anomaly": [
+   {
+    "fold": 2014,
+    "status": "ok",
+    "n_train": 489,
+    "n_train_campaigns": 16,
+    "n_test": 33,
+    "fit_seconds": 0.367
+   },
+   {
+    "fold": 2015,
+    "status": "ok",
+    "n_train": 522,
+    "n_train_campaigns": 17,
+    "n_test": 33,
+    "fit_seconds": 0.468
+   },
+   {
+    "fold": 2016,
+    "status": "ok",
+    "n_train": 555,
+    "n_train_campaigns": 18,
+    "n_test": 33,
+    "fit_seconds": 0.389
+   },
+   {
+    "fold": 2017,
+    "status": "ok",
+    "n_train": 588,
+    "n_train_campaigns": 19,
+    "n_test": 32,
+    "fit_seconds": 0.343
+   },
+   {
+    "fold": 2018,
+    "status": "ok",
+    "n_train": 620,
+    "n_train_campaigns": 20,
+    "n_test": 33,
+    "fit_seconds": 0.347
+   },
+   {
+    "fold": 2019,
+    "status": "ok",
+    "n_train": 653,
+    "n_train_campaigns": 21,
+    "n_test": 32,
+    "fit_seconds": 0.353
+   },
+   {
+    "fold": 2020,
+    "status": "ok",
+    "n_train": 685,
+    "n_train_campaigns": 22,
+    "n_test": 33,
+    "fit_seconds": 0.369
+   },
+   {
+    "fold": 2021,
+    "status": "ok",
+    "n_train": 718,
+    "n_train_campaigns": 23,
+    "n_test": 32,
+    "fit_seconds": 0.47
+   },
+   {
+    "fold": 2022,
+    "status": "ok",
+    "n_train": 750,
+    "n_train_campaigns": 24,
+    "n_test": 32,
+    "fit_seconds": 0.522
+   },
+   {
+    "fold": 2023,
+    "status": "ok",
+    "n_train": 782,
+    "n_train_campaigns": 25,
+    "n_test": 33,
+    "fit_seconds": 0.499
+   }
+  ],
+  "rf_constrained_ratio": [
+   {
+    "fold": 2014,
+    "status": "ok",
+    "n_train": 489,
+    "n_train_campaigns": 16,
+    "n_test": 33,
+    "fit_seconds": 0.471
+   },
+   {
+    "fold": 2015,
+    "status": "ok",
+    "n_train": 522,
+    "n_train_campaigns": 17,
+    "n_test": 33,
+    "fit_seconds": 0.494
+   },
+   {
+    "fold": 2016,
+    "status": "ok",
+    "n_train": 555,
+    "n_train_campaigns": 18,
+    "n_test": 33,
+    "fit_seconds": 0.546
+   },
+   {
+    "fold": 2017,
+    "status": "ok",
+    "n_train": 588,
+    "n_train_campaigns": 19,
+    "n_test": 32,
+    "fit_seconds": 0.404
+   },
+   {
+    "fold": 2018,
+    "status": "ok",
+    "n_train": 620,
+    "n_train_campaigns": 20,
+    "n_test": 33,
+    "fit_seconds": 0.348
+   },
+   {
+    "fold": 2019,
+    "status": "ok",
+    "n_train": 653,
+    "n_train_campaigns": 21,
+    "n_test": 32,
+    "fit_seconds": 0.433
+   },
+   {
+    "fold": 2020,
+    "status": "ok",
+    "n_train": 685,
+    "n_train_campaigns": 22,
+    "n_test": 33,
+    "fit_seconds": 0.615
+   },
+   {
+    "fold": 2021,
+    "status": "ok",
+    "n_train": 718,
+    "n_train_campaigns": 23,
+    "n_test": 32,
+    "fit_seconds": 0.951
+   },
+   {
+    "fold": 2022,
+    "status": "ok",
+    "n_train": 750,
+    "n_train_campaigns": 24,
+    "n_test": 32,
+    "fit_seconds": 0.584
+   },
+   {
+    "fold": 2023,
+    "status": "ok",
+    "n_train": 782,
+    "n_train_campaigns": 25,
+    "n_test": 33,
+    "fit_seconds": 0.543
+   }
+  ],
+  "hgb_constrained_ratio": [
+   {
+    "fold": 2014,
+    "status": "ok",
+    "n_train": 489,
+    "n_train_campaigns": 16,
+    "n_test": 33,
+    "fit_seconds": 0.335
+   },
+   {
+    "fold": 2015,
+    "status": "ok",
+    "n_train": 522,
+    "n_train_campaigns": 17,
+    "n_test": 33,
+    "fit_seconds": 0.452
+   },
+   {
+    "fold": 2016,
+    "status": "ok",
+    "n_train": 555,
+    "n_train_campaigns": 18,
+    "n_test": 33,
+    "fit_seconds": 0.287
+   },
+   {
+    "fold": 2017,
+    "status": "ok",
+    "n_train": 588,
+    "n_train_campaigns": 19,
+    "n_test": 32,
+    "fit_seconds": 0.218
+   },
+   {
+    "fold": 2018,
+    "status": "ok",
+    "n_train": 620,
+    "n_train_campaigns": 20,
+    "n_test": 33,
+    "fit_seconds": 0.269
+   },
+   {
+    "fold": 2019,
+    "status": "ok",
+    "n_train": 653,
+    "n_train_campaigns": 21,
+    "n_test": 32,
+    "fit_seconds": 0.225
+   },
+   {
+    "fold": 2020,
+    "status": "ok",
+    "n_train": 685,
+    "n_train_campaigns": 22,
+    "n_test": 33,
+    "fit_seconds": 0.203
+   },
+   {
+    "fold": 2021,
+    "status": "ok",
+    "n_train": 718,
+    "n_train_campaigns": 23,
+    "n_test": 32,
+    "fit_seconds": 0.405
+   },
+   {
+    "fold": 2022,
+    "status": "ok",
+    "n_train": 750,
+    "n_train_campaigns": 24,
+    "n_test": 32,
+    "fit_seconds": 0.456
+   },
+   {
+    "fold": 2023,
+    "status": "ok",
+    "n_train": 782,
+    "n_train_campaigns": 25,
+    "n_test": 33,
+    "fit_seconds": 0.249
+   }
+  ],
+  "flaml_automl_ratio": [
+   {
+    "fold": 2014,
+    "status": "ok",
+    "n_train": 489,
+    "n_train_campaigns": 16,
+    "n_test": 33,
+    "fit_seconds": 9.984,
+    "flaml_best_estimator": "lgbm",
+    "flaml_best_config": {
+     "n_estimators": 146,
+     "num_leaves": 7,
+     "min_child_samples": 24,
+     "learning_rate": 0.05289470385522038,
+     "log_max_bin": 5,
+     "colsample_bytree": 0.6230797943483478,
+     "reg_alpha": 0.14071589606698712,
+     "reg_lambda": 2.322714219199302
+    },
+    "flaml_inner_cv_mae": 0.31451693257598484
+   },
+   {
+    "fold": 2015,
+    "status": "ok",
+    "n_train": 522,
+    "n_train_campaigns": 17,
+    "n_test": 33,
+    "fit_seconds": 11.379,
+    "flaml_best_estimator": "lgbm",
+    "flaml_best_config": {
+     "n_estimators": 80,
+     "num_leaves": 7,
+     "min_child_samples": 19,
+     "learning_rate": 0.07299712376283277,
+     "log_max_bin": 5,
+     "colsample_bytree": 0.8050355865842133,
+     "reg_alpha": 0.0030664617581138602,
+     "reg_lambda": 1.8892951769509996
+    },
+    "flaml_inner_cv_mae": 0.2978285992649437
+   },
+   {
+    "fold": 2016,
+    "status": "ok",
+    "n_train": 555,
+    "n_train_campaigns": 18,
+    "n_test": 33,
+    "fit_seconds": 13.02,
+    "flaml_best_estimator": "extra_tree",
+    "flaml_best_config": {
+     "n_estimators": 99,
+     "max_features": 0.3677694364174932,
+     "max_leaves": 8
+    },
+    "flaml_inner_cv_mae": 0.3186339593889705
+   },
+   {
+    "fold": 2017,
+    "status": "ok",
+    "n_train": 588,
+    "n_train_campaigns": 19,
+    "n_test": 32,
+    "fit_seconds": 7.971,
+    "flaml_best_estimator": "lgbm",
+    "flaml_best_config": {
+     "n_estimators": 51,
+     "num_leaves": 5,
+     "min_child_samples": 21,
+     "learning_rate": 0.061484842595364464,
+     "log_max_bin": 6,
+     "colsample_bytree": 0.7337363721859851,
+     "reg_alpha": 0.004960104790914531,
+     "reg_lambda": 5.321713640321324
+    },
+    "flaml_inner_cv_mae": 0.34009378599841344
+   },
+   {
+    "fold": 2018,
+    "status": "ok",
+    "n_train": 620,
+    "n_train_campaigns": 20,
+    "n_test": 33,
+    "fit_seconds": 9.768,
+    "flaml_best_estimator": "lgbm",
+    "flaml_best_config": {
+     "n_estimators": 55,
+     "num_leaves": 6,
+     "min_child_samples": 19,
+     "learning_rate": 0.052146483409129134,
+     "log_max_bin": 7,
+     "colsample_bytree": 0.8323435869542584,
+     "reg_alpha": 0.0030051111892423123,
+     "reg_lambda": 9.724932290244148
+    },
+    "flaml_inner_cv_mae": 0.33373032431792254
+   },
+   {
+    "fold": 2019,
+    "status": "ok",
+    "n_train": 653,
+    "n_train_campaigns": 21,
+    "n_test": 32,
+    "fit_seconds": 15.431,
+    "flaml_best_estimator": "rf",
+    "flaml_best_config": {
+     "n_estimators": 120,
+     "max_features": 1.0,
+     "max_leaves": 6
+    },
+    "flaml_inner_cv_mae": 0.31849357663290767
+   },
+   {
+    "fold": 2020,
+    "status": "ok",
+    "n_train": 685,
+    "n_train_campaigns": 22,
+    "n_test": 33,
+    "fit_seconds": 15.051,
+    "flaml_best_estimator": "extra_tree",
+    "flaml_best_config": {
+     "n_estimators": 111,
+     "max_features": 0.5252806743052293,
+     "max_leaves": 7
+    },
+    "flaml_inner_cv_mae": 0.3342340250341714
+   },
+   {
+    "fold": 2021,
+    "status": "ok",
+    "n_train": 718,
+    "n_train_campaigns": 23,
+    "n_test": 32,
+    "fit_seconds": 15.279,
+    "flaml_best_estimator": "extra_tree",
+    "flaml_best_config": {
+     "n_estimators": 119,
+     "max_features": 0.7310201381575205,
+     "max_leaves": 9
+    },
+    "flaml_inner_cv_mae": 0.4642495444066193
+   },
+   {
+    "fold": 2022,
+    "status": "ok",
+    "n_train": 750,
+    "n_train_campaigns": 24,
+    "n_test": 32,
+    "fit_seconds": 15.704,
+    "flaml_best_estimator": "extra_tree",
+    "flaml_best_config": {
+     "n_estimators": 113,
+     "max_features": 0.5882939503934107,
+     "max_leaves": 13
+    },
+    "flaml_inner_cv_mae": 0.4507470589785132
+   },
+   {
+    "fold": 2023,
+    "status": "ok",
+    "n_train": 782,
+    "n_train_campaigns": 25,
+    "n_test": 33,
+    "fit_seconds": 17.364,
+    "flaml_best_estimator": "extra_tree",
+    "flaml_best_config": {
+     "n_estimators": 109,
+     "max_features": 0.7310201381575205,
+     "max_leaves": 10
+    },
+    "flaml_inner_cv_mae": 0.4578102217532627
+   }
+  ]
+ },
+ "mlflow": {
+  "candidate_runs": {
+   "baseline_last_value": "439f1e1591a544e093ce99ca6a6f40e5",
+   "baseline_mean_3": "c1b4b32bc78044c28f5522df38859ce2",
+   "baseline_hist_mean": "8af6ad92750f4ababde811980b4cd08b",
+   "ridge_level": "ee69fc09d3794ef995eca766cbc01297",
+   "ridge_anomaly": "e74f39bd0fd044249194681c7ce4fa17",
+   "ridge_ratio": "208568439d394fa3b46e91455596dc0b",
+   "elasticnet_anomaly": "9bc7fab9dd5445b68945b9b5a6e5ad57",
+   "rf_constrained_anomaly": "81b60132acff451ea7a42e963186f4e7",
+   "rf_constrained_ratio": "46d150537e3646c9b41bc85a773fe178",
+   "hgb_constrained_ratio": "e0a61aee75424156b4fde6b304c7e96e",
+   "flaml_automl_ratio": "22e4dc97ec5f4432bb60538bd16e8c7a"
+  },
+  "final_run": "4d5e289f74a74f53aba737037d3ca127",
+  "registered_version": 2,
+  "model_name": "cerealis-yield-cereals"
+ }
+}

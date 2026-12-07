@@ -62,7 +62,11 @@ même protocole.
    - (b) battre la meilleure baseline sur au moins 3 des 5 campagnes test (robustesse, pas
      un seul score agrégé).
 4. Si aucun modèle ne satisfait (a) et (b), la meilleure baseline est retenue comme champion
-   (une baseline peut gagner).
+   (une baseline peut gagner). Le meilleur modèle non retenu est conservé comme
+   **challenger** (rôle distinct, étiqueté comme tel dans l'API et l'interface) pour les
+   analyses de sensibilité et la comparaison continue.
+5. Les cinq campagnes précédant la période test sont backtestées avec le même protocole et
+   rapportées comme **analyse de stabilité** ; elles n'interviennent pas dans la décision.
 
 Les valeurs numériques obtenues sont consignées en section 5 et dans `EXPERIMENTS.md`.
 

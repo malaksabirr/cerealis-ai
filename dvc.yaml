@@ -78,3 +78,54 @@ stages:
       - data/processed/panel.parquet
       - data/processed/quality_report.json
       - data/processed/dataset_meta.json
+
+  train:
+    cmd: python -m cerealis.pipeline.train
+    deps:
+      - src/cerealis/pipeline/train.py
+      - src/cerealis/models
+      - src/cerealis/mlops/registry.py
+      - data/processed/panel.parquet
+      - data/processed/features.parquet
+    params:
+      - seed
+      - model
+      - calendar.cutoffs
+    outs:
+      - models/champion
+      - models/backtest
+      - reports/train_summary.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m cerealis.pipeline.evaluate
+    deps:
+      - src/cerealis/pipeline/evaluate.py
+      - models/champion
+      - models/backtest
+      - reports/train_summary.json
+      - data/processed/panel.parquet
+      - data/processed/features.parquet
+      - data/processed/units.parquet
+    params:
+      - calendar.climatology
+    outs:
+      - reports/evaluation.json:
+          cache: false
+    metrics:
+      - reports/metrics.json:
+          cache: false
+
+  monitor:
+    cmd: python -m cerealis.pipeline.monitor
+    deps:
+      - src/cerealis/pipeline/monitor.py
+      - src/cerealis/mlops/drift.py
+      - data/processed/features.parquet
+      - data/processed/panel.parquet
+      - data/processed/dataset_meta.json
+    params:
+      - monitoring
+    outs:
+      - reports/drift.json:
+          cache: false

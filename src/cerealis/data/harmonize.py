@@ -198,7 +198,7 @@ def harmonize(fews_long: pd.DataFrame) -> dict[str, pd.DataFrame]:
     cer = _flag_records(cer.drop(columns=["_corrupted", "_missing_share"]), qc, ["unit_id"],
                         qc["area_spike_ratio"]).assign(
         _corrupted=cer["_corrupted"].values, _missing_share=cer["_missing_share"].values)
-    for i, r in cer.iterrows():
+    for _, r in cer.iterrows():
         if r["_corrupted"]:
             r["qc_flags"].add("corrupted_component")
         if r["_missing_share"] > qc["missing_crop_share"]:

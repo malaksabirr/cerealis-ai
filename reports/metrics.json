@@ -1,0 +1,20 @@
+{
+  "champion": {
+    "model": "baseline_hist_mean",
+    "test_mae_qx_ha": 6.073323654926876,
+    "test_rmse_qx_ha": 7.675393051153765,
+    "test_r2": 0.3879124909679691
+  },
+  "challenger": {
+    "model": "rf_constrained_anomaly",
+    "test_mae_qx_ha": 5.678569358296606,
+    "test_rmse_qx_ha": 6.93786677140701,
+    "test_r2": 0.49989156541534496
+  },
+  "best_baseline": {
+    "model": "baseline_hist_mean",
+    "test_mae_qx_ha": 6.073323654926876
+  },
+  "success_criterion_met": false,
+  "coverage_champion_final": 0.7962962962962963
+}
