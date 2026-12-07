@@ -1,0 +1,371 @@
+# =============================================================================
+# CEREALIS AI — Unités provinciales harmonisées (UPH)
+# =============================================================================
+# Pourquoi : la source (FEWS NET Data Warehouse, statistiques officielles HCP)
+# publie la production/superficie par « unité de reporting » dont le découpage
+# change au fil du temps (jeux 1997, 1998, 2002, 2004, 2009, 2016). Des
+# provinces nouvelles (ex. Berrechid, Sidi Bennour, Youssoufia, Rehamna) sont
+# d'abord incluses dans leur province d'origine, puis publiées séparément.
+#
+# Règle : une UPH regroupe une province d'origine et les provinces qui en ont
+# été détachées pendant 1997–2023. Les agrégats sont calculés par
+# somme(production) / somme(superficie) — jamais par moyenne de rendements.
+# Aucune donnée n'est répartie entre provinces.
+#
+# Preuve : chaque regroupement est justifié par la continuité de superficie
+# observée dans la source au moment de la scission (champ `evidence`, kha =
+# milliers d'hectares, 3 céréales principales). La continuité est re-vérifiée
+# automatiquement par le rapport qualité (data/processed/quality_report.json).
+#
+# Géométrie : union (dissolve) des polygones geoBoundaries gbOpen MAR ADM2
+# (OSM/Wambacher, ODbL 1.0, découpage 2015, 75 unités) listés dans `adm2`.
+# `adm2.shape` = valeur exacte du champ shapeName geoBoundaries ;
+# `adm2.name` = libellé d'affichage.
+# =============================================================================
+
+units:
+  - id: tanger_tetouan
+    name: Tanger-Assilah – Tétouan
+    region: Tanger-Tétouan-Al Hoceïma
+    fews_admin2: [Tanger-Assilah, Fahs-Anjra, Tetouan, "M'diq-Fnideq"]
+    adm2:
+      - {shape: "Prefecture of Tangier - Assilah", name: Tanger-Assilah}
+      - {shape: "Fahs-Anjra Province", name: Fahs-Anjra}
+      - {shape: "Tetouan Province", name: Tétouan}
+      - {shape: "Préfecture de M'diq-Fnideq عمالة المضيق الفنيدق", name: "M'diq-Fnideq"}
+    evidence: "Fahs-Anjra (≤7 kha) et M'diq-Fnideq (≤3 kha) publiés à partir de 2019/2020 ; rattachés par prudence aux deux préfectures d'origine."
+
+  - id: chefchaouen_ouezzane
+    name: Chefchaouen – Ouezzane
+    region: Tanger-Tétouan-Al Hoceïma
+    fews_admin2: [Chefchaouen, Ouezzane]
+    adm2:
+      - {shape: "Chefchaouen Province", name: Chefchaouen}
+      - {shape: "Province d'Ouezzane إقليم وزان", name: Ouezzane}
+    evidence: "2011 Chefchaouen 115 kha → 2012 Chefchaouen 44 + Ouezzane 47 kha. Rupture 2010 : la superficie passe de 68 kha (2009) à 112 kha (2010) — le territoire d'Ouezzane (créée en 2009, en partie issue de Sidi Kacem, non publiée avant 2010) entre dans la série."
+    series_breaks: [2010]
+
+  - id: larache
+    name: Larache
+    region: Tanger-Tétouan-Al Hoceïma
+    fews_admin2: [Larache]
+    adm2:
+      - {shape: "Larache Province", name: Larache}
+    evidence: "Unité stable 1997–2023."
+
+  - id: al_hoceima
+    name: Al Hoceïma
+    region: Tanger-Tétouan-Al Hoceïma
+    fews_admin2: [Al Hoceima]
+    adm2:
+      - {shape: "Al Hoceima Province", name: Al Hoceïma}
+    evidence: "Unité stable 1997–2023."
+
+  - id: oriental_oujda
+    name: Oujda-Angad – Berkane – Taourirt – Jerada
+    region: Oriental
+    fews_admin2: [Oujda-Angad, Berkane, Taourirt, Jerada]
+    adm2:
+      - {shape: "Préfecture d'Oujda-Angad عمالة وجدة - أنجاد", name: Oujda-Angad}
+      - {shape: "Province de Berkane إقليم بركان", name: Berkane}
+      - {shape: "Province de Taourirt إقليم تاوريرت", name: Taourirt}
+      - {shape: "Province de Jerada إقليم جرادة", name: Jerada}
+    evidence: "2011 Oujda-Angad 141 kha → 2012 Oujda-Angad 50 + Berkane 26 + Taourirt 62 + Jerada 20 kha."
+
+  - id: nador_driouch
+    name: Nador – Driouch
+    region: Oriental
+    fews_admin2: [Nador, Driouch]
+    adm2:
+      - {shape: "Province de Nador إقليم الناظور", name: Nador}
+      - {shape: "Province de Driouch إقليم الدريوش", name: Driouch}
+    evidence: "Driouch (créée en 2009 à partir de Nador) publiée à partir de 2017 ; Nador passe de ~180 kha à 33–37 kha."
+
+  - id: taza_guercif
+    name: Taza – Guercif
+    region: Fès-Meknès / Oriental
+    fews_admin2: [Taza, Guercif]
+    adm2:
+      - {shape: "Province de Taza اقليم تازة", name: Taza}
+      - {shape: "Province de Guercif إقليم جرسيف", name: Guercif}
+    evidence: "Guercif (créée en 2009 à partir de Taza) publiée à partir de 2017."
+
+  - id: figuig
+    name: Figuig
+    region: Oriental
+    fews_admin2: [Figuig]
+    adm2:
+      - {shape: "Province de Figuig إقليم الناظور", name: Figuig}
+    evidence: "Unité stable ; superficie céréalière faible."
+
+  - id: fes
+    name: Fès – Moulay Yacoub – Sefrou
+    region: Fès-Meknès
+    fews_admin2: ["Fes-El Jadid-Dar Dibagh", Fes, Moulay Yacoub, Sefrou]
+    adm2:
+      - {shape: "Préfecture de Fès عمالة فاس", name: Fès}
+      - {shape: "Province de Moulay Yacoub إقليم مولاي يعقوب", name: Moulay Yacoub}
+      - {shape: "Province de Sefrou إقليم صفرو", name: Sefrou}
+    evidence: "2011 Fès 145 kha → 2013 Fès 98 + Sefrou 54 kha ; 2016 Fès 91 → 2017 Fès 24 + Moulay Yacoub 72 kha."
+
+  - id: meknes
+    name: Meknès
+    region: Fès-Meknès
+    fews_admin2: [Meknes]
+    fews_admin1_rows:
+      - {admin_1: Meknes-Tafilalet, from: 1998, to: 2003}
+    adm2:
+      - {shape: "Prefecture de Meknès عمالة مكناس", name: Meknès}
+    evidence: "Ligne régionale Meknès-Tafilalet 1998–2003 (80–99 kha) = seule part non publiée par province de la région ; continuité avec Meknès 2004 (96 kha)."
+
+  - id: el_hajeb
+    name: El Hajeb
+    region: Fès-Meknès
+    fews_admin2: [El Hajeb]
+    adm2:
+      - {shape: "Province d'El Hajeb إقليم الحاجب", name: El Hajeb}
+    evidence: "Unité stable 1997–2023."
+
+  - id: ifrane
+    name: Ifrane
+    region: Fès-Meknès
+    fews_admin2: [Ifrane]
+    adm2:
+      - {shape: "Province d'Ifrane ⵜⴰⵙⴳⴰ ⵏ ⵉⴼⵔⴰⵏ إقليم إفران", name: Ifrane}
+    evidence: "Unité stable 1997–2023."
+
+  - id: boulemane
+    name: Boulemane
+    region: Fès-Meknès
+    fews_admin2: [Boulemane]
+    adm2:
+      - {shape: "Province de Boulemane إقليم بولمان", name: Boulemane}
+    evidence: "Unité stable 1997–2023."
+
+  - id: taounate
+    name: Taounate
+    region: Fès-Meknès
+    fews_admin2: [Taounate]
+    adm2:
+      - {shape: "Province de Taounate إقليم تاونات", name: Taounate}
+    evidence: "Unité stable 1997–2023."
+
+  - id: rabat_sale
+    name: Rabat – Salé – Skhirate-Témara
+    region: Rabat-Salé-Kénitra
+    fews_admin2: [Rabat, Sale, Skhirate-Temara]
+    adm2:
+      - {shape: "Prefecture of Rabat", name: Rabat}
+      - {shape: "Prefecture of Salé", name: Salé}
+      - {shape: "Préfecture de Skhirate-Témara عمالة الصخيرات-تمارة", name: Skhirate-Témara}
+    evidence: "Salé et Skhirate-Témara publiées à partir de 2020/2021 ; Rabat seul auparavant."
+
+  - id: gharb
+    name: Kénitra – Sidi Kacem – Sidi Slimane
+    region: Rabat-Salé-Kénitra
+    fews_admin2: [Kenitra, Sidi Kacem, Sidi Slimane]
+    adm2:
+      - {shape: "Province de Kenitra إقليم القنيطرة", name: Kénitra}
+      - {shape: "Province de Sidi Kacem إقليم سيدي قاسم", name: Sidi Kacem}
+      - {shape: "Province de Sidi Slimane إقليم سيدي سليمان", name: Sidi Slimane}
+    evidence: "Plaine du Gharb publiée par province à partir de 2010 seulement (Sidi Slimane à partir de 2012) ; absente des jeux antérieurs."
+
+  - id: khemisset
+    name: Khémisset
+    region: Rabat-Salé-Kénitra
+    fews_admin2: [Khemisset]
+    adm2:
+      - {shape: "Province de Khémisset إقليم الخميسات", name: Khémisset}
+    evidence: "Unité stable 1997–2023."
+
+  - id: beni_mellal_fbs
+    name: Béni Mellal – Fquih Ben Salah
+    region: Béni Mellal-Khénifra
+    fews_admin2: [Beni Mellal, Fquih Ben Saleh, Fquih Ben Salah]
+    adm2:
+      - {shape: "Province de Beni Mellal إقليم بني ملال", name: Béni Mellal}
+      - {shape: "Province de Fquih Ben Saleh إقليم الفقيه بن صالح", name: Fquih Ben Salah}
+    evidence: "2011 Béni Mellal 84 + Fquih Ben Salah 164 = 248 kha ≈ Béni Mellal 2009 (243 kha) ; 2020 Béni Mellal 87 + FBS 122 kha."
+
+  - id: azilal
+    name: Azilal
+    region: Béni Mellal-Khénifra
+    fews_admin2: [Azilal]
+    adm2:
+      - {shape: "Province d'Azilal إقليم أزيلال", name: Azilal}
+    evidence: "Unité stable 1997–2023."
+
+  - id: khenifra_midelt
+    name: Khénifra – Midelt
+    region: Béni Mellal-Khénifra / Drâa-Tafilalet
+    fews_admin2: [Khenifra, Midelt]
+    adm2:
+      - {shape: "Province de Khénifra إقليم خنيفرة", name: Khénifra}
+      - {shape: "Province de Midelt إقليم ميدلت", name: Midelt}
+    evidence: "2014 Khénifra 166 kha → 2015 Khénifra 135 + Midelt 40 kha (Errachidia inchangée : 14 → 17 kha)."
+
+  - id: khouribga
+    name: Khouribga
+    region: Béni Mellal-Khénifra
+    fews_admin2: [Khourigba, Khouribga]
+    adm2:
+      - {shape: "Province de Khouribga إقليم خريبكة", name: Khouribga}
+    evidence: "Même unité, orthographe corrigée en 2016 (Khourigba → Khouribga)."
+
+  - id: casablanca
+    name: Casablanca – Mohammédia – Médiouna – Nouaceur
+    region: Casablanca-Settat
+    fews_admin2: [Casablanca, Mohammedia, Mediouna, Nouaceur]
+    fews_admin1_rows:
+      - {admin_1: Grand Casablanca, from: 1997, to: 2002}
+    adm2:
+      - {shape: "Prefecture of Casablanca", name: Casablanca}
+      - {shape: "Prefecture of Mohammédia", name: Mohammédia}
+      - {shape: "Médiouna Province", name: Médiouna}
+      - {shape: "Nouaceur Province", name: Nouaceur}
+    evidence: "Ligne régionale Grand Casablanca 1997–2002 (32–47 kha) puis Casablanca 2004–2019 (29–40 kha) puis préfectures séparées."
+
+  - id: settat_berrechid
+    name: Settat – Berrechid
+    region: Casablanca-Settat
+    fews_admin2: [Settat, Berrechid]
+    adm2:
+      - {shape: "Settat Province", name: Settat}
+      - {shape: "Berrechid Province", name: Berrechid}
+    evidence: "2011 Settat 452 kha → 2012 Settat 304 + Berrechid 141 kha."
+
+  - id: benslimane
+    name: Benslimane
+    region: Casablanca-Settat
+    fews_admin2: [Ben Slimane, Benslimane]
+    adm2:
+      - {shape: "Province de Benslimane إقليم بن سليمان", name: Benslimane}
+    evidence: "Même unité, orthographe changée en 2016."
+
+  - id: el_jadida_sidi_bennour
+    name: El Jadida – Sidi Bennour
+    region: Casablanca-Settat
+    fews_admin2: [El Jadida, Sidi Bennour]
+    adm2:
+      - {shape: "El Jadida Province", name: El Jadida}
+      - {shape: "Province de Sidi Bennour إقليم سيدي بنور", name: Sidi Bennour}
+    evidence: "2011 El Jadida 334 kha → 2012 El Jadida 148 + Sidi Bennour 199 kha."
+
+  - id: safi_youssoufia
+    name: Safi – Youssoufia
+    region: Marrakech-Safi
+    fews_admin2: [Safi, Youssoufia]
+    adm2:
+      - {shape: "Province de Safi إقليم أسفي", name: Safi}
+      - {shape: "Province de Youssoufia إقليم اليوسفية", name: Youssoufia}
+    evidence: "2011 Safi 327 kha → 2012 Safi 146 + Youssoufia 175 kha."
+
+  - id: kelaa_rehamna
+    name: El Kelâa des Sraghna – Rehamna
+    region: Marrakech-Safi
+    fews_admin2: [El Kelaa des Sraghna, Rehamna]
+    adm2:
+      - {shape: "Province d'El Kelâat Es-Sraghna إقليم قلعة السراغنة", name: El Kelâa des Sraghna}
+      - {shape: "Rhamna Province", name: Rehamna}
+    evidence: "2015 El Kelâa 403 kha → 2017 El Kelâa 225 + Rehamna 230 kha (Rehamna non publiée en 2016)."
+
+  - id: marrakech_haouz
+    name: Marrakech – Al Haouz
+    region: Marrakech-Safi
+    fews_admin2: [Marrakech, Al Haouz]
+    fews_admin1_rows:
+      - {admin_1: Marrakech-Tensift-El Haouz, from: 2000, to: 2002}
+    adm2:
+      - {shape: "Préfecture de Marrakech عمالة مراكش", name: Marrakech}
+      - {shape: "Al Haouz Province", name: Al Haouz}
+    evidence: "Ligne régionale Marrakech-Tensift-El Haouz 2000–2002 (191–213 kha, après séparation de Chichaoua) puis Marrakech 2004–2015 (155–256 kha) ; 2015 Marrakech 180 → 2017 Marrakech 100 + Al Haouz 99 kha. Lignes régionales 1997–1999 exclues car elles incluent encore Chichaoua."
+
+  - id: chichaoua
+    name: Chichaoua
+    region: Marrakech-Safi
+    fews_admin2: [Chichaoua]
+    adm2:
+      - {shape: "Chichaoua Province", name: Chichaoua}
+    evidence: "Publiée à partir de 2000 ; la ligne régionale Marrakech-Tensift chute de 256 à 213 kha la même année."
+
+  - id: essaouira
+    name: Essaouira
+    region: Marrakech-Safi
+    fews_admin2: [Essaouira]
+    adm2:
+      - {shape: "Essaouira Province", name: Essaouira}
+    evidence: "Unité stable 1997–2023."
+
+  - id: errachidia
+    name: Errachidia
+    region: Drâa-Tafilalet
+    fews_admin2: [Errachidia]
+    adm2:
+      - {shape: "Province d'Errachidia إقليم الرشيدية", name: Errachidia}
+    evidence: "Unité stable ; superficies faibles (oasis)."
+
+  - id: ouarzazate_draa
+    name: Ouarzazate – Zagora – Tinghir
+    region: Drâa-Tafilalet
+    fews_admin2: [Ouarzazate, Zagora, Tinghir]
+    adm2:
+      - {shape: "Ouarzazate Province", name: Ouarzazate}
+      - {shape: "Zagora Province", name: Zagora}
+      - {shape: "Province de Tinghir إقليم تنغير", name: Tinghir}
+    evidence: "2010 Ouarzazate 38 kha → 2011 Ouarzazate 13 + Zagora 17 + Tinghir 7 kha."
+
+  - id: souss
+    name: Agadir – Inezgane – Chtouka – Taroudant
+    region: Souss-Massa
+    fews_admin2: [Agadir-Ida-Ou-Tanane, Inezgane-Ait Melloul, Chtouka-Ait Baha, Taroudant]
+    adm2:
+      - {shape: "Agadir Ida-Outanane Prefecture", name: Agadir Ida-Outanane}
+      - {shape: "Inezgane-Ait Melloul Prefecture", name: Inezgane-Aït Melloul}
+      - {shape: "Chtouka-Ait Baha Province", name: Chtouka-Aït Baha}
+      - {shape: "Taroudant Province", name: Taroudant}
+    evidence: "2000 Agadir 185 kha → 2001 Agadir 83 + Taroudant 114 kha ; Chtouka et Inezgane publiées ponctuellement à partir de 2011."
+
+  - id: tiznit_sidi_ifni
+    name: Tiznit – Sidi Ifni
+    region: Souss-Massa / Guelmim-Oued Noun
+    fews_admin2: [Tiznit, Sidi Ifni]
+    adm2:
+      - {shape: "Tiznit Province", name: Tiznit}
+      - {shape: "Sidi Ifni Province", name: Sidi Ifni}
+    evidence: "Sidi Ifni (créée en 2009 à partir de Tiznit) publiée ponctuellement à partir de 2012. Rupture 2009 : Tiznit passe de ~70 kha (1997–2008) à ~35 kha, Sidi Ifni n'étant presque jamais publiée."
+    series_breaks: [2009]
+
+  - id: tata
+    name: Tata
+    region: Souss-Massa
+    fews_admin2: [Tata]
+    adm2:
+      - {shape: "Tata Province", name: Tata}
+    evidence: "Unité stable ; superficies très faibles."
+
+  - id: guelmim
+    name: Guelmim – Assa-Zag – Tan-Tan
+    region: Guelmim-Oued Noun
+    fews_admin2: [Guelmim, Assa-Zag, Tan-Tan]
+    adm2:
+      - {shape: "Guelmim Province", name: Guelmim}
+      - {shape: "Assa-Zag Province", name: Assa-Zag}
+      - {shape: "Province de Tan-Tan إقليم طانطان", name: Tan-Tan}
+    evidence: "Superficies très faibles et irrégulières."
+
+# Unités geoBoundaries sans statistique céréalière dans la source (affichées
+# « pas de donnée » sur la carte, jamais remplies).
+no_data_adm2:
+  - {shape: "Laayoune Province", name: Laâyoune, region: Laâyoune-Sakia El Hamra}
+  - {shape: "Boujdour Province", name: Boujdour, region: Laâyoune-Sakia El Hamra}
+  - {shape: "Tarfaya Province", name: Tarfaya, region: Laâyoune-Sakia El Hamra}
+  - {shape: "Province d'Es-Semara إقليم السمارة", name: Es-Semara, region: Laâyoune-Sakia El Hamra}
+  - {shape: "Oued Ed-Dahab Province", name: Oued Ed-Dahab, region: Dakhla-Oued Ed-Dahab}
+  - {shape: "Province d'Aousserd إقليم أوسرد", name: Aousserd, region: Dakhla-Oued Ed-Dahab}
+
+# Lignes de la source volontairement écartées (non attribuables proprement).
+excluded_rows:
+  - {admin_1: Chaouia-Ouardigha, reason: "Résidu régional 1997 (17 kha) non attribuable à une UPH."}
+  - {admin_1: Doukkala-Abda, reason: "Résidu régional 1997 (45 kha) non attribuable à une UPH."}
+  - {admin_1: Gharb-Chrarda-Beni Hssen, reason: "Résidu régional 1997 (5 kha) non attribuable à une UPH."}
+  - {admin_1: Marrakech-Tensift-El Haouz, years: [1997, 1999], reason: "Inclut encore Chichaoua (publiée séparément à partir de 2000)."}

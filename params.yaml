@@ -1,0 +1,98 @@
+# CEREALIS AI — paramètres du pipeline (suivis par DVC)
+seed: 42
+
+sources:
+  fews:
+    # FEWS NET Data Warehouse — statistiques agricoles officielles (HCP)
+    url: https://fdw.fews.net/api/cropproductionfacts/
+    country: MA
+    timeout_s: 300
+    retries: 4
+  faostat:
+    # Validation nationale uniquement (jamais répartie entre provinces)
+    url: https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_Africa.zip
+    area_code_m49: "'504"
+    items: {Wheat: wheat, Barley: barley}
+    timeout_s: 180
+    retries: 4
+  geoboundaries:
+    adm2_meta_url: https://www.geoboundaries.org/api/current/gbOpen/MAR/ADM2/
+    timeout_s: 120
+    retries: 4
+  nasa_power:
+    url: https://power.larc.nasa.gov/api/temporal/daily/point
+    community: AG
+    parameters: [PRECTOTCORR, T2M, T2M_MAX, T2M_MIN, ALLSKY_SFC_SW_DWN, RH2M, GWETROOT]
+    start_date: "1981-01-01"
+    # Date de fin figée = snapshot reproductible. `make refresh-weather` la met à jour.
+    end_date: "2026-12-06"
+    timeout_s: 120
+    retries: 5
+    pause_s: 0.6
+
+data:
+  first_campaign: 1997      # année de récolte (campagne 1996-97) — première année provinciale de la source
+  crops:
+    soft_wheat: {fews: Wheat Grain, label: Blé tendre}
+    durum_wheat: {fews: "Wheat (Durum)", label: Blé dur}
+    barley: {fews: "Barley (Unspecified)", label: Orge}
+  aggregate_crop: cereals   # blé tendre + blé dur + orge, somme(prod)/somme(sup)
+  qc:
+    min_area_ha: 1000            # en dessous : rendement non fiable (non utilisé comme cible)
+    area_spike_ratio: 2.0        # agrégat : superficie > 2 × médiane des autres campagnes → erreur de saisie suspectée (bloquant)
+    crop_area_spike_ratio: 4.0   # par culture (substitutions réelles entre cultures possibles) (bloquant)
+    area_drop_ratio: 0.4         # chute de superficie : informatif seulement (sécheresses réelles)
+    yield_max_t_ha: 6.0          # au-delà : physiquement invraisemblable à l'échelle provinciale (bloquant)
+    yield_extreme_log: 1.386     # |résidu log| > ln(4) après effets unité et campagne : informatif seulement
+    missing_crop_share: 0.10     # culture absente pesant > 10 % de la superficie habituelle → agrégat invalide
+  min_median_area_ha: 10000      # UPH modélisées : superficie céréalière médiane ≥ 10 000 ha
+  weight_campaigns: [2016, 2018] # pondération spatiale des points météo (antérieure au backtest)
+
+calendar:
+  # Fenêtre de campagne : 1er septembre (N-1) → 31 mai (N). Phases approximatives
+  # et configurables (voir CADRAGE.md) — ce ne sont pas des dates exactes.
+  season_start: "09-01"
+  season_end: "05-31"
+  phases:
+    soil_prep: [9, 10]
+    sowing: [11, 12]
+    tillering: [1, 2]
+    stem_elongation: [3]
+    heading: [4]
+    grain_filling: [5]
+  heat_threshold_c: 30.0
+  frost_threshold_c: 0.0
+  dry_day_mm: 1.0
+  climatology: [1982, 2010]       # campagnes de référence (1981-82 … 2009-10)
+  cutoffs: ["11-30", "12-31", "01-31", "02-28", "03-31", "04-30", "05-31"]
+
+model:
+  primary_crop: cereals
+  crops: [cereals, soft_wheat, durum_wheat, barley]
+  n_test_campaigns: 5
+  n_calibration_campaigns: 5
+  min_train_campaigns: 8
+  interval_level: 0.8
+  min_scale_t_ha: 0.2
+  selection:
+    must_beat_baseline_folds: 3
+    tie_tolerance: 0.02
+  ridge_alphas: [0.3, 1.0, 3.0, 10.0, 30.0, 100.0]
+  enet_alphas: [0.003, 0.01, 0.03, 0.1]
+  enet_l1_ratio: [0.2, 0.5, 0.8]
+  rf: {n_estimators: 300, max_depth: 4, min_samples_leaf: 10, max_features: 0.5}
+  hgb: {max_depth: 3, learning_rate: 0.05, max_iter: 200, min_samples_leaf: 20, l2_regularization: 1.0}
+  flaml:
+    time_budget_s: 45
+    estimator_list: [lgbm, rf, extra_tree]
+    inner_val_campaigns: 3
+  registry_name: cerealis-yield-cereals
+
+monitoring:
+  psi_threshold: 0.2
+  psi_warning: 0.1
+  psi_bins: 10
+  min_alert_features: 3
+
+api:
+  latency_benchmark_requests: 200
