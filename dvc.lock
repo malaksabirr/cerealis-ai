@@ -1,0 +1,305 @@
+schema: '2.0'
+stages:
+  ingest_agricultural_data:
+    cmd: python -m cerealis.pipeline.ingest_agricultural_data
+    deps:
+    - path: src/cerealis/data/faostat.py
+      hash: md5
+      md5: 6c5adcdd77df2eba09d8634c4dd8bf0d
+      size: 2612
+    - path: src/cerealis/data/fews.py
+      hash: md5
+      md5: 5342aee74ee9cc95d747894e94ffb7b2
+      size: 2867
+    - path: src/cerealis/data/http.py
+      hash: md5
+      md5: a2aba10d56c01ffeb4795c3681bd3188
+      size: 4202
+    - path: src/cerealis/pipeline/ingest_agricultural_data.py
+      hash: md5
+      md5: f36fe8fdf68d1778daa76125e991f764
+      size: 525
+    params:
+      params.yaml:
+        data.crops:
+          soft_wheat:
+            fews: Wheat Grain
+            label: Blé tendre
+          durum_wheat:
+            fews: Wheat (Durum)
+            label: Blé dur
+          barley:
+            fews: Barley (Unspecified)
+            label: Orge
+        sources.faostat:
+          url: 
+            https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_Africa.zip
+          area_code_m49: "'504"
+          items:
+            Wheat: wheat
+            Barley: barley
+          timeout_s: 180
+          retries: 4
+        sources.fews:
+          url: https://fdw.fews.net/api/cropproductionfacts/
+          country: MA
+          timeout_s: 300
+          retries: 4
+    outs:
+    - path: data/interim/faostat_morocco.parquet
+      hash: md5
+      md5: 6042907bfc607ccaca2aefffbc6a16b5
+      size: 7032
+    - path: data/interim/fews_cereals_long.parquet
+      hash: md5
+      md5: 8f69965e920e35be73c82a8ec80aa6b0
+      size: 212339
+    - path: data/raw/faostat
+      hash: md5
+      md5: 98e64d48338f892cf841a68fc31a7ba3.dir
+      size: 4319668
+      nfiles: 2
+    - path: data/raw/fews
+      hash: md5
+      md5: ed88f7d71d2795eab5b481cfe4b3fc66.dir
+      size: 1287345
+      nfiles: 2
+  ingest_geo_boundaries:
+    cmd: python -m cerealis.pipeline.ingest_geo_boundaries
+    deps:
+    - path: config/units.yaml
+      hash: md5
+      md5: db85a47c5a5d1456da55c9807978b5ba
+      size: 16640
+    - path: src/cerealis/data/geo.py
+      hash: md5
+      md5: 0bbdf13dbf40525303b740072fcbc5d7
+      size: 6369
+    - path: src/cerealis/data/http.py
+      hash: md5
+      md5: a2aba10d56c01ffeb4795c3681bd3188
+      size: 4202
+    - path: src/cerealis/pipeline/ingest_geo_boundaries.py
+      hash: md5
+      md5: 616919c325669508924fe1c50378edf1
+      size: 437
+    params:
+      params.yaml:
+        sources.geoboundaries:
+          adm2_meta_url: 
+            https://www.geoboundaries.org/api/current/gbOpen/MAR/ADM2/
+          timeout_s: 120
+          retries: 4
+    outs:
+    - path: data/interim/geo
+      hash: md5
+      md5: 74181d8cbb78ceda7dd0eeb151afa5dd.dir
+      size: 9588
+      nfiles: 1
+    - path: data/processed/geo
+      hash: md5
+      md5: e2723538d45eb0055698ecaad5be4fbc.dir
+      size: 634243
+      nfiles: 2
+    - path: data/raw/geo
+      hash: md5
+      md5: 8638117a11ca92019779ea5f66be7aef.dir
+      size: 222486
+      nfiles: 4
+  ingest_weather_data:
+    cmd: python -m cerealis.pipeline.ingest_weather_data
+    deps:
+    - path: data/interim/geo/points.parquet
+      hash: md5
+      md5: 6d287ab68cab319c95838390e303105b
+      size: 9588
+    - path: src/cerealis/data/http.py
+      hash: md5
+      md5: a2aba10d56c01ffeb4795c3681bd3188
+      size: 4202
+    - path: src/cerealis/data/nasa_power.py
+      hash: md5
+      md5: 58a8415dd27233d22da0379365da8a0b
+      size: 4316
+    - path: src/cerealis/pipeline/ingest_weather_data.py
+      hash: md5
+      md5: d07d654ed9d2d571b3004de1fd60adf6
+      size: 447
+    params:
+      params.yaml:
+        sources.nasa_power:
+          url: https://power.larc.nasa.gov/api/temporal/daily/point
+          community: AG
+          parameters:
+          - PRECTOTCORR
+          - T2M
+          - T2M_MAX
+          - T2M_MIN
+          - ALLSKY_SFC_SW_DWN
+          - RH2M
+          - GWETROOT
+          start_date: '1981-01-01'
+          end_date: '2026-12-06'
+          timeout_s: 120
+          retries: 5
+          pause_s: 0.6
+    outs:
+    - path: data/interim/weather_daily_points.parquet
+      hash: md5
+      md5: 37cd0cdaa9a9e942cea95823a7e9d45d
+      size: 13391681
+    - path: data/interim/weather_units_meta.json
+      hash: md5
+      md5: 3455a2929037db61aa69f60aaeeae63c
+      size: 462
+    - path: data/raw/nasa_power
+      hash: md5
+      md5: 1f6d85cf1587d3847f69585eac603f08.dir
+      size: 32671030
+      nfiles: 138
+  build_agricultural_dataset:
+    cmd: python -m cerealis.pipeline.build_agricultural_dataset
+    deps:
+    - path: config/units.yaml
+      hash: md5
+      md5: db85a47c5a5d1456da55c9807978b5ba
+      size: 16640
+    - path: data/interim/faostat_morocco.parquet
+      hash: md5
+      md5: 6042907bfc607ccaca2aefffbc6a16b5
+      size: 7032
+    - path: data/interim/fews_cereals_long.parquet
+      hash: md5
+      md5: 8f69965e920e35be73c82a8ec80aa6b0
+      size: 212339
+    - path: data/interim/geo/points.parquet
+      hash: md5
+      md5: 6d287ab68cab319c95838390e303105b
+      size: 9588
+    - path: data/interim/weather_daily_points.parquet
+      hash: md5
+      md5: 37cd0cdaa9a9e942cea95823a7e9d45d
+      size: 13391681
+    - path: data/interim/weather_units_meta.json
+      hash: md5
+      md5: 3455a2929037db61aa69f60aaeeae63c
+      size: 462
+    - path: src/cerealis/data/harmonize.py
+      hash: md5
+      md5: 2f0e93a4b521e046a083357217cb0dd1
+      size: 12134
+    - path: src/cerealis/data/quality.py
+      hash: md5
+      md5: aa268edd19929e31456c232296f63d5e
+      size: 9314
+    - path: src/cerealis/features
+      hash: md5
+      md5: db98a78f608cb5a23c33db38a00951f3.dir
+      size: 31892
+      nfiles: 6
+    - path: src/cerealis/pipeline/build_agricultural_dataset.py
+      hash: md5
+      md5: d09e433bfe907398c3f4167cff769e5e
+      size: 6111
+    params:
+      params.yaml:
+        calendar:
+          season_start: 09-01
+          season_end: 05-31
+          phases:
+            soil_prep:
+            - 9
+            - 10
+            sowing:
+            - 11
+            - 12
+            tillering:
+            - 1
+            - 2
+            stem_elongation:
+            - 3
+            heading:
+            - 4
+            grain_filling:
+            - 5
+          heat_threshold_c: 30.0
+          frost_threshold_c: 0.0
+          dry_day_mm: 1.0
+          climatology:
+          - 1982
+          - 2010
+          cutoffs:
+          - 11-30
+          - 12-31
+          - 01-31
+          - 02-28
+          - 03-31
+          - 04-30
+          - 05-31
+        data:
+          first_campaign: 1997
+          crops:
+            soft_wheat:
+              fews: Wheat Grain
+              label: Blé tendre
+            durum_wheat:
+              fews: Wheat (Durum)
+              label: Blé dur
+            barley:
+              fews: Barley (Unspecified)
+              label: Orge
+          aggregate_crop: cereals
+          qc:
+            min_area_ha: 1000
+            area_spike_ratio: 2.0
+            crop_area_spike_ratio: 4.0
+            area_drop_ratio: 0.4
+            yield_max_t_ha: 6.0
+            yield_extreme_log: 1.386
+            missing_crop_share: 0.1
+          min_median_area_ha: 10000
+          weight_campaigns:
+          - 2016
+          - 2018
+        model.crops:
+        - cereals
+        - soft_wheat
+        - durum_wheat
+        - barley
+    outs:
+    - path: data/processed/dataset_meta.json
+      hash: md5
+      md5: c4715cc316e1c7cc5230c6046f3bdff1
+      size: 3828
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 4a7fcbbb9baf69698da2a7afc54b4d37
+      size: 698832
+    - path: data/processed/panel.parquet
+      hash: md5
+      md5: 157139907828543566b280c7543204af
+      size: 511159
+    - path: data/processed/quality_report.json
+      hash: md5
+      md5: 35e455ea5649b964ff9576d7f49ef0c8
+      size: 57768
+    - path: data/processed/units.parquet
+      hash: md5
+      md5: a1173be0467bfb3c6076cdd82490795d
+      size: 13922
+    - path: data/processed/weather_daily_units.parquet
+      hash: md5
+      md5: b0dd933f29fb7340582fbdfb90ff9f08
+      size: 13632388
+    - path: data/processed/weather_monthly.parquet
+      hash: md5
+      md5: 2370468bf098a96e107061e00c9ddc04
+      size: 774624
+    - path: data/processed/weather_points.parquet
+      hash: md5
+      md5: 84b4ada37aa892574d5ab50569d7bf17
+      size: 12239
+    - path: data/processed/yields.parquet
+      hash: md5
+      md5: edd36a3ea87cbcc14d30652e5d440652
+      size: 196304
