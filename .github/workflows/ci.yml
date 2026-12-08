@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    name: Python — lint & tests (données, ML, fuite temporelle)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install locked dependencies
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python -r requirements/api.txt pytest httpx ruff pyyaml requests shapely pyproj
+          uv pip install --python .venv/bin/python -e . --no-deps
+      - name: Ruff
+        run: .venv/bin/ruff check src tests scripts
+      - name: Pytest (les tests sur artefacts DVC sont ignorés sans données)
+        run: .venv/bin/python -m pytest -q
+
+  frontend:
+    name: Frontend — typecheck, tests, build PWA
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npx tsc -b --noEmit
+      - run: npm test
+      - run: npm run build
+
+  docker-web:
+    name: Docker — image web (nginx + PWA)
+    runs-on: ubuntu-latest
+    needs: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f docker/web.Dockerfile -t cerealis-ai-web:ci .

@@ -95,6 +95,7 @@ class Store:
         path = serving if serving.exists() else fallback
         if path.exists():
             self.bundle = joblib.load(path)
+            _single_thread(self.bundle)
             self.model_source = "models/serving (alias MLflow champion)" if path == serving else "models/champion"
         else:
             self.bundle = None
@@ -198,6 +199,17 @@ class Store:
         if unit_ids is not None:
             x = x[x["unit_id"].isin(unit_ids)]
         return x.reset_index(drop=True)
+
+
+def _single_thread(bundle) -> None:
+    """Au service, les prédictions portent sur quelques lignes : le parallélisme
+    joblib (n_jobs>1) coûte plus qu'il ne rapporte. On force n_jobs=1."""
+    for role in getattr(bundle, "roles", {}).values():
+        for est in role.models.values():
+            model = getattr(est, "model_", None)
+            for step in getattr(model, "steps", []):
+                if hasattr(step[1], "n_jobs"):
+                    step[1].n_jobs = 1
 
 
 _STORE = Store()

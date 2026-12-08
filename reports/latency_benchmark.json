@@ -1,0 +1,86 @@
+{
+  "measured_at": "2026-12-08T08:47:35+00:00",
+  "environment": "HTTP http://127.0.0.1:8000 (uvicorn, 1 worker)",
+  "machine": "Darwin x86_64 — i386",
+  "n_per_request": 200,
+  "warmup": 10,
+  "requests": [
+    {
+      "name": "health",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 1.4601379953091964,
+      "p95_ms": 1.7668592685367912,
+      "p99_ms": 2.0101842854637644,
+      "mean_ms": 1.506361960346112
+    },
+    {
+      "name": "overview (campagne courante)",
+      "method": "GET",
+      "path": "/api/v1/overview",
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 208.3551129908301,
+      "p95_ms": 253.59126919502148,
+      "p99_ms": 288.7468878366052,
+      "mean_ms": 214.05517830411554
+    },
+    {
+      "name": "forecast UPH (challenger)",
+      "method": "POST",
+      "path": "/api/v1/forecast",
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 81.42449999286328,
+      "p95_ms": 89.69837990007363,
+      "p99_ms": 96.29383419553047,
+      "mean_ms": 82.28580849885475
+    },
+    {
+      "name": "forecast/map",
+      "method": "GET",
+      "path": "/api/v1/forecast/map",
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 15.337130491388962,
+      "p95_ms": 16.694704644032754,
+      "p99_ms": 17.2809185393271,
+      "mean_ms": 15.763171264989069
+    },
+    {
+      "name": "forecast/progressive",
+      "method": "GET",
+      "path": "/api/v1/forecast/progressive",
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 259.0629895130405,
+      "p95_ms": 304.8221945020484,
+      "p99_ms": 345.2225690538762,
+      "mean_ms": 266.5759922651341
+    },
+    {
+      "name": "scenarios (printemps sec)",
+      "method": "POST",
+      "path": "/api/v1/scenarios",
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 148.18337849283125,
+      "p95_ms": 166.18446968932403,
+      "p99_ms": 206.54962108965242,
+      "mean_ms": 151.78541864923318
+    },
+    {
+      "name": "twins",
+      "method": "GET",
+      "path": "/api/v1/twins",
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 27.13560449774377,
+      "p95_ms": 29.31761678919429,
+      "p99_ms": 30.70414419169537,
+      "mean_ms": 27.5666652158543
+    }
+  ]
+}

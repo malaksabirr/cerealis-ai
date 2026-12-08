@@ -70,10 +70,17 @@ même protocole.
 
 Les valeurs numériques obtenues sont consignées en section 5 et dans `EXPERIMENTS.md`.
 
-## 5. Valeurs obtenues
+## 5. Valeurs obtenues (dvc repro du 7 décembre 2026)
 
-Voir `EXPERIMENTS.md` (section « Critère de succès »), renseignée à partir de
-`reports/metrics.json` produit par `dvc repro`.
+| Élément | Valeur |
+|---|---|
+| Meilleure baseline (test 2018-19 → 2022-23) | moyenne historique provinciale, MAE_ref = 6,07 qx/ha |
+| Seuil de succès | 0,9 × 6,07 = 5,47 qx/ha et ≥ 3/5 campagnes gagnées |
+| Meilleur modèle | forêt aléatoire contrainte (anomalie), MAE 5,68 qx/ha (−6,5 %), 3/5 campagnes |
+| Décision | **critère non atteint** → champion = moyenne historique ; challenger = forêt contrainte |
+| Stabilité 2013-14 → 2017-18 (hors décision) | forêt 4,11 vs meilleure baseline 5,69 qx/ha (−28 %) |
+
+Détails et diagnostic du changement de régime : `EXPERIMENTS.md`.
 
 ## 6. Contraintes
 

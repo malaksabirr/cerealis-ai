@@ -1,0 +1,30 @@
+[
+  {
+    "action": "promote",
+    "from_version": null,
+    "to_version": 1,
+    "reason": "pipeline train 2026-12-07 — champion baseline_hist_mean, challenger rf_constrained_anomaly",
+    "at": "2026-12-07T18:43:33+00:00"
+  },
+  {
+    "action": "promote",
+    "from_version": 1,
+    "to_version": 2,
+    "reason": "pipeline train 2026-12-07 — champion baseline_hist_mean, challenger rf_constrained_anomaly",
+    "at": "2026-12-07T19:06:03+00:00"
+  },
+  {
+    "action": "rollback",
+    "from_version": 2,
+    "to_version": 1,
+    "reason": "make rollback",
+    "at": "2026-12-08T08:48:00+00:00"
+  },
+  {
+    "action": "promote",
+    "from_version": 1,
+    "to_version": 2,
+    "reason": "promotion manuelle (make promote)",
+    "at": "2026-12-08T08:48:23+00:00"
+  }
+]

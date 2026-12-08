@@ -166,17 +166,18 @@ def explain(store: Store, role: str, crop: str, row: pd.DataFrame) -> dict:
         return {"method": "none", "description": "Explication indisponible pour ce type de modèle.", "contributions": []}
     imp = est.model_.named_steps["impute"]
     med = dict(zip(est.features, imp.statistics_, strict=True))
-    base = float(est.predict(row)[0])
+    feats = [f for f in est.features if not f.startswith("yield_")]
+    # une seule prédiction groupée : ligne d'origine + une ligne ablatée par variable
+    batch = pd.concat([row] * (len(feats) + 1), ignore_index=True)
+    for i, f in enumerate(feats, start=1):
+        batch.loc[i, f] = med[f]
+    preds = est.predict(batch)
+    base = float(preds[0])
     contribs = []
-    for f in est.features:
-        if f.startswith("yield_"):
-            continue
-        x = row.copy()
-        x[f] = med[f]
-        delta = base - float(est.predict(x)[0])
+    for i, f in enumerate(feats, start=1):
         contribs.append({"feature": f, "label": feature_label(f), "family": feature_family(f),
                          "value": nan_to_none(float(row[f].iloc[0])) if f in row else None,
-                         "reference": float(med[f]), "delta_qx_ha": delta * T_HA_TO_QX_HA})
+                         "reference": float(med[f]), "delta_qx_ha": (base - float(preds[i])) * T_HA_TO_QX_HA})
     contribs.sort(key=lambda c: -abs(c["delta_qx_ha"]))
     return {"method": "ablation_median", "description":
             "Contribution = prévision − prévision avec la variable remplacée par sa médiane d'entraînement. "
