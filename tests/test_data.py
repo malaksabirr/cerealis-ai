@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -103,7 +104,7 @@ def test_processed_keys_unique_and_units_consistent():
 def test_quality_report_target_definition_and_national_consistency():
     import json
 
-    q = json.load(open("data/processed/quality_report.json"))
+    q = json.loads(Path("data/processed/quality_report.json").read_text())
     assert q["target_definition"]["official_yield_equals_production_over_area_share"] > 0.99
     assert q["target_definition"]["area_harvested_positive_share"] == 0.0
     assert abs(q["national_consistency_summary"]["median_production_ratio_2004plus"] - 1) < 0.01

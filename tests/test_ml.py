@@ -4,6 +4,7 @@ reproductibilité, conformal, règle de décision."""
 from __future__ import annotations
 
 from datetime import date
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -148,7 +149,7 @@ def test_baseline_wins_when_no_model_beats_threshold():
 def test_backtest_artifacts_have_no_temporal_leakage():
     import json
 
-    s = json.load(open("reports/train_summary.json"))
+    s = json.loads(Path("reports/train_summary.json").read_text())
     for name, folds in s["fold_logs"].items():
         for f in folds:
             if f["status"] == "ok":
