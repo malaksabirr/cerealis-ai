@@ -9,7 +9,7 @@ seules données synthétiques du dépôt sont dans `tests/` et `frontend/src/tes
 
 | Source | Contenu utilisé | Période | Unités | Licence / politique | Accès |
 |---|---|---|---|---|---|
-| HCP — *Official agricultural statistics, Morocco* via FEWS NET Data Warehouse | Superficie (« Area Planted »), production, rendement officiel ; blé tendre (Wheat Grain), blé dur, orge ; niveaux province et région | récoltes 1997 → 2023 | ha, t, t/ha | Public (attribution FEWS NET) | `fdw.fews.net/api/cropproductionfacts/?country=MA&format=csv` |
+| HCP — *Official agricultural statistics, Morocco* via FEWS NET Data Warehouse | Superficie (« Area Planted »), production, rendement officiel ; blé tendre (Wheat Grain), blé dur, orge ; niveaux province et région | récoltes 1997 → 2023 (dernière campagne disponible à l'extraction du 7 déc. 2026) | ha, t, t/ha | Public (attribution FEWS NET) | `fdw.fews.net/api/cropproductionfacts/?country=MA&format=csv` |
 | FAOSTAT QCL (bulk Afrique) | Wheat, Barley — superficie récoltée, production, rendement, Maroc | 1961 → 2024 | ha, t, kg/ha | CC BY 4.0 | validation nationale uniquement |
 | NASA POWER Daily, communauté AG | PRECTOTCORR, T2M, T2M_MAX, T2M_MIN, ALLSKY_SFC_SW_DWN, RH2M, GWETROOT | 1981-01-01 → 2026-12-01 | mm/j, °C, MJ/m²/j, %, fraction 0–1 | données ouvertes NASA | 69 points ADM2 |
 | geoBoundaries gbOpen MAR ADM2 | 75 provinces/préfectures (découpage 2015), géométrie simplifiée | 2017 | WGS84 | ODbL 1.0 (OSM/Wambacher) | API geoBoundaries |
@@ -93,7 +93,7 @@ coupure finale.
 | Fichier | Contenu |
 |---|---|
 | `units.parquet` | UPH, membres ADM2, noms FEWS, preuve de lignée, superficie médiane, statut modélisé |
-| `weather_daily_units.parquet` | météo quotidienne pondérée par UPH (poids = superficie céréalière moyenne 2016–2018 de chaque province membre) |
+| `weather_daily_units.parquet` | météo quotidienne pondérée par UPH (poids = superficie céréalière moyenne 2016–2018 de chaque province membre ; 58 points sur 69, les 11 autres reçoivent la médiane des autres membres de leur UPH). Ces poids fixes s'appliquent à toutes les campagnes, y compris antérieures à 2016 (voir `EXPERIMENTS.md` §6.2) |
 | `weather_monthly.parquet` | agrégats mensuels + complétude |
 | `weather_points.parquet` | point par ADM2 (centroïde LAEA), poids et origine du poids |
 | `geo/units.geojson`, `geo/adm2.geojson` | géométries UPH (union ADM2) et 75 ADM2 avec `has_data` |
@@ -105,7 +105,7 @@ coupure finale.
 - 16 516 lignes FEWS céréales ; 3 771 enregistrements harmonisés ; 0 doublon ; lignes régionales
   résiduelles exclues avec motif (Chaouia-Ouardigha 1997, Doukkala-Abda 1997, Gharb 1997,
   Marrakech-Tensift 1997–1999).
-- 850 cibles céréales valides pour les 33 UPH modélisées (21 à 33 par campagne).
+- 850 cibles céréales valides pour les 33 UPH modélisées (28 à 33 par campagne).
 - Σ UPH / FAOSTAT : ratio médian 1,000 (production et superficie, 2004+).
 - Drapeaux (agrégat céréales) : area_spike 23, corrupted_component 27, missing_crop 6,
   zero_production 3, small_area 3 ; informatifs : area_drop 46, yield_extreme 47.

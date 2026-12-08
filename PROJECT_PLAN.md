@@ -7,7 +7,7 @@ Sujet 11 : **prévision du rendement céréalier par province au Maroc**, avant 
 
 | Élément | Constat | Décision |
 |---|---|---|
-| Repository | vide (README vide, cahier des charges, capture de référence) | création complète ; capture déplacée vers `docs/reference-dashboard.png` |
+| Repository | vide (README vide, cahier des charges, capture de référence) | création complète ; cahier des charges et capture utilisés pour le cadrage et le design, puis retirés du dépôt |
 | Machine | MacBook Pro Intel i7-9750H (6 cœurs/12 threads), 16 Go RAM, CPU seul, 48 Go libres | stack légère : pandas/scikit-learn/LightGBM, pas de deep learning, pas de Spark/Kubernetes |
 | Python | 3.14 système, **3.12.13 via uv** | Python 3.12 (`.venv` créé par `uv`) |
 | Node | 20.20.2 / npm 10.8 | Vite + React + TypeScript |

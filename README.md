@@ -4,8 +4,6 @@ Plateforme MLOps de **prévision du rendement céréalier par province au Maroc*
 données officielles réelles, pipeline reproductible DVC, backtesting chronologique, suivi MLflow
 avec alias `champion` et rollback, API FastAPI sécurisée, PWA React premium (hors ligne).
 
-![Référence visuelle](docs/reference-dashboard.png)
-
 ## Ce qui est livré
 
 | Brique | Contenu |
@@ -13,10 +11,10 @@ avec alias `champion` et rollback, API FastAPI sécurisée, PWA React premium (h
 | Données | HCP (via FEWS NET) 1996-97 → 2022-23, 36 unités provinciales harmonisées, contrôle qualité, FAOSTAT en validation, NASA POWER quotidien 1981 → 2026, geoBoundaries |
 | Pipeline | `dvc repro` : 7 étapes, cache démontré (2ᵉ exécution : 7/7 sautées en 1,3 s) |
 | Modèles | 3 baselines, Ridge/ElasticNet, forêt et boosting contraints, FLAML borné ; backtest glissant sur 5 campagnes ; règle de décision pré-enregistrée |
-| Résultat | champion = moyenne historique (MAE 6,07 qx/ha) ; challenger météo = forêt contrainte (5,68) — critère −10 % non atteint, documenté |
+| Résultat | champion = moyenne historique (MAE 6,07 qx/ha) ; challenger météo = forêt contrainte (5,68) — critère −10 % non atteint ; avantage du challenger non significatif et dépendant de la campagne 2020-21 (`EXPERIMENTS.md` §4) |
 | MLOps | MLflow (136 exécutions), registre + alias `champion`, `make rollback` démontré, monitoring PSI avec seuil justifié, latence p50/p95 mesurée |
 | API | FastAPI, `X-API-Key`, 25 routes typées, `/docs` |
-| Frontend | Overview fidèle à la référence + 8 pages, PWA hors ligne, tests Vitest/Playwright |
+| Frontend | Overview (KPI, carte choroplèthe, tendances) + 8 pages, PWA hors ligne, tests Vitest/Playwright |
 | Docs | `CADRAGE.md`, `ARCHITECTURE.md`, `DATA_DICTIONARY.md`, `MODEL_CARD.md`, `EXPERIMENTS.md`, `PROJECT_PLAN.md` |
 
 ## Démarrage rapide (macOS / Linux)
@@ -57,6 +55,11 @@ geoBoundaries). Les relances réutilisent les réponses brutes (`persist`) et le
   imputée. Les données synthétiques n'existent que dans les tests.
 - La source publie jusqu'à 2022-23 : les campagnes suivantes sont des prévisions sans vérité
   terrain, signalées comme telles dans l'interface.
+- Les résultats reposent sur 5 campagnes test : ils sont descriptifs. Incertitude, lecture des
+  campagnes, limites méthodologiques (délai de publication, poids météo, calibration, sélection du
+  challenger) et historique du protocole : `EXPERIMENTS.md` §4 à §7.
+- Les journaux d'accès d'uvicorn et de nginx enregistrent les adresses IP clientes : voir
+  `MODEL_CARD.md` (loi 09-08).
 - Photo d'en-tête : « Tchamp frumint Mdacra » (Mdakra, Chaouïa), Lucyin, CC BY-SA 4.0, Wikimedia
   Commons ; étalonnage chaud en CSS, fichier non modifié.
 

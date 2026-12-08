@@ -1,0 +1,11 @@
+campaign,campaign_label,period,estimator,config,inner_loss,n_train,n_train_campaigns,fit_seconds
+2014,2013-14,stabilité,lgbm,"{""n_estimators"": 146, ""num_leaves"": 7, ""min_child_samples"": 24, ""learning_rate"": 0.05289470385522038, ""log_max_bin"": 5, ""colsample_bytree"": 0.6230797943483478, ""reg_alpha"": 0.14071589606698712, ""reg_lambda"": 2.322714219199302}",0.31451693257598484,489,16,9.984
+2015,2014-15,stabilité,lgbm,"{""n_estimators"": 80, ""num_leaves"": 7, ""min_child_samples"": 19, ""learning_rate"": 0.07299712376283277, ""log_max_bin"": 5, ""colsample_bytree"": 0.8050355865842133, ""reg_alpha"": 0.0030664617581138602, ""reg_lambda"": 1.8892951769509996}",0.2978285992649437,522,17,11.379
+2016,2015-16,stabilité,extra_tree,"{""n_estimators"": 99, ""max_features"": 0.3677694364174932, ""max_leaves"": 8}",0.3186339593889705,555,18,13.02
+2017,2016-17,stabilité,lgbm,"{""n_estimators"": 51, ""num_leaves"": 5, ""min_child_samples"": 21, ""learning_rate"": 0.061484842595364464, ""log_max_bin"": 6, ""colsample_bytree"": 0.7337363721859851, ""reg_alpha"": 0.004960104790914531, ""reg_lambda"": 5.321713640321324}",0.34009378599841344,588,19,7.971
+2018,2017-18,stabilité,lgbm,"{""n_estimators"": 55, ""num_leaves"": 6, ""min_child_samples"": 19, ""learning_rate"": 0.052146483409129134, ""log_max_bin"": 7, ""colsample_bytree"": 0.8323435869542584, ""reg_alpha"": 0.0030051111892423123, ""reg_lambda"": 9.724932290244148}",0.33373032431792254,620,20,9.768
+2019,2018-19,test,rf,"{""n_estimators"": 120, ""max_features"": 1.0, ""max_leaves"": 6}",0.31849357663290767,653,21,15.431
+2020,2019-20,test,extra_tree,"{""n_estimators"": 111, ""max_features"": 0.5252806743052293, ""max_leaves"": 7}",0.3342340250341714,685,22,15.051
+2021,2020-21,test,extra_tree,"{""n_estimators"": 119, ""max_features"": 0.7310201381575205, ""max_leaves"": 9}",0.4642495444066193,718,23,15.279
+2022,2021-22,test,extra_tree,"{""n_estimators"": 113, ""max_features"": 0.5882939503934107, ""max_leaves"": 13}",0.4507470589785132,750,24,15.704
+2023,2022-23,test,extra_tree,"{""n_estimators"": 109, ""max_features"": 0.7310201381575205, ""max_leaves"": 10}",0.4578102217532627,782,25,17.364

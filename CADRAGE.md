@@ -68,6 +68,15 @@ même protocole.
 5. Les cinq campagnes précédant la période test sont backtestées avec le même protocole et
    rapportées comme **analyse de stabilité** ; elles n'interviennent pas dans la décision.
 
+**Note de traçabilité.** Les points 1 à 4 jusqu'à « (une baseline peut gagner) », dont les
+critères (a) et (b), figurent dans le premier commit du dépôt (`b50733a`), antérieur au premier
+commit contenant du code de modélisation (`4dd5680`). La phrase sur le challenger (fin du point 4)
+et le point 5 ont été ajoutés dans le commit `4dd5680`, qui contient aussi les premiers résultats.
+Git ne permet pas de dater leur rédaction plus finement ; d'après l'historique de la session de
+développement (non vérifiable dans le dépôt), ils ont été rédigés après les premiers résultats.
+Ils ne modifient ni les critères ni la désignation du champion. Détails, y compris les éléments connus seulement par l'historique de la session :
+`EXPERIMENTS.md` §7.
+
 Les valeurs numériques obtenues sont consignées en section 5 et dans `EXPERIMENTS.md`.
 
 ## 5. Valeurs obtenues (dvc repro du 7 décembre 2026)
@@ -76,18 +85,27 @@ Les valeurs numériques obtenues sont consignées en section 5 et dans `EXPERIME
 |---|---|
 | Meilleure baseline (test 2018-19 → 2022-23) | moyenne historique provinciale, MAE_ref = 6,07 qx/ha |
 | Seuil de succès | 0,9 × 6,07 = 5,47 qx/ha et ≥ 3/5 campagnes gagnées |
-| Meilleur modèle | forêt aléatoire contrainte (anomalie), MAE 5,68 qx/ha (−6,5 %), 3/5 campagnes |
+| Modèle de MAE test la plus basse | forêt aléatoire contrainte (anomalie), MAE 5,68 qx/ha (−6,5 %), 3/5 campagnes |
 | Décision | **critère non atteint** → champion = moyenne historique ; challenger = forêt contrainte |
-| Stabilité 2013-14 → 2017-18 (hors décision) | forêt 4,11 vs meilleure baseline 5,69 qx/ha (−28 %) |
+| Incertitude (analyse, `EXPERIMENTS.md` §4) | avantage de la forêt non significatif (permutation des signes p = 0,81 ; IC 95 % par campagne [−2,16 ; +1,00] qx/ha) et dépendant de 2020-21 (sans cette campagne : +0,45 qx/ha) |
+| MAE pondérée par la superficie (secondaire, hors décision) | forêt 6,08 vs moyenne historique 6,89 qx/ha (−11,8 %) |
+| Stabilité 2013-14 → 2017-18 (hors décision) | forêt 4,11 vs meilleure baseline de la période 5,69 qx/ha (−28 %) ; poids météo issus de 2016-2018 sur cette période (`EXPERIMENTS.md` §6.2) |
 
-Détails et diagnostic du changement de régime : `EXPERIMENTS.md`.
+Le champion résulte de l'application de la règle ; il ne démontre pas que la moyenne historique
+généralise mieux. Détails, lecture des campagnes et limites : `EXPERIMENTS.md` §4 à §7.
 
 ## 6. Contraintes
 
 - Aucune donnée inventée ; tout chiffre affiché vient de l'API, elle-même alimentée par le
   pipeline (source, période, unité, provenance).
-- Aucune fuite temporelle : splits chronologiques, historiques de rendement strictement
-  antérieurs, climatologie de référence 1981-82 → 2009-10 (antérieure à toute campagne test),
-  imputation/standardisation apprises sur le seul jeu d'entraînement de chaque fold.
+- Pas de fuite temporelle dans le protocole d'évaluation : splits chronologiques, historiques de
+  rendement strictement antérieurs, climatologie de référence 1981-82 → 2009-10 (antérieure à toute
+  campagne test), imputation/standardisation apprises sur le seul jeu d'entraînement de chaque fold.
+  Exceptions déclarées (`EXPERIMENTS.md` §6) : poids météo issus des superficies 2016-2018 appliqués
+  à toutes les campagnes (regard vers l'avenir pour l'analyse de stabilité, pas pour le test),
+  contrôle qualité et unités harmonisées construits avec tout l'historique, et hypothèse d'une
+  publication des rendements de la campagne précédente, plus favorable que la réalité.
 - Exécution sur CPU (MacBook Intel 16 Go) : pipeline complet en quelques minutes.
-- Aucune donnée personnelle (voir `MODEL_CARD.md`, loi 09-08).
+- Aucune donnée personnelle dans les données agricoles et météorologiques ; les journaux d'accès
+  techniques (uvicorn, nginx) enregistrent en revanche des adresses IP (voir `MODEL_CARD.md`,
+  loi 09-08).

@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-08T10:55:47+00:00",
+  "flaml_version": "2.8.0",
+  "plotly_version": "7.2.0",
+  "flaml_settings": {
+    "max_iter": 40,
+    "time_budget": -1,
+    "estimator_list": [
+      "lgbm",
+      "rf",
+      "extra_tree"
+    ],
+    "metric": "mae",
+    "eval_method": "cv",
+    "split": "CampaignExpandingSplit (3 dernières campagnes)",
+    "target_mode": "ratio",
+    "seed": "42",
+    "log_file_name": "\"\" (aucun journal d'essais)",
+    "mlflow_logging": false
+  },
+  "runs": {
+    "v2_official": {
+      "run_id": "22e4dc97ec5f4432bb60538bd16e8c7a",
+      "start": "2026-12-07T19:01:10+00:00",
+      "duration_s": 131.498,
+      "artifact_dir": "mlartifacts/22e4dc97ec5f4432bb60538bd16e8c7a/artifacts",
+      "test_mae_qx_ha": 5.866579740906072
+    },
+    "v1_time_budget": {
+      "run_id": "007ccc6f10e2420cb0f514c7d530f327",
+      "start": "2026-12-07T18:36:04+00:00",
+      "duration_s": 300.976,
+      "artifact_dir": "mlartifacts/007ccc6f10e2420cb0f514c7d530f327/artifacts",
+      "test_mae_qx_ha": 6.454520397399424
+    }
+  },
+  "official_roles": {
+    "champion": "baseline_hist_mean",
+    "challenger": "rf_constrained_anomaly"
+  },
+  "test_campaigns": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "checks": [
+    "MAE par fold MLflow == candidates.parquet (10 folds)",
+    "predictions.csv == candidates.parquet"
+  ],
+  "not_available": [
+    "historique des 40 essais par fold (log_file_name vide, mlflow_logging=False)",
+    "objets AutoML / modèles par fold FLAML (non sauvegardés : role_fold_models.joblib ne contient que le champion et le challenger)"
+  ]
+}

@@ -63,10 +63,23 @@ tests/         données, ML/fuite temporelle, API         frontend/src/test, fro
 4. Imputation/standardisation dans les pipelines scikit-learn → apprises par fold.
 5. Hyperparamètres : validation interne chronologique (`CampaignExpandingSplit`) pour Ridge,
    ElasticNet et FLAML.
-6. Poids spatiaux météo : superficies 2016–2018, antérieures au test.
+6. Poids spatiaux météo : superficies 2016–2018, antérieures aux 5 campagnes test (2018-19 →
+   2022-23). Ils sont toutefois appliqués à toutes les campagnes, y compris celles de l'analyse de
+   stabilité (2013-14 → 2017-18) et de l'entraînement : léger regard vers l'avenir pour ces
+   campagnes (voir les exceptions ci-dessous).
 7. Intervalles : calibrés sur des prédictions hors échantillon des campagnes précédentes.
 8. Tests : perturbation des données futures sans effet sur les variables passées
    (`tests/test_ml.py`), entraînement strictement antérieur vérifié par un estimateur espion.
+
+Exceptions et hypothèses déclarées (détail : `EXPERIMENTS.md` §6) :
+- poids météo 2016–2018 appliqués à toutes les campagnes (point 6) ;
+- contrôle des pics de superficie fondé sur la médiane de toutes les campagnes du segment
+  (`src/cerealis/data/harmonize.py`) et unités harmonisées construites avec tout l'historique
+  (`config/units.yaml`) ;
+- le backtest suppose publié le rendement de la campagne précédente, alors que la source
+  s'arrête à 2022-23 en décembre 2026 ;
+- le quantile des intervalles déployés et la décision d'afficher un intervalle sont calculés sur
+  les 5 campagnes test.
 
 ## Sécurité
 
@@ -74,14 +87,16 @@ tests/         données, ML/fuite temporelle, API         frontend/src/test, fro
   (503 si absente). Le navigateur ne voit jamais la clé : proxy Vite (dev) / nginx (prod).
 - CORS restreint aux origines configurées ; méthodes GET/POST ; validation Pydantic (regex des
   identifiants, bornes des scénarios) ; erreurs normalisées sans trace interne.
-- Conteneur API non-root, healthcheck ; aucune donnée personnelle (loi 09-08, `MODEL_CARD.md`).
+- Conteneur API non-root, healthcheck ; aucune donnée personnelle dans les données métier.
+  Les journaux d'accès d'uvicorn et de nginx enregistrent les adresses IP clientes (actifs par
+  défaut, conservation non configurée) : voir `MODEL_CARD.md`, section loi 09-08.
 
 ## Flux de rollback
 
 `make rollback` → `registry.rollback()` déplace l'alias `champion` vers la version précédente
 (tag `previous_champion_version`) → `export_serving()` télécharge le bundle de cette version dans
 `models/serving/` avec un instantané du registre → `POST /api/v1/admin/reload` recharge l'API à
-chaud. Démontré dans `EXPERIMENTS.md` §10.
+chaud. Démontré dans `EXPERIMENTS.md` §13.
 
 ## Points d'accès principaux
 
