@@ -1,0 +1,21 @@
+# Fins de ligne LF dans le dépôt et dans les copies de travail (scripts shell, Makefile, nginx sous WSL/Docker).
+* text=auto eol=lf
+
+# Scripts Windows : CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binaires
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.joblib binary
+*.parquet binary
+*.pdf binary
+*.docx binary

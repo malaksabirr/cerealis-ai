@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T18:57:06+00:00",
+ "generated_at": "2026-12-08T15:19:57+00:00",
  "method": "PSI (5 quintiles de la référence, ε = 1e-4) entre la fenêtre de service — campagnes non publiées — et la référence d'entraînement (campagnes publiées). Seuil effectif par variable = max(0,2 ; p95 du PSI des fenêtres historiques glissantes de même longueur). Complément : anomalie standardisée moyenne de chaque campagne et rang historique.",
  "thresholds": {
   "warning": 0.1,
@@ -1679,5 +1679,5 @@
   "4. Promotion : la nouvelle version est enregistrée dans MLflow ; l'alias `champion` suit la règle du CADRAGE.",
   "5. Rollback : `make rollback` remet l'alias `champion` sur la version précédente et ré-exporte le modèle servi ; l'API le recharge (POST /api/v1/admin/reload)."
  ],
- "weather_last_complete_date": "2026-12-01"
+ "weather_last_complete_date": "2026-12-05"
 }

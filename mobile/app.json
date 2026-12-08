@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "CEREALIS Mobile",
+    "slug": "cerealis-mobile",
+    "version": "1.0.0",
+    "scheme": "cerealis",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F5F0E4",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ma.cerealis.mobile"
+    },
+    "android": {
+      "package": "ma.cerealis.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B1A16",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#0B1A16"
+        }
+      ],
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

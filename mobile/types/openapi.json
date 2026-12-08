@@ -1,0 +1,2237 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CEREALIS AI API",
+    "description": "Prévision du rendement céréalier par province au Maroc — Anticipate. Understand. Act.\n\nAuthentification : en-tête `X-API-Key` (sauf /api/v1/health). Toutes les valeurs proviennent du pipeline DVC (sources HCP/FEWS NET, FAOSTAT, NASA POWER, geoBoundaries).",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "système"
+        ],
+        "summary": "État du service (sans authentification)",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reload": {
+      "post": {
+        "tags": [
+          "système"
+        ],
+        "summary": "Recharger données et modèle servi (après rollback)",
+        "operationId": "reload_api_v1_admin_reload_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Reload Api V1 Admin Reload Post"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/metadata": {
+      "get": {
+        "tags": [
+          "système"
+        ],
+        "summary": "Métadonnées, sources et unités",
+        "operationId": "metadata_api_v1_metadata_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Metadata"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/geo/units": {
+      "get": {
+        "tags": [
+          "géographie"
+        ],
+        "summary": "GeoJSON des UPH (union des ADM2 geoBoundaries)",
+        "operationId": "geo_units_api_v1_geo_units_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Geo Units Api V1 Geo Units Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/geo/adm2": {
+      "get": {
+        "tags": [
+          "géographie"
+        ],
+        "summary": "GeoJSON des 75 provinces/préfectures (geoBoundaries)",
+        "operationId": "geo_adm2_api_v1_geo_adm2_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Geo Adm2 Api V1 Geo Adm2 Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/provinces": {
+      "get": {
+        "tags": [
+          "provinces"
+        ],
+        "summary": "UPH et statistiques clés",
+        "operationId": "provinces_api_v1_provinces_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filtre texte (autocomplete)",
+              "title": "Q"
+            },
+            "description": "Filtre texte (autocomplete)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Province"
+                  },
+                  "title": "Response Provinces Api V1 Provinces Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/provinces/{unit_id}": {
+      "get": {
+        "tags": [
+          "provinces"
+        ],
+        "summary": "Détail d'une UPH : historique, membres, qualité",
+        "operationId": "province_detail_api_v1_provinces__unit_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "unit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Unit Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Province Detail Api V1 Provinces  Unit Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/campaigns": {
+      "get": {
+        "tags": [
+          "campagnes"
+        ],
+        "summary": "Campagnes et statut",
+        "operationId": "campaigns_api_v1_campaigns_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Campaign"
+                  },
+                  "type": "array",
+                  "title": "Response Campaigns Api V1 Campaigns Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/overview": {
+      "get": {
+        "tags": [
+          "prévision"
+        ],
+        "summary": "Données de l'écran Overview (KPI, carte, tendance, Top 5, météo, faits)",
+        "operationId": "overview_api_v1_overview_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "campaign",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2100,
+                  "minimum": 1997
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Campaign"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "champion",
+                "challenger"
+              ],
+              "type": "string",
+              "default": "champion",
+              "title": "Role"
+            }
+          },
+          {
+            "name": "cutoff",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "11-30",
+                    "12-31",
+                    "01-31",
+                    "02-28",
+                    "03-31",
+                    "04-30",
+                    "05-31"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cutoff"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Overview Api V1 Overview Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast/map": {
+      "get": {
+        "tags": [
+          "prévision"
+        ],
+        "summary": "Prévisions de toutes les UPH pour une campagne",
+        "operationId": "forecast_map_api_v1_forecast_map_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "campaign",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2100,
+                  "minimum": 1997
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Campaign"
+            }
+          },
+          {
+            "name": "crop",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "cereals",
+                "soft_wheat",
+                "durum_wheat",
+                "barley"
+              ],
+              "type": "string",
+              "default": "cereals",
+              "title": "Crop"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "champion",
+                "challenger"
+              ],
+              "type": "string",
+              "default": "champion",
+              "title": "Role"
+            }
+          },
+          {
+            "name": "cutoff",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "11-30",
+                    "12-31",
+                    "01-31",
+                    "02-28",
+                    "03-31",
+                    "04-30",
+                    "05-31"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cutoff"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Forecast Map Api V1 Forecast Map Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast": {
+      "post": {
+        "tags": [
+          "prévision"
+        ],
+        "summary": "Prévision pour une UPH",
+        "operationId": "forecast_api_v1_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForecastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/forecast/progressive": {
+      "get": {
+        "tags": [
+          "prévision"
+        ],
+        "summary": "Prévision progressive : une prévision par date de coupure",
+        "operationId": "progressive_api_v1_forecast_progressive_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "unit_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+$",
+              "title": "Unit Id"
+            }
+          },
+          {
+            "name": "campaign",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2100,
+                  "minimum": 1997
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Campaign"
+            }
+          },
+          {
+            "name": "crop",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "cereals",
+                "soft_wheat",
+                "durum_wheat",
+                "barley"
+              ],
+              "type": "string",
+              "default": "cereals",
+              "title": "Crop"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "champion",
+                "challenger"
+              ],
+              "type": "string",
+              "default": "challenger",
+              "title": "Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Progressive Api V1 Forecast Progressive Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/twins": {
+      "get": {
+        "tags": [
+          "prévision"
+        ],
+        "summary": "Campagnes jumelles (similarité climatique)",
+        "operationId": "twins_api_v1_twins_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "unit_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unit Id"
+            }
+          },
+          {
+            "name": "campaign",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2100,
+                  "minimum": 1997
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Campaign"
+            }
+          },
+          {
+            "name": "cutoff",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "11-30",
+                    "12-31",
+                    "01-31",
+                    "02-28",
+                    "03-31",
+                    "04-30",
+                    "05-31"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cutoff"
+            }
+          },
+          {
+            "name": "k",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10,
+              "minimum": 1,
+              "default": 5,
+              "title": "K"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Twins Api V1 Twins Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scenarios": {
+      "post": {
+        "tags": [
+          "prévision"
+        ],
+        "summary": "What-if climat (analyse de sensibilité)",
+        "operationId": "scenarios_api_v1_scenarios_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Scenarios Api V1 Scenarios Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/scenarios/presets": {
+      "get": {
+        "tags": [
+          "prévision"
+        ],
+        "summary": "Préréglages de scénarios",
+        "operationId": "scenario_presets_api_v1_scenarios_presets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Scenario Presets Api V1 Scenarios Presets Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/climate": {
+      "get": {
+        "tags": [
+          "prévision"
+        ],
+        "summary": "Séries climatiques de campagne vs normale",
+        "operationId": "climate_api_v1_climate_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "unit_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unit Id"
+            }
+          },
+          {
+            "name": "campaign",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2100,
+                  "minimum": 1997
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Campaign"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Climate Api V1 Climate Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/metrics/backtest": {
+      "get": {
+        "tags": [
+          "modèle"
+        ],
+        "summary": "Backtesting : comparaison, folds, erreurs, équité",
+        "operationId": "backtest_api_v1_metrics_backtest_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Backtest Api V1 Metrics Backtest Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/model": {
+      "get": {
+        "tags": [
+          "modèle"
+        ],
+        "summary": "Modèle servi : rôles, spécifications, calibration, décision",
+        "operationId": "model_info_api_v1_model_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Model Info Api V1 Model Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/data-quality": {
+      "get": {
+        "tags": [
+          "données"
+        ],
+        "summary": "Rapport qualité des données",
+        "operationId": "data_quality_api_v1_data_quality_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Data Quality Api V1 Data Quality Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/data/explorer": {
+      "get": {
+        "tags": [
+          "données"
+        ],
+        "summary": "Rendements harmonisés filtrables (paginés)",
+        "operationId": "data_explorer_api_v1_data_explorer_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "unit_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unit Id"
+            }
+          },
+          {
+            "name": "crop",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "cereals",
+                    "soft_wheat",
+                    "durum_wheat",
+                    "barley"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Crop"
+            }
+          },
+          {
+            "name": "campaign_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2100,
+                  "minimum": 1997
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Campaign From"
+            }
+          },
+          {
+            "name": "campaign_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2100,
+                  "minimum": 1997
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Campaign To"
+            }
+          },
+          {
+            "name": "only_valid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Only Valid"
+            }
+          },
+          {
+            "name": "flag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Flag"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Data Explorer Api V1 Data Explorer Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data/export.csv": {
+      "get": {
+        "tags": [
+          "données"
+        ],
+        "summary": "Export CSV des rendements filtrés",
+        "operationId": "data_export_api_v1_data_export_csv_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "unit_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unit Id"
+            }
+          },
+          {
+            "name": "crop",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "cereals",
+                    "soft_wheat",
+                    "durum_wheat",
+                    "barley"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Crop"
+            }
+          },
+          {
+            "name": "campaign_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2100,
+                  "minimum": 1997
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Campaign From"
+            }
+          },
+          {
+            "name": "campaign_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2100,
+                  "minimum": 1997
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Campaign To"
+            }
+          },
+          {
+            "name": "only_valid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Only Valid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pipeline": {
+      "get": {
+        "tags": [
+          "mlops"
+        ],
+        "summary": "Pipeline DVC : étapes, verrous, cache, jeu de données",
+        "operationId": "pipeline_api_v1_pipeline_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Pipeline Api V1 Pipeline Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/registry": {
+      "get": {
+        "tags": [
+          "mlops"
+        ],
+        "summary": "Registre MLflow : versions, alias champion, exécutions",
+        "operationId": "registry_api_v1_registry_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Registry Api V1 Registry Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/drift": {
+      "get": {
+        "tags": [
+          "mlops"
+        ],
+        "summary": "Dérive des entrées (PSI) et procédure",
+        "operationId": "drift_api_v1_drift_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Drift Api V1 Drift Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/latency": {
+      "get": {
+        "tags": [
+          "mlops"
+        ],
+        "summary": "Latence p50/p95 (en direct + benchmark)",
+        "operationId": "latency_api_v1_latency_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Latency Api V1 Latency Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Campaign": {
+        "properties": {
+          "campaign": {
+            "type": "integer",
+            "title": "Campaign"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "forecast",
+              "in_progress"
+            ],
+            "title": "Status"
+          },
+          "has_truth": {
+            "type": "boolean",
+            "title": "Has Truth"
+          },
+          "available_cutoffs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Available Cutoffs"
+          },
+          "default_cutoff": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Cutoff"
+          },
+          "backtest_period": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "test",
+                  "validation"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backtest Period"
+          }
+        },
+        "type": "object",
+        "required": [
+          "campaign",
+          "label",
+          "status",
+          "has_truth",
+          "available_cutoffs",
+          "default_cutoff",
+          "backtest_period"
+        ],
+        "title": "Campaign"
+      },
+      "ForecastRequest": {
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 2,
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Unit Id"
+          },
+          "campaign": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2100.0,
+                "minimum": 1997.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campaign",
+            "description": "Année de récolte (2026 = campagne 2025-26)"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cereals",
+              "soft_wheat",
+              "durum_wheat",
+              "barley"
+            ],
+            "title": "Crop",
+            "default": "cereals"
+          },
+          "cutoff": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "11-30",
+                  "12-31",
+                  "01-31",
+                  "02-28",
+                  "03-31",
+                  "04-30",
+                  "05-31"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cutoff",
+            "description": "Date de coupure MM-JJ ; défaut : dernière disponible"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "champion",
+              "challenger"
+            ],
+            "title": "Role",
+            "default": "champion"
+          },
+          "explain": {
+            "type": "boolean",
+            "title": "Explain",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit_id"
+        ],
+        "title": "ForecastRequest",
+        "example": {
+          "campaign": 2026,
+          "crop": "cereals",
+          "cutoff": "05-31",
+          "role": "champion",
+          "unit_id": "settat_berrechid"
+        }
+      },
+      "ForecastResponse": {
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "title": "Unit Id"
+          },
+          "unit_name": {
+            "type": "string",
+            "title": "Unit Name"
+          },
+          "campaign": {
+            "type": "integer",
+            "title": "Campaign"
+          },
+          "campaign_label": {
+            "type": "string",
+            "title": "Campaign Label"
+          },
+          "campaign_status": {
+            "type": "string",
+            "title": "Campaign Status"
+          },
+          "crop": {
+            "type": "string",
+            "title": "Crop"
+          },
+          "cutoff": {
+            "type": "string",
+            "title": "Cutoff"
+          },
+          "cutoff_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cutoff Date"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "prediction_qx_ha": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prediction Qx Ha"
+          },
+          "interval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Interval"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "interval_note": {
+            "type": "string",
+            "title": "Interval Note"
+          },
+          "observed_qx_ha": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Qx Ha"
+          },
+          "hist_mean_qx_ha": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hist Mean Qx Ha"
+          },
+          "last_value_qx_ha": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Value Qx Ha"
+          },
+          "history_n": {
+            "type": "integer",
+            "title": "History N"
+          },
+          "model": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Model"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          },
+          "weather_used_through": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weather Used Through"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit_id",
+          "unit_name",
+          "campaign",
+          "campaign_label",
+          "campaign_status",
+          "crop",
+          "cutoff",
+          "cutoff_date",
+          "kind",
+          "prediction_qx_ha",
+          "interval",
+          "interval_note",
+          "observed_qx_ha",
+          "hist_mean_qx_ha",
+          "last_value_qx_ha",
+          "history_n",
+          "model",
+          "explanation",
+          "weather_used_through"
+        ],
+        "title": "ForecastResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status"
+          },
+          "model_loaded": {
+            "type": "boolean",
+            "title": "Model Loaded"
+          },
+          "champion_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Champion Model"
+          },
+          "challenger_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Challenger Model"
+          },
+          "registry_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registry Version"
+          },
+          "data_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Fingerprint"
+          },
+          "stats_through": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stats Through"
+          },
+          "weather_through": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weather Through"
+          },
+          "loaded_at": {
+            "type": "number",
+            "title": "Loaded At"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "model_loaded",
+          "champion_model",
+          "challenger_model",
+          "registry_version",
+          "data_fingerprint",
+          "stats_through",
+          "weather_through",
+          "loaded_at",
+          "errors"
+        ],
+        "title": "Health"
+      },
+      "Interval": {
+        "properties": {
+          "lower_qx_ha": {
+            "type": "number",
+            "title": "Lower Qx Ha"
+          },
+          "upper_qx_ha": {
+            "type": "number",
+            "title": "Upper Qx Ha"
+          },
+          "level": {
+            "type": "number",
+            "title": "Level"
+          },
+          "empirical_coverage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Empirical Coverage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lower_qx_ha",
+          "upper_qx_ha",
+          "level",
+          "empirical_coverage"
+        ],
+        "title": "Interval"
+      },
+      "Metadata": {
+        "properties": {
+          "app": {
+            "type": "string",
+            "title": "App"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "tagline": {
+            "type": "string",
+            "title": "Tagline"
+          },
+          "crops": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Crops"
+          },
+          "cutoffs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cutoffs"
+          },
+          "first_campaign": {
+            "type": "string",
+            "title": "First Campaign"
+          },
+          "last_observed_campaign": {
+            "type": "string",
+            "title": "Last Observed Campaign"
+          },
+          "current_campaign": {
+            "type": "string",
+            "title": "Current Campaign"
+          },
+          "weather_through": {
+            "type": "string",
+            "title": "Weather Through"
+          },
+          "n_units": {
+            "type": "integer",
+            "title": "N Units"
+          },
+          "n_modeled_units": {
+            "type": "integer",
+            "title": "N Modeled Units"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "data_status": {
+            "type": "string",
+            "const": "real",
+            "title": "Data Status"
+          },
+          "target_definition": {
+            "type": "string",
+            "title": "Target Definition"
+          },
+          "hero_photo": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Hero Photo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "app",
+          "version",
+          "tagline",
+          "crops",
+          "cutoffs",
+          "first_campaign",
+          "last_observed_campaign",
+          "current_campaign",
+          "weather_through",
+          "n_units",
+          "n_modeled_units",
+          "sources",
+          "data_status",
+          "target_definition",
+          "hero_photo"
+        ],
+        "title": "Metadata"
+      },
+      "Province": {
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "title": "Unit Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "members": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Members"
+          },
+          "modeled": {
+            "type": "boolean",
+            "title": "Modeled"
+          },
+          "exclusion_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exclusion Reason"
+          },
+          "median_area_ha": {
+            "type": "number",
+            "title": "Median Area Ha"
+          },
+          "n_valid_campaigns": {
+            "type": "integer",
+            "title": "N Valid Campaigns"
+          },
+          "last_observed_qx_ha": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Observed Qx Ha"
+          },
+          "last_observed_campaign": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Observed Campaign"
+          },
+          "hist_mean_qx_ha": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hist Mean Qx Ha"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit_id",
+          "name",
+          "region",
+          "members",
+          "modeled",
+          "exclusion_reason",
+          "median_area_ha",
+          "n_valid_campaigns",
+          "last_observed_qx_ha",
+          "last_observed_campaign",
+          "hist_mean_qx_ha"
+        ],
+        "title": "Province"
+      },
+      "ScenarioRequest": {
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "title": "Unit Id"
+          },
+          "campaign": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2100.0,
+                "minimum": 1997.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campaign"
+          },
+          "crop": {
+            "type": "string",
+            "enum": [
+              "cereals",
+              "soft_wheat",
+              "durum_wheat",
+              "barley"
+            ],
+            "title": "Crop",
+            "default": "cereals"
+          },
+          "cutoff": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "11-30",
+                  "12-31",
+                  "01-31",
+                  "02-28",
+                  "03-31",
+                  "04-30",
+                  "05-31"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cutoff"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "champion",
+              "challenger"
+            ],
+            "title": "Role",
+            "default": "challenger"
+          },
+          "rain_pct": {
+            "type": "number",
+            "maximum": 80.0,
+            "minimum": -80.0,
+            "title": "Rain Pct",
+            "description": "Variation de pluie appliquée à toute la campagne (%)",
+            "default": 0.0
+          },
+          "temp_c": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": -3.0,
+            "title": "Temp C",
+            "description": "Décalage des températures (°C)",
+            "default": 0.0
+          },
+          "preset": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "dry_winter",
+                  "dry_spring",
+                  "heat_wave",
+                  "wet_season",
+                  "warmer"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit_id"
+        ],
+        "title": "ScenarioRequest",
+        "example": {
+          "campaign": 2026,
+          "rain_pct": -20,
+          "role": "challenger",
+          "temp_c": 1.0,
+          "unit_id": "settat_berrechid"
+        }
+      },
+      "Source": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "licence": {
+            "type": "string",
+            "title": "Licence"
+          },
+          "period": {
+            "type": "string",
+            "title": "Period"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "role",
+          "url",
+          "licence",
+          "period",
+          "unit"
+        ],
+        "title": "Source"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "description": "Clé d'API (variable CEREALIS_API_KEY)",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  }
+}

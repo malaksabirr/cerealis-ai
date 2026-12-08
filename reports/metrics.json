@@ -8,8 +8,8 @@
   "challenger": {
     "model": "rf_constrained_anomaly",
     "test_mae_qx_ha": 5.678569358296606,
-    "test_rmse_qx_ha": 6.93786677140701,
-    "test_r2": 0.49989156541534496
+    "test_rmse_qx_ha": 6.937866771407011,
+    "test_r2": 0.49989156541534485
   },
   "best_baseline": {
     "model": "baseline_hist_mean",

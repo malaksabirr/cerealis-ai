@@ -26,5 +26,12 @@
     "to_version": 2,
     "reason": "promotion manuelle (make promote)",
     "at": "2026-12-08T08:48:23+00:00"
+  },
+  {
+    "action": "promote",
+    "from_version": null,
+    "to_version": 1,
+    "reason": "pipeline train 2026-12-08 — champion baseline_hist_mean, challenger rf_constrained_anomaly",
+    "at": "2026-12-08T15:14:33+00:00"
   }
 ]
