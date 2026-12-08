@@ -1,0 +1,11 @@
+# Image Docker de l'API (inférence seule : pas de MLflow/DVC/FLAML)
+numpy
+pandas
+pyarrow
+pyyaml
+scikit-learn
+joblib
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings

@@ -1,0 +1,21 @@
+# Pipeline complet (données, ML, MLOps, API, tests) — Python 3.12
+numpy
+pandas
+pyarrow
+requests
+pyyaml
+scikit-learn
+flaml[automl]
+lightgbm
+mlflow
+dvc
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+joblib
+shapely
+pyproj
+pytest
+httpx
+ruff

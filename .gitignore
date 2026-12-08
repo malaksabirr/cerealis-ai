@@ -36,3 +36,6 @@ frontend/*.tsbuildinfo
 .idea/
 .vscode/
 *.swp
+
+# Journaux d'exécution locaux
+/reports/logs/
