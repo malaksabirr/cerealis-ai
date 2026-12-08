@@ -67,7 +67,7 @@ Sujet 11 : **prévision du rendement céréalier par province au Maroc**, avant 
 | G | API sécurisée + latence | ✅ 25 routes, X-API-Key, p50/p95 mesurés |
 | H | Frontend premium (Overview d'abord) | ✅ Overview + 8 pages, vérifiés par captures Playwright |
 | I | Campagnes jumelles, prévision progressive, explicabilité, scénarios | ✅ |
-| J | Monitoring PSI, PWA hors ligne, Docker, CI | ✅ PSI fenêtre, PWA testée hors ligne, CI GitHub Actions ; Docker : fichiers écrits, construction bloquée (Docker Desktop en pause manuelle sur la machine) |
+| J | Monitoring PSI, PWA hors ligne, Docker, CI | ✅ PSI fenêtre, PWA testée hors ligne, CI GitHub Actions, images Docker construites, conteneurs démarrés et testés (8 déc.) |
 | K | Tests bout en bout, documentation, démonstration | ✅ 31 tests Python, 8 Vitest, 5 Playwright |
 
 Le détail des résultats réels de chaque phase est consigné dans `EXPERIMENTS.md` et

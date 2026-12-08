@@ -177,3 +177,13 @@ pas mesurable tant que la vérité terrain n'est pas publiée.
 
 Optimisation mesurée : l'explication par ablation passait par 45 prédictions séparées d'une forêt
 en `n_jobs=4` (p50 1 920 ms) ; prédiction groupée + `n_jobs=1` au service → 81 ms.
+
+## 14. Docker (8 décembre 2026)
+
+- `docker compose build` : `cerealis-ai-api:1.0.0` (996 Mo) et `cerealis-ai-web:1.0.0` (78 Mo) ;
+  seconde construction : toutes les couches `CACHED` (dépendances copiées avant le code).
+- `docker compose up -d` (ports hôtes 8010/8090, 8000/8080 étant occupés par un autre projet
+  local) : API `healthy` (healthcheck interne), store chargé en 9 s.
+- `scripts/docker_smoke_test.sh` : « OK : API (health, 401, 403, 200) et web (SPA + proxy /api)
+  fonctionnels ». Clé d'API absente des fichiers servis (0 occurrence). Overview rendu sans erreur
+  console via nginx.

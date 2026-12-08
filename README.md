@@ -64,8 +64,12 @@ geoBoundaries). Les relances réutilisent les réponses brutes (`persist`) et le
 
 `docker-compose.yml` décrit 2 services : `api` (image Python slim, non-root, healthcheck, couches
 dépendances → code → artefacts) et `web` (nginx : PWA + proxy `/api` qui ajoute `X-API-Key` côté
-serveur). Le déploiement en ligne (Render/Fly.io) n'a **pas** été réalisé ; voir l'état de la
-vérification Docker dans `PROJECT_PLAN.md`.
+serveur). Ports hôtes configurables (`CEREALIS_API_PORT`, `CEREALIS_WEB_PORT`, défaut 8000/8080).
+
+Vérifié le 8 décembre 2026 : `docker compose build` (API 996 Mo, web 78 Mo ; reconstruction
+entièrement en cache), `docker compose up -d` (API `healthy`), `make docker-test` → health 200,
+sans clé 401, mauvaise clé 403, overview 200, SPA + proxy nginx 200 ; la clé n'apparaît dans aucun
+fichier du bundle servi. Le déploiement en ligne (Render/Fly.io) n'a **pas** été réalisé.
 
 ## Licences des données
 
