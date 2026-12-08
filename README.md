@@ -343,3 +343,5 @@ git push -u origin mobile/ma-tache
 
 Puis ouvrir une pull request. Pour reprendre `main` dans sa branche : `git pull origin main`. Convenir à
 l'avance de qui relance le pipeline : `dvc.lock` et `reports/` produisent facilement des conflits.
+#   c e r e a l i s - a i  
+ 
